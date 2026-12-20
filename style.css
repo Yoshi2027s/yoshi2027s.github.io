@@ -362,3 +362,22 @@ html.viewer-open, body.viewer-open { overflow: hidden; }
   .toggle { flex: 1; padding-inline: 6px; }
 }
 .gallery-arrow { width: 48px; height: 48px; }
+
+.share-tool, .share-box button, .share-box a {
+  display:grid; place-items:center; width:100%; min-height:48px; margin-top:6px;
+  border:1px solid #a32a5d; border-radius:14px; color:#90204e; background:white;
+  font:inherit; font-weight:700; padding:6px 3px; cursor:pointer; box-sizing:border-box;
+}
+.share-tool { font-size:14px; }
+.share-tool:hover, .share-box button:hover, .share-box a:hover { background:#ffe5ef; }
+.share-box {
+  border:none; border-radius:22px; width:min(340px,94vw); max-height:90vh; max-height:90dvh;
+  color:#422138; background:#fff9f3; padding:14px; box-sizing:border-box; text-align:center;
+}
+.share-box::backdrop { background:rgb(40 17 32 / 60%); }
+.share-box button:first-child { width:90px; margin:0 0 0 auto; }
+.share-box h2 { font-size:18px; margin:6px 0; overflow-wrap:anywhere; }
+.share-box canvas { display:block; margin:auto; width:min(246px,100%); image-rendering:pixelated; }
+.share-box textarea { box-sizing:border-box; width:100%; padding:6px; margin-top:10px; color:#302036;
+  font:16px/1.35 system-ui; overflow-wrap:anywhere; resize:vertical; border-radius:8px; }
+.share-box [role=status] { min-height:1.5em; }

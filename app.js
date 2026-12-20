@@ -217,6 +217,65 @@ function makePreview(tool, eager) {
   update(0); return preview;
 }
 
+function shareTool(name, {url, rows}) {
+  const box = document.createElement('dialog');
+  box.className = 'share-box';
+  box.setAttribute('aria-label', name + 'を共有');
+  function add(tag, text, action) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (action) el.addEventListener('click', action);
+    box.append(el);
+    return el;
+  }
+  add('button', '閉じる', () => box.close());
+  add('h2', name);
+  const qr = add('canvas', url);
+  qr.setAttribute('role', 'img');
+  qr.setAttribute('aria-label', name + 'のQRコード');
+  const step = 12;
+  qr.width = qr.height = (rows.length + 8) * step;
+  const ctx = qr.getContext('2d');
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, qr.width, qr.height);
+  ctx.fillStyle = '#000';
+  rows.forEach((row, y) => [...row].forEach((bit, x) => {
+    if (bit === '1') ctx.fillRect((x+4)*step, (y+4)*step, step, step);
+  }));
+  const link = add('a', 'QRコードを保存');
+  link.download = name + '.png';
+  link.href = qr.toDataURL();
+  const field = add('textarea', '');
+  field.value = url;
+  field.readOnly = true;
+  field.rows = 2;
+  field.setAttribute('aria-label', '共有URL');
+  const message = add('div', '');
+  message.setAttribute('role', 'status');
+  add('button', 'URLをコピー', async () => {
+    message.textContent = '';
+    try {
+      await navigator.clipboard.writeText(url);
+      message.textContent = 'コピーしました';
+    } catch {
+      if (!box.open) return;
+      field.focus();
+      field.select();
+      message.textContent = '上のURLを選んでコピーしてください';
+    }
+  });
+  if (navigator.share) add('button', '端末で共有', async () => {
+    message.textContent = '';
+    try { await navigator.share({title:name, url}); }
+    catch (err) {
+      if (err.name !== 'AbortError') message.textContent = 'URLをコピーして共有してください';
+    }
+  });
+  box.addEventListener('close', () => box.remove(), {once:true});
+  document.body.append(box);
+  box.showModal();
+}
+
 function showAccess(tool, title, footer) {
   title.replaceChildren();
   footer.replaceChildren();
@@ -236,6 +295,16 @@ function showAccess(tool, title, footer) {
     const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true');
     bottom.append(label, arrow);
     footer.append(bottom);
+    const code = globalThis.toolCodes?.[tool.id];
+    if (code?.rows) {
+      const share = document.createElement('button');
+      share.type = 'button';
+      share.className = 'share-tool';
+      share.textContent = '共有・QRコード';
+      share.setAttribute('aria-label', tool.name + 'の共有・QRコード');
+      share.addEventListener('click', () => shareTool(tool.name, code));
+      footer.append(share);
+    }
   } else {
     title.textContent = tool.name;
     const notice = document.createElement('span');

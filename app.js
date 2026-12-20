@@ -14,6 +14,7 @@ let zoomIndex = 0;
 let returnFocus = null;
 let tools = [];
 const delivery = 'https://yoshi1012-play.freefreelife2000.chatgpt.site';
+const launchIds = new Set(['challenge','library','log','daily-items']);
 const sameOriginIds = new Set(['coin','tagmaker','meter']);
 const catalogIds = new Map([['challenge','answers'], ['library','comments-library']]);
 const catalogUrl = 'https://pococha-comment-access.freefreelife2000.chatgpt.site/api/catalog';
@@ -281,7 +282,7 @@ function showAccess(tool, title, footer) {
   footer.replaceChildren();
   if (tool.public === true && !tool.ownerOnly) {
     const link = document.createElement('a');
-    link.href = tool.url;
+    link.href = launchIds.has(tool.id) ? 'https://yoshi2027s.github.io/' + tool.id + '/' : tool.url;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.textContent = tool.name;

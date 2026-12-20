@@ -1,0 +1,40 @@
+// The worker only covers this launcher directory. No cached app is used on denial.
+(async () => {
+  const info = document.querySelector('[role=status]');
+  const showError = () => {
+    info.textContent = '起動できませんでした。通信とブラウザーの保存設定を確認して、再読み込みしてください。';
+    document.getElementById('original').hidden = false;
+  };
+  try {
+    if (!navigator.serviceWorker) throw Error();
+    const worker = navigator.serviceWorker;
+    const script = new URL('app-worker.js', location.href).href;
+    const ready = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(Error()), 20000);
+      function check() {
+        if (worker.controller?.scriptURL !== script) return;
+        clearTimeout(timer);
+        worker.removeEventListener('controllerchange', check);
+        resolve();
+      }
+      worker.addEventListener('controllerchange', check);
+      worker.register(script, {scope:'./',updateViaCache:'none'}).then(check, reject);
+    });
+    await ready;
+    const r = await fetch('./_start', {cache:'no-store',redirect:'error',credentials:'omit'});
+    if (r.status === 404) {
+      info.textContent = '現在このツールは利用できません。';
+      return;
+    }
+    if (r.status !== 200) throw Error();
+    const bytes = await r.arrayBuffer();
+    const sum = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if (btoa(String.fromCharCode(...sum)) !== document.body.dataset.pin) throw Error();
+    const html = new TextDecoder().decode(bytes);
+    document.open();
+    document.write(html);
+    document.close();
+    import('./visitor-count.js?v=2').catch(() => {});
+    window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
+  } catch { showError(); }
+})();

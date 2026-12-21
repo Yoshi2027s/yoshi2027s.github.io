@@ -8,7 +8,11 @@
   try {
     if (!navigator.serviceWorker) throw Error();
     const worker = navigator.serviceWorker;
-    const script = new URL('app-worker.js', location.href).href;
+    // Wait for the worker that knows this release's approved files.
+    const url = new URL('app-worker.js', location.href);
+    const {tool, workerVersion} = document.body.dataset;
+    if (tool === 'daily-items' && workerVersion) url.searchParams.set('v', workerVersion);
+    const script = url.href;
     const ready = new Promise((resolve, reject) => {
       const timer = setTimeout(() => reject(Error()), 20000);
       function check() {

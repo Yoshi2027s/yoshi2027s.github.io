@@ -118,7 +118,7 @@ function setZoom(index) {
   viewerCanvas.scrollTo({
     left: zoomIndex ? x * viewerCanvas.scrollWidth - viewerCanvas.clientWidth / 2 : 0,
     top: zoomIndex ? y * viewerCanvas.scrollHeight - viewerCanvas.clientHeight / 2 : 0,
-    behavior: 'instant'
+    behavior: 'auto'
   });
 }
 function showViewerImage(index) {
@@ -177,7 +177,10 @@ document.querySelector('#viewer-zoom-out').addEventListener('click', () => setZo
 document.querySelector('#viewer-zoom-in').addEventListener('click', () => setZoom(zoomIndex + 1));
 // Native scrolling and pinch zoom take priority over photo navigation.
 viewerCanvas.addEventListener('touchstart', event => {
-  swipe = viewer && !zoomIndex && event.touches.length === 1 ? event.touches[0] : null;
+  cancelSwipe();
+  if (!viewer || zoomIndex || event.touches.length !== 1) return;
+  const {clientX, clientY, identifier} = event.touches[0];
+  swipe = {clientX, clientY, identifier};
 }, {passive:true});
 dialog.addEventListener('touchstart', event => {
   if (event.touches.length > 1) cancelSwipe();
@@ -428,7 +431,7 @@ function render(resetPosition = false) {
   }
   // A shorter result set can otherwise leave the first rows above the sticky controls.
   if (resetPosition && heading.getBoundingClientRect().bottom < 0) {
-    heading.scrollIntoView({block:'start', behavior:'instant'});
+    heading.scrollIntoView({block:'start', behavior:'auto'});
   }
 }
 function withVisibility(tool, visible, catalog) {

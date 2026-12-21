@@ -1,6 +1,6 @@
 // Only requests within the tool's own scope can reach the approved, public assets.
 const files = {
-  "index.html": "j6fAn1YK9P7YF/LhUwxLn9zLz6JoWJajQ7tW/sdfTcg=",
+  "index.html": "ZbXrSl0J286Q3IsJeH6x5IDsL/7RII8FTkw1tOQy11o=",
   "style.css": "rf2OnXmhaJY/xHmDID50ZBxnUqHSCFpoRFuffsdMbxg=",
   "app.js": "596kzmjA0xnzOdChPxjpQFszPGJ/3yOyvUf+88BYXmI=",
   "illustration.svg": "b64RNfS9IfV5AaXB0gf55TDHkemvMZf0MT8ZcX188xA=",

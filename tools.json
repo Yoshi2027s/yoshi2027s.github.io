@@ -317,7 +317,7 @@
     {
       "id": "daily-items",
       "icon": "🎁",
-      "name": "デイリーアイテム集計機",
+      "name": "アイテム集計機",
       "description": "ランキングのスクショから名前と個数を読み取り、本アカとサブをまとめて集計できます。",
       "category": "配信・応援",
       "url": "https://yoshi1012-play.freefreelife2000.chatgpt.site/daily-items/",

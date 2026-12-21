@@ -1,23 +1,1598 @@
 <!doctype html>
 <html lang="ja">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="origin">
-<title>ぽこチャレ先生 | Yoshi1012</title>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-8tUjeOgbRb7qYqvyAueQZViFpn3EN8ZYiaRC7+03xvU=' 'sha256-sqtmMH3S7JXvbNx6lyuzPlcle2KujLRE9wvg+SGUFAs=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-C1beZE72vlM7euyLFYL6m/nTXKDF/+AVemPTaXqCqb4='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#111827">
+<title>ポコチャレ先生</title>
+<meta name="description" content="ポコチャレのオープン・ファミリー解答を月別に確認・コピーできます。">
+<!-- Distribution policy: Share only https://yoshi2027s.github.io/challenge/ .
+Unauthorized modification (including AI-assisted modification), file redistribution,
+and rehosting are not permitted. Owner-authorized maintenance is permitted.
+GitHub Terms and third-party rights are unaffected. Client checks are removable. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ポコチャレ先生">
+<meta property="og:description" content="ポコチャレのオープン・ファミリー解答を月別に確認・コピーできます。">
+<meta property="og:url" content="https://yoshi2027s.github.io/challenge/">
 <style>
-body{margin:0;font:1rem/1.6 system-ui;color:#432536;background:#fff9f3}
-main{text-align:center;margin:12vh auto;padding:16px}
-a{color:#91204d;padding:14px;display:block} [hidden]{display:none}
-iframe{position:fixed;inset:0;border:0;width:100%;height:100%;height:100dvh;background:white}
+:root{--bg:#f2f4f8;--card:#fff;--ink:#151923;--muted:#667085;--line:#d7dce5;--orange:#f97316;--orange-soft:#fff3e9;--pink:#e83e8c;--pink-soft:#fff0f7;--blue:#3157d5;--green:#087a55;--danger:#b42318;--shadow:0 8px 24px rgba(15,23,42,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1219;--card:#171b24;--ink:#f2f4f7;--muted:#aab1bf;--line:#343b49;--orange-soft:#3a2417;--pink-soft:#381d2b;--blue:#91a5ff;--green:#63d3ac;--danger:#ff8b82;--shadow:none}}
+*{box-sizing:border-box}html{font-size:16px;-webkit-text-size-adjust:100%}body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;padding:max(12px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}main{width:min(100%,980px);margin:auto}header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 10px}h1{font-size:clamp(1.15rem,4vw,1.65rem);line-height:1.2;margin:0;font-weight:900;letter-spacing:.01em}.header-note{margin:4px 0 0;color:var(--muted);font-size:.74rem;line-height:1.45}.badge{flex:none;padding:5px 9px;border-radius:999px;background:#111827;color:#fff;font-size:.68rem;font-weight:800;white-space:nowrap}.header-actions{display:flex;align-items:center;gap:5px;flex:none}.refresh-mini,.share-mini{height:26px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);font-size:.72rem;font-weight:900;line-height:1;box-shadow:none}.refresh-mini{width:26px;font-size:.82rem}.share-mini{min-width:34px;padding:0 6px}.refresh-mini:active,.share-mini:active{transform:scale(.94);background:var(--bg)}.controls{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px;box-shadow:var(--shadow);margin-bottom:9px}.month-row{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;gap:7px;align-items:center}.nav,.month-input,.quick{min-height:42px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:800}.nav{font-size:1.25rem;padding:0}.month-input{width:100%;padding:0 8px;text-align:center}.quick-row{display:flex;gap:6px;margin-top:7px;overflow-x:auto;padding-bottom:1px;scrollbar-width:none}.quick-row::-webkit-scrollbar{display:none}.quick{min-height:34px;padding:0 11px;white-space:nowrap;font-size:.78rem}.quick[aria-current="true"]{background:#111827;color:#fff;border-color:#111827}.status{margin:7px 3px 0;color:var(--muted);font-size:.72rem;line-height:1.45}.status strong{color:var(--ink)}.departments{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;align-items:start}.department{min-width:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}.department.open{border-top:4px solid var(--orange)}.department.family{border-top:4px solid var(--pink)}.department-head{padding:9px 7px 7px;text-align:center}.open .department-head{background:var(--orange-soft)}.family .department-head{background:var(--pink-soft)}.department h2{margin:0;font-size:clamp(.84rem,3.1vw,1.12rem);line-height:1.2;font-weight:900;white-space:nowrap}.period{display:grid;gap:2px;margin-top:6px;font-size:clamp(.58rem,2.25vw,.74rem);line-height:1.3;color:var(--muted);font-variant-numeric:tabular-nums}.period b{color:var(--ink)}.copy-btn{width:calc(100% - 12px);min-height:38px;margin:6px;border:0;border-radius:10px;color:#fff;font-size:clamp(.66rem,2.35vw,.82rem);font-weight:900;padding:5px 3px}.open .copy-btn{background:var(--orange)}.family .copy-btn{background:var(--pink)}.copy-btn:active{transform:scale(.98)}.copy-btn:disabled{cursor:not-allowed;opacity:.52;transform:none}.department.locked{border-top-color:#98a2b3}.department.locked .department-head{background:var(--bg)}.locked-note{margin:4px 5px 8px;padding:8px 6px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:clamp(.58rem,2.3vw,.74rem);font-weight:750;line-height:1.45;text-align:left}.verify-chip{display:inline-block;margin-top:5px;padding:3px 6px;border-radius:999px;background:#fff4cc;color:#7a5700;font-size:.62rem;font-weight:900}.research-summary{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}.research-summary h2{margin:0 0 6px;font-size:1rem}.research-summary p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.6}.missions{list-style:none;margin:0;padding:0 5px 7px;display:grid;gap:3px}.mission{min-width:0;min-height:30px;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:4px 3px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 92%,var(--bg));font-size:clamp(.68rem,3vw,.88rem);font-weight:780;line-height:1.2;letter-spacing:-.045em;overflow-wrap:anywhere;word-break:normal}.mission .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:950;margin-right:0;color:#173f8a}.mission .f{color:var(--pink);font-weight:950}.mission .need{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:max-content;margin-right:.28em;padding:.12em .34em;border-radius:999px;background:#e8f0ff;color:#123b7a;font-weight:950;line-height:1.15;white-space:nowrap}.mission .answer{min-width:0;font-weight:850;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}.open .mission .need{background:#fff0e6;color:#a8430a}.family .mission .need{background:#ffeaf4;color:#9b245f}.empty{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center;color:var(--muted)}.info{margin-top:9px;display:grid;gap:7px}details{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}summary{list-style:none;cursor:pointer;padding:12px 14px;font-weight:900;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;gap:8px;-webkit-tap-highlight-color:transparent}summary::-webkit-details-marker{display:none}summary::after{content:"＋";font-size:1.05rem;color:var(--muted)}details[open] summary::after{content:"−"}.detail-body{border-top:1px solid var(--line);padding:11px 13px;font-size:.78rem;line-height:1.7;color:var(--muted)}.detail-body p{margin:0 0 8px}.detail-body p:last-child{margin-bottom:0}.checks{display:grid;gap:5px;margin:0 0 10px;padding:0;list-style:none}.checks li{background:var(--bg);border-radius:9px;padding:7px 8px;color:var(--ink)}.source-list{display:grid;gap:7px}.source{border-left:3px solid var(--blue);padding:5px 7px;background:var(--bg);border-radius:0 8px 8px 0}.source a{color:var(--blue);font-weight:850;text-decoration:none;overflow-wrap:anywhere}.source small{display:block;margin-top:2px;line-height:1.5}.caution{color:var(--danger);font-weight:750}.manual-copy{width:100%;min-height:150px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px;font-size:.75rem;line-height:1.5;resize:vertical}footer{padding:15px 6px 0;text-align:center;color:var(--muted);font-size:.68rem;line-height:1.6}.toast{position:fixed;z-index:10;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translate(-50%,16px);opacity:0;pointer-events:none;background:#111827;color:#fff;border-radius:999px;padding:9px 14px;font-size:.78rem;font-weight:850;transition:.2s;max-width:calc(100vw - 24px);text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:699px){.departments{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px}.department{min-width:0}.department h2{white-space:nowrap}.mission{min-width:0;text-align:left;justify-content:flex-start}}
+@media(prefers-color-scheme:dark){.mission .num{color:#7fa6ff}.open .mission .need{background:#402719;color:#ffb27e}.family .mission .need{background:#402132;color:#ff9dcb}.mission .answer{color:var(--ink)}}
+@media(max-width:390px){.mission{font-size:clamp(.67rem,3.05vw,.76rem);line-height:1.18;letter-spacing:-.05em;padding-left:2px;padding-right:2px}.mission .num{margin-right:0}.mission .need{padding:.1em .28em;margin-right:.22em}.mission .answer{line-height:1.16}}
+@media(max-width:360px){body{padding-left:5px;padding-right:5px}.departments{gap:5px}.department{border-radius:13px}.department-head{padding-left:4px;padding-right:4px}.missions{padding-left:3px;padding-right:3px}.mission{padding-left:3px;padding-right:3px;min-height:29px}.copy-btn{width:calc(100% - 8px);margin:4px}}
+@media(min-width:700px){body{padding-left:18px;padding-right:18px}.departments{gap:14px}.department-head{padding:14px}.missions{padding:0 10px 12px;gap:5px}.mission{font-size:.88rem;min-height:35px;padding:6px 8px}.copy-btn{min-height:44px}.period{font-size:.82rem}}
+@media print{.controls,.copy-btn,.info,footer,.toast{display:none!important}.department{box-shadow:none}.departments{gap:10px}}
+
+.notice{margin:0 0 9px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#bfdbfe;color:var(--ink);font-size:.75rem;line-height:1.5;text-align:left;overflow-wrap:anywhere}.notice ul{margin:0;padding-left:1.25em}.notice li+li{margin-top:3px}
+@media(prefers-color-scheme:dark){.notice{background:#1e40af}}
+.copy-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.2}.copy-btn>span{display:block;white-space:nowrap}
+.mission .answer-copy{font:inherit;font-weight:850;letter-spacing:inherit;min-height:24px;flex:1;padding:2px 0;border:0;background:transparent;text-align:left;text-decoration:underline dotted;text-underline-offset:3px;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none}.answer-copy:hover{color:var(--blue)}.answer-copy:active{background:var(--bg);border-radius:3px}.answer-copy:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+
+/* Compact header actions and expandable help/disclosures. */
+.app-header{display:flex;flex-direction:column;align-items:stretch;gap:5px;margin:2px 0 8px;padding:6px;border-radius:12px;background:linear-gradient(115deg,#b94b05 0%,#bd2266 100%);color:#fff;box-shadow:0 3px 12px rgba(189,34,102,.16);font-size:.7rem}
+.app-header h1{margin:0;text-align:left;font-size:clamp(1rem,3.5vw,1.35rem);line-height:1.25;font-weight:900;letter-spacing:.01em;color:#fff;text-shadow:0 1px 2px rgba(75,17,34,.16);overflow-wrap:anywhere}
+.title-tools{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:flex-start;gap:4px;min-width:0;max-width:100%;overflow-x:auto;padding:3px 3px 6px;margin:-3px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.7) transparent}
+.title-tools::-webkit-scrollbar{height:4px}
+.title-tools::-webkit-scrollbar-thumb{border-radius:4px;background:rgba(255,255,255,.7)}
+.app-header .toolbar-button,.app-header .refresh-mini,.app-header .share-mini{display:inline-flex;align-items:center;justify-content:center;flex:none;width:auto;min-width:34px;min-height:30px;height:auto;padding:4px;gap:4px;border:1px solid #fff;border-radius:7px;background:#fff;color:#872044;font-size:.7rem;line-height:1.25;font-weight:750;white-space:nowrap;box-shadow:none}
+.app-header .toolbar-button[aria-expanded="true"],.app-header button:hover{background:#fbe7ef}
+.title-left-tools{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:4px;min-width:0}.title-disclosure-tools{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:4px}
+.title-right-tools{display:flex;flex-direction:column;align-items:flex-end;gap:3px;margin-left:auto;flex:none}
+.share-update-tools{display:flex;align-items:center;gap:4px}
+.app-header .admin-link{display:inline-flex;align-items:center;justify-content:flex-end;min-height:22px;padding:1px 3px;color:#fff;font-size:.7rem;line-height:1.25;white-space:nowrap;text-underline-offset:3px}
+.app-header .admin-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.app-header .admin-link-row{display:flex;align-items:center;justify-content:flex-end}
+.app-header button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.title-panel{min-width:0;max-width:100%}
+.title-panel[hidden]{display:none}
+.title-detail-body{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:.75rem;line-height:1.6;overflow-wrap:anywhere}
+.title-detail-body p{margin:0 0 6px}
+.title-detail-body p:last-child{margin-bottom:0}
+.home-help-body{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.home-help-body section{min-width:0}
+.home-help-body>.panel-actions,.home-help-body>.home-browser-tools{grid-column:1/-1;margin-top:0}
+.browser-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.home-help-body .browser-launch,.share-panel .browser-launch{display:inline-flex;align-items:center;min-height:34px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--blue);font:inherit;font-weight:750;line-height:1.4;text-decoration:none;white-space:normal;text-align:left}
+.home-help-body .browser-launch:focus-visible,.share-panel .browser-launch:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.share-panel .browser-launch{min-height:44px;font-size:14px;touch-action:manipulation}
+.home-url-fallback{display:block;width:100%;min-height:62px;margin:6px 0;padding:6px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;overflow-wrap:anywhere}
+#homeCopyStatus:empty{display:none}
+.home-help-body h2{margin:0 0 5px;font-size:1rem;font-weight:850}
+.home-help-body ol{margin:0 0 6px;padding-left:1.4em}
+.home-help-body li+li{margin-top:3px}
+.home-help-body details{min-width:0;border-top:1px solid var(--line);padding-top:10px}
+.home-help-body summary{cursor:pointer;min-height:44px;display:list-item;align-content:center;font-weight:750;color:var(--blue)}
+.home-help-body .home-intro{margin:0;font-size:.9rem;color:var(--ink)}
+.home-help-body .home-steps{font-size:.95rem;line-height:1.8}
+.home-help-body .home-steps li+li{margin-top:10px}
+.home-help-body .browser-launch{min-height:44px}
+.home-help-body a{display:inline-block;padding:4px 0;color:var(--blue);font-weight:700;text-underline-offset:3px}
+.contact-link{display:inline-flex;align-items:center;min-height:32px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--blue);font-size:.75rem;font-weight:750;text-underline-offset:3px}
+.contact-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.panel-actions{display:flex;justify-content:flex-end;margin-top:8px}
+#footerDisclaimer .panel-actions{align-items:center;gap:8px}
+
+.app-header .panel-close,.app-footer .panel-close{min-height:32px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--blue);font-size:.75rem;font-weight:750}
+.app-header .panel-close:hover,.app-footer .panel-close:hover{background:var(--card)}
+.app-header .panel-close:focus-visible,.app-footer .panel-close:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.creator-logo{display:inline-flex;align-items:center;min-width:0;max-width:100%;padding:4px 6px;border:1px solid var(--line);border-radius:7px;background:#fff;line-height:1}
+.creator-logo .ylogo-svg{display:block;width:122px;height:22px;max-width:100%}
+.disclaimer-logo{display:flex;justify-content:flex-start;margin-top:8px}
+.app-footer{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px;width:min(100%,980px);margin:10px auto 0;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--muted);font-size:.75rem;line-height:1.5;text-align:left}
+.app-footer>.toolbar-button{display:inline-flex;align-items:center;justify-content:center;justify-self:start;min-width:0;max-width:100%;min-height:30px;padding:4px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font-size:.7rem;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.app-footer>.toolbar-button[aria-expanded="true"],.app-footer>.toolbar-button:hover{background:var(--card);border-color:var(--blue)}
+.app-footer>.toolbar-button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app-footer>.title-panel{grid-column:1/-1}
+.app-footer>.admin-link{grid-column:1/-1;justify-self:end;display:inline-flex;align-items:center;min-height:36px;padding:4px 6px;color:var(--blue);font-size:.875rem;text-underline-offset:3px}
+.app-footer>.admin-link[hidden]{display:none}
+@media(max-width:599px){.home-help-body{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media print{.app-header{background:none;color:#111;box-shadow:none;border:1px solid #888}.app-header h1{color:#111;text-shadow:none}.title-tools,.title-panel{display:none!important}}
+.distribution-warning{margin:0 0 10px;padding:12px;border:2px solid var(--danger);border-radius:12px;background:var(--card);font-size:.875rem;line-height:1.6;overflow-wrap:anywhere}
+.distribution-warning h2{margin:0 0 6px;font-size:1rem;color:var(--danger)}.distribution-warning p{margin:0 0 8px}.distribution-warning a{color:var(--blue);font-weight:800}.usage-terms a{color:var(--blue);overflow-wrap:anywhere}
+[hidden]{display:none!important}
+
+/* Local display preferences; standard preserves the existing system appearance. */
+:root{--font-gothic:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;--font-mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP",serif;--font-mono:"SFMono-Regular",Menlo,Consolas,"Noto Sans Mono CJK JP",monospace;--app-font:var(--font-gothic)}
+:root[data-display-font="mincho"]{--app-font:var(--font-mincho)}
+:root[data-display-font="mono"]{--app-font:var(--font-mono)}
+body{font-family:var(--app-font)}
+:root[data-display-theme="blue"]{color-scheme:light;--bg:#edf5ff;--card:#fff;--ink:#152641;--muted:#53657e;--line:#ccddef;--orange:#2563eb;--orange-soft:#dbeafe;--pink:#4f46e5;--pink-soft:#e0e7ff;--blue:#1d4ed8;--green:#0f766e;--danger:#b42318;--shadow:0 8px 24px rgba(29,78,216,.08);--theme-from:#1d4ed8;--theme-to:#4338ca;--theme-hover:#dbeafe;--theme-need:#1e40af;--theme-family-need:#3730a3;--theme-notice:#dbeafe;--theme-copy:#fff}
+:root[data-display-theme="pink"]{color-scheme:light;--bg:#fff1f7;--card:#fff;--ink:#4e1731;--muted:#7b5266;--line:#f1cadb;--orange:#be185d;--orange-soft:#fce7f3;--pink:#9d174d;--pink-soft:#fde8ee;--blue:#9d174d;--green:#166534;--danger:#b42318;--shadow:0 8px 24px rgba(190,24,93,.08);--theme-from:#be185d;--theme-to:#9333ea;--theme-hover:#fce7f3;--theme-need:#9d174d;--theme-family-need:#831843;--theme-notice:#fce7f3;--theme-copy:#fff}
+:root[data-display-theme="green"]{color-scheme:light;--bg:#edf9f3;--card:#fff;--ink:#173f30;--muted:#4e6e60;--line:#c9e6d7;--orange:#047857;--orange-soft:#d1fae5;--pink:#0e7490;--pink-soft:#cffafe;--blue:#047857;--green:#166534;--danger:#b42318;--shadow:0 8px 24px rgba(4,120,87,.08);--theme-from:#047857;--theme-to:#0e7490;--theme-hover:#d1fae5;--theme-need:#065f46;--theme-family-need:#155e75;--theme-notice:#d1fae5;--theme-copy:#fff}
+:root[data-display-theme="dark"]{color-scheme:dark;--bg:#10141f;--card:#1b2230;--ink:#f3f5fb;--muted:#b4bfd2;--line:#3b4960;--orange:#fb923c;--orange-soft:#402719;--pink:#f9a8d4;--pink-soft:#402132;--blue:#9fbaff;--green:#79e0b0;--danger:#ff9b9b;--shadow:none;--theme-from:#283c66;--theme-to:#644571;--theme-hover:#303b50;--theme-need:#ffb27e;--theme-family-need:#ffb6d6;--theme-notice:#23385e;--theme-copy:#111827}
+html[data-display-theme]:not([data-display-theme="standard"]) .app-header{background:linear-gradient(115deg,var(--theme-from),var(--theme-to))}
+html[data-display-theme]:not([data-display-theme="standard"]) .app-header .toolbar-button,html[data-display-theme]:not([data-display-theme="standard"]) .app-header .refresh-mini,html[data-display-theme]:not([data-display-theme="standard"]) .app-header .share-mini{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-display-theme]:not([data-display-theme="standard"]) .app-header .toolbar-button[aria-expanded="true"],html[data-display-theme]:not([data-display-theme="standard"]) .app-header button:hover{background:var(--theme-hover)}
+html[data-display-theme]:not([data-display-theme="standard"]) .notice{background:var(--theme-notice)}
+html[data-display-theme]:not([data-display-theme="standard"]) .mission .num{color:var(--blue)}
+html[data-display-theme]:not([data-display-theme="standard"]) .open .mission .need{background:var(--orange-soft);color:var(--theme-need)}
+html[data-display-theme]:not([data-display-theme="standard"]) .family .mission .need{background:var(--pink-soft);color:var(--theme-family-need)}
+html[data-display-theme]:not([data-display-theme="standard"]) .copy-btn{color:var(--theme-copy)}
+.display-settings-body{display:grid;gap:12px}
+.display-settings-body fieldset{min-width:0;margin:0;padding:0;border:0}
+.display-settings-body legend{margin-bottom:6px;font-weight:850;font-size:.85rem}
+.display-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.display-theme-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.display-choice{display:block;position:relative;min-width:0;cursor:pointer}
+.display-choice input{position:absolute;width:1px;height:1px;opacity:0}
+.display-choice span{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:7px 4px;border:2px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-size:.8rem;font-weight:750;text-align:center;overflow-wrap:anywhere}
+.display-choice input:checked+span{border-color:var(--blue);background:var(--bg);box-shadow:inset 0 0 0 1px var(--blue)}
+.display-choice input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.display-choice .theme-swatch{flex:none;width:13px;height:13px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.font-gothic{font-family:var(--font-gothic)}.font-mincho{font-family:var(--font-mincho)}.font-mono{font-family:var(--font-mono)}
+.display-settings-note,.display-settings-status{margin:0!important;color:var(--muted);font-size:.72rem;line-height:1.6}
+.display-settings-status:empty{display:none}
+.display-settings-actions{gap:6px;flex-wrap:wrap}
+@media(max-width:499px){.display-theme-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Blank, page-local paste confirmation beside each bulk-copy button. */
+.copy-memo-row{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin:4px 6px 8px;align-items:stretch}
+.copy-memo-row .copy-btn{width:100%;margin:0;min-width:0}
+.department>.free-memo{margin:6px 6px 8px}
+.free-memo{display:flex;flex-direction:column;gap:3px;min-width:0;color:var(--muted);font-size:.65rem;font-weight:750}
+.free-memo textarea{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:64px;padding:6px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.35;resize:vertical}
+.free-memo textarea:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+@media print{.copy-memo-row,.free-memo{display:none!important}}
+
+.app-footer{grid-template-columns:minmax(0,1fr)}.footer-actions{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:6px}.footer-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;height:auto;min-width:0;width:auto;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit;font-size:.75rem;font-weight:750}.footer-actions button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.footer-actions button[aria-expanded="true"]{border-color:var(--blue)}
+
+.app-header{padding:5px 6px;gap:3px}.header-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.header-top h1{min-width:0}.title-tools{padding:0;margin:0;gap:4px;align-items:center}.title-left-tools,.title-right-tools{flex-direction:row;align-items:center}.app-header .toolbar-button,.app-header .refresh-mini{min-height:26px;padding:3px 5px}.footer-actions .admin-link-row{margin-left:auto;display:flex;align-items:center;justify-content:flex-end;min-height:34px}.footer-actions .admin-link{display:inline-flex;align-items:center;min-height:34px;padding:4px 0 4px 8px;color:var(--blue);font-size:.75rem;white-space:nowrap;text-underline-offset:3px}.footer-actions .admin-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Mobile usability: preserve two columns; keep answer rows compact. */
+button,a,input,summary,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+html:not([data-display-theme]) .open .copy-btn,html[data-display-theme="standard"] .open .copy-btn{background:#c2410c}
+html:not([data-display-theme]) .family .copy-btn,html[data-display-theme="standard"] .family .copy-btn{background:#be185d}
+@media(max-width:699px){
+ .app-header .toolbar-button,.app-header .refresh-mini,.app-header .share-mini,.app-header .panel-close,.app-footer .panel-close,.footer-actions .share-mini,.footer-actions button,.contact-link,.home-help-body .browser-launch,.share-panel .browser-launch{min-height:44px;height:auto;font-size:.8125rem;padding:8px 10px}
+ .app-header .refresh-mini{min-width:44px}
+ .footer-actions .admin-link,.footer-actions .admin-link-row{min-height:44px;font-size:.8125rem}
+ .month-row{grid-template-columns:44px minmax(0,1fr) 44px}
+ .nav,.month-input,.quick{min-height:44px}
+ .month-input,.manual-copy,.home-url-fallback{font-size:16px}
+ .quick-row{scrollbar-width:thin;scroll-snap-type:x proximity;padding-bottom:5px}
+ .quick-row::-webkit-scrollbar{display:block;height:4px}
+ .quick-row::-webkit-scrollbar-thumb{background:var(--muted);border-radius:4px}
+ .quick{scroll-snap-align:center;font-size:.8125rem}
+ .departments{gap:6px}
+ .department h2{white-space:normal;overflow-wrap:anywhere;line-height:1.4;font-size:.9375rem}
+ .period{font-size:.75rem;line-height:1.5}
+ .copy-memo-row{grid-template-columns:minmax(0,1fr);gap:7px;margin:6px}
+ .copy-memo-row .copy-btn{min-height:48px;font-size:.8125rem;padding:7px 4px}
+ .copy-btn>span{white-space:normal;overflow-wrap:anywhere}
+ .free-memo>span,.free-memo label{font-size:.75rem}
+ .free-memo textarea{min-height:64px;cursor:text}
+ .missions{gap:1px;padding:0 3px 4px}
+ .mission{min-height:24px;padding:0 2px;font-size:.75rem;letter-spacing:0;line-height:1.2;align-items:center}
+ .mission .num{font-size:.625rem;flex:none}
+ .mission .need{font-size:.625rem;margin-right:3px;padding:1px 2px}
+ .mission .answer-copy{min-height:24px;font-size:inherit;line-height:1.2;padding:1px 0;overflow-wrap:anywhere}
+ .locked-note,.status,.header-note{font-size:.75rem;line-height:1.6}
+ .title-tools{overflow-x:visible;gap:7px}
+ .detail-body,.home-help-body{font-size:.875rem;line-height:1.7;overflow-wrap:anywhere}
+ .toast{border-radius:12px;font-size:.875rem;line-height:1.5}
+ summary{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.refresh-mini:active,.share-mini:active,.copy-btn:active{transform:none}}
+.event-selection{margin:8px 0;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}.event-selection select{font:inherit;font-size:16px;min-height:44px;width:100%;margin-top:4px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px}.event-selection p{margin:4px 0;overflow-wrap:anywhere;font-size:.85rem}.event-selection #eventNotice{color:var(--muted)}
 </style>
-<body data-tool="challenge" data-pin="">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style id="department-status-style">.department-status{margin:6px 0;font-size:.75rem;line-height:1.5;color:var(--ink);font-weight:750;overflow-wrap:anywhere}.department-status small{color:var(--muted);font-weight:500}.locked-note p{margin:6px 0 0;font-weight:500;line-height:1.6}.answer-evidence{margin:6px;font-size:.75rem;box-shadow:none}.answer-evidence summary{min-height:44px;padding:8px;font-size:.75rem}.answer-evidence p{padding:0 8px;line-height:1.5}.answer-evidence ol{list-style:none;padding:0 8px;margin:0}.answer-evidence li{padding:8px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;line-height:1.6}.answer-evidence a{display:inline-block;padding:6px 0;color:var(--blue)}</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<style>.app-header>.header-top{display:block}.header-top .author-credit{display:block;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;text-transform:none;margin-top:2px}.tools-home{display:flex;align-items:center;justify-content:flex-end;width:fit-content;min-height:48px;margin-left:auto;padding:0 8px;font:600 12px/1.4 system-ui,sans-serif;white-space:nowrap;color:#234d85;background:white;text-decoration:underline;text-underline-offset:3px;border-radius:8px;touch-action:manipulation}</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- BEGIN app icons -->
+<link rel="apple-touch-icon" sizes="180x180" href="https://yoshi2027s.github.io/challenge/icons/poco-challenge-v1-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://yoshi2027s.github.io/challenge/icons/poco-challenge-v1-32.png">
+<link rel="manifest" href="https://yoshi2027s.github.io/challenge/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="ポコチャレ先生">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<!-- END app icons -->
+<style id="title-date-alignment">.app-header{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:6px;row-gap:3px}.app-header>.header-top{grid-column:1;grid-row:1}.app-header>.title-tools{grid-column:1 / -1;grid-row:2;min-width:0;max-width:100%;overflow:visible;gap:2px;margin:0;padding:0;align-items:center;justify-content:space-between;flex-wrap:nowrap}.app-header>#collectionShareTools{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0;max-width:100%}.app-header>.title-left-tools{flex-direction:row}.app-header .title-left-tools{flex-direction:row;flex-wrap:nowrap;align-items:center}.app-header .title-tools button{height:28px;min-height:28px}.app-header .title-left-tools,.app-header .title-right-tools{flex-shrink:1;min-width:0;gap:2px}.app-header .title-tools button{font-size:clamp(9px,2.6vw,11px);padding:3px;min-width:0;gap:0;letter-spacing:0}.app-header .title-right-tools{flex-direction:row}.app-header .title-left-tools{flex:1}.app-header .title-tools button{flex-shrink:1}.app-header .title-tools{padding:3px 0}.app-header .title-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}.app-header>.title-panel{grid-column:1 / -1}</style>
+<style id="compact-footer-row">.app-footer{display:block}.app-footer .footer-row{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px;max-width:100%;overflow-x:auto}.footer-row>*{flex-shrink:0;white-space:nowrap}.footer-row .tool-creator-footer{display:block;margin:0;padding:0;width:auto}.footer-row .tool-creator-logo{font-size:11px!important;padding:3px 6px!important}.footer-row #toolReleaseVersion{margin:0;font-size:11px;line-height:1.3}.footer-row #displaySettingsToggle{font-size:11px;padding:4px 6px}.footer-row #adminFooter{margin-left:auto}.footer-row #adminFooter[hidden]{display:none}.footer-row #adminPage{font-size:11px;padding:4px 0}.app-footer>.title-panel{margin-top:6px}</style>
+</head>
+<body><div id="gate" style="padding:2rem;text-align:center"><p role="status" id="opening">公開状態を確認中…</p><a href="/">自作ツール置き場に戻る</a></div><template id="content">
 <main>
-<h1>ぽこチャレ先生</h1>
-<p role="status">ツールを開いています…</p>
-<a href="https://yoshi2027s.github.io/">自作ツール置き場に戻る</a>
-<a id="original" href="https://pococha-challenge.freefreelife2000.chatgpt.site/" rel="noreferrer" hidden>従来の配信ページで開く</a>
-<noscript>JavaScriptを有効にして再読み込みしてください。</noscript>
+<a class="tools-home" href="https://yoshi2027s.github.io/" target="_blank" rel="noopener noreferrer">自作ツール置き場</a>
+<header class="app-header">
+<div class="header-top"><h1>ポコチャレ先生</h1><span class="author-credit">By Yoshi1012</span></div>
+
+<div class="title-tools" role="group" aria-label="タイトル欄の操作">
+<div class="title-left-tools">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<button class="toolbar-button" id="disclaimerToggle" type="button" aria-expanded="false" aria-controls="footerDisclaimer">必ずお読みください</button>
+<button class="toolbar-button" id="homeScreenToggle" type="button" aria-expanded="false" aria-controls="homeScreenHelp">ホーム画面へ追加</button>
+
+</div>
+<div class="title-right-tools"><button class="toolbar-button" id="displaySettingsToggle" type="button" aria-expanded="false" aria-controls="displaySettings">画面設定</button><button class="share-mini" id="sharePage" type="button" aria-expanded="false" aria-controls="sharePanel" aria-label="このページを共有" title="共有">共有</button>
+
+
+
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="title-panel" id="footerDisclaimer" aria-labelledby="disclaimerToggle" hidden>
+<div class="title-detail-body"><p>当サイトは、Pocochaの非公式参考ツールです。最新の情報は、Pococha公式アプリでご確認ください。</p><p>当サイトの利用により生じた不具合やトラブル等について、運営者は一切の責任を負いません。ご自身の判断と責任においてご利用ください。</p><div class="panel-actions"><button class="panel-close" id="closeDisclaimer" type="button" data-close-panel aria-label="必ずお読みくださいを閉じる">閉じる</button></div>
+<div class="disclaimer-logo"></div></div>
+</section>
+<section class="title-panel" id="homeScreenHelp" aria-labelledby="homeScreenToggle" hidden>
+<div class="home-help-body title-detail-body">
+<p class="home-intro">スマホの最初の画面に、このツールのボタンを置けます。</p>
+<section aria-labelledby="iphoneHelpTitle">
+<h2 id="iphoneHelpTitle">iPhoneの方</h2>
+<ol class="home-steps">
+<li><a class="browser-launch" href="x-safari-https://yoshi2027s.github.io/challenge/" aria-describedby="safariLaunchNote">Safari（サファリ）で開く</a> を押す。</li>
+<li><strong>「共有」</strong>（四角と↑のマーク）を押す。</li>
+<li><strong>「ホーム画面に追加」→「追加」</strong>を押す。</li>
+</ol>
+<p>これで完了！ 次からは、できたボタンを押すだけです。</p>
+</section>
+<details>
+<summary>iPhoneでChromeを使う方</summary>
+<section aria-labelledby="iphoneChromeHelpTitle">
+<h2 id="iphoneChromeHelpTitle">Chrome（クローム）で追加</h2>
+<ol>
+<li><a class="browser-launch" href="googlechromes://yoshi2027s.github.io/challenge/">Chromeで開く（iPhone・iPad）</a> を押す。</li>
+<li>「共有」を押す。</li>
+<li>「ホーム画面に追加」→「追加」を押す。</li>
+</ol>
+</section>
+</details>
+<details>
+<summary>Android（アンドロイド）の方</summary>
+<section aria-labelledby="androidHelpTitle">
+<h2 id="androidHelpTitle">Chrome（クローム）で追加</h2>
+<ol>
+<li><a class="browser-launch" href="intent://yoshi2027s.github.io/challenge/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fyoshi2027s.github.io%2Fchallenge%2F;end">Chromeで開く（Android）</a> を押す。</li>
+<li>右上の「⋮」を押し、「インストールしてショートカットを作成」→「ショートカットを作成」を選ぶ。</li>
+<li>「追加」を押す。</li>
+</ol>
+</section>
+</details>
+<details>
+<summary>うまくできないとき</summary>
+<p id="safariLaunchNote">Safariが開かないときは、下の「リンクをコピー」を押し、Safariの上か下にある検索する欄に貼り付けてください。</p>
+<div class="browser-links"><button class="browser-launch" id="copyHomeUrl" type="button">リンクをコピー</button><a class="browser-launch" href="https://yoshi2027s.github.io/challenge/" target="_blank" rel="noopener noreferrer">このツールを開く</a></div>
+<textarea id="homeUrlFallback" class="home-url-fallback" readonly aria-label="SafariやChromeに貼り付けるURL" hidden>https://yoshi2027s.github.io/challenge/</textarea>
+
+<p>「共有」が見つからないときは、Safariのメニューを押して探してください。</p>
+<p>「ホーム画面に追加」がないときは、共有の一覧を下へ動かし、「アクションを編集」を押してください。</p>
+<p>「ウェブアプリとして開く」が出たら、オンにして「追加」を押してください。</p>
+<p>Chromeを使うには、Chromeアプリが必要です。</p>
+<div class="browser-links"><a href="https://apps.apple.com/jp/app/safari/id1146562112" target="_blank" rel="noopener noreferrer">Safariを入れる</a><a href="https://apps.apple.com/jp/app/google-chrome/id535886823" target="_blank" rel="noopener noreferrer">Chromeを入れる（iPhone）</a><a href="https://play.google.com/store/apps/details?id=com.android.chrome&amp;hl=ja" target="_blank" rel="noopener noreferrer">Chromeを入れる（Android）</a></div>
+<p>もっと知りたい方：<a href="https://support.apple.com/ja-jp/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener noreferrer">Appleの説明</a>・<a href="https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DiOS&amp;hl=ja" target="_blank" rel="noopener noreferrer">Chromeの説明（iPhone）</a>・<a href="https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DAndroid&amp;hl=ja" target="_blank" rel="noopener noreferrer">Chromeの説明（Android）</a></p>
+</details>
+<div class="panel-actions"><button class="panel-close" id="closeHomeScreenHelp" type="button" data-close-panel aria-label="ホーム画面へ追加の説明を閉じる">閉じる</button></div>
+</div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="title-panel" id="displaySettings" aria-labelledby="displaySettingsToggle" hidden>
+<div class="title-detail-body display-settings-body">
+<fieldset><legend>文字フォント</legend><div class="display-choice-grid">
+<label class="display-choice"><input type="radio" name="displayFont" value="gothic" data-display-setting="font" checked><span class="font-gothic">ゴシック</span></label>
+<label class="display-choice"><input type="radio" name="displayFont" value="mincho" data-display-setting="font"><span class="font-mincho">明朝</span></label>
+<label class="display-choice"><input type="radio" name="displayFont" value="mono" data-display-setting="font"><span class="font-mono">等幅</span></label>
+</div></fieldset>
+<fieldset><legend>カラーテーマ</legend><div class="display-choice-grid display-theme-grid">
+<label class="display-choice"><input type="radio" name="displayTheme" value="standard" data-display-setting="theme" checked><span><i class="theme-swatch" style="background:linear-gradient(120deg,#b94b05,#bd2266)" aria-hidden="true"></i>標準</span></label>
+<label class="display-choice"><input type="radio" name="displayTheme" value="blue" data-display-setting="theme"><span><i class="theme-swatch" style="background:#2563eb" aria-hidden="true"></i>ブルー</span></label>
+<label class="display-choice"><input type="radio" name="displayTheme" value="pink" data-display-setting="theme"><span><i class="theme-swatch" style="background:#be185d" aria-hidden="true"></i>ピンク</span></label>
+<label class="display-choice"><input type="radio" name="displayTheme" value="green" data-display-setting="theme"><span><i class="theme-swatch" style="background:#047857" aria-hidden="true"></i>グリーン</span></label>
+<label class="display-choice"><input type="radio" name="displayTheme" value="dark" data-display-setting="theme"><span><i class="theme-swatch" style="background:#10141f" aria-hidden="true"></i>ダーク</span></label>
+</div></fieldset>
+
+<p class="display-settings-note">選択するとすぐに反映されます。設定はこの端末・ブラウザーに保存されます。標準テーマは端末の明るい／暗い表示に合わせます。フォントの見え方は端末によって異なります。</p>
+
+<div class="panel-actions display-settings-actions"><button class="panel-close" id="resetDisplaySettings" type="button">初期設定に戻す</button><button class="panel-close" id="closeDisplaySettings" type="button" data-close-panel aria-label="画面設定を閉じる">閉じる</button></div>
+</div></section>
+<div id="collectionShareTools"><p class="header-note" id="answerCollectionUpdated" style="display:grid;grid-template-columns:max-content;row-gap:2px;align-items:center;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 0 auto;padding:4px 8px;border:1px solid #94a3b8;border-left:4px solid #1e40af;border-radius:8px;background:#f8fafc;color:#172554;font-size:11px;font-weight:700;line-height:1.5;text-align:right;white-space:nowrap;text-shadow:none"><span>解答最終収集日時</span><time title="日本時間" datetime="2026-11-05T20:06:41.618Z">2026/11/06 05:06</time></p></div>
+<section class="title-panel share-panel" id="sharePanel" aria-labelledby="sharePage" hidden>
+<div class="title-detail-body"><p><strong>共有・ブラウザーで開く</strong></p>
+<div class="browser-links"><button class="browser-launch" id="shareSystem" type="button">端末の共有メニュー</button><button class="browser-launch" id="copyShareUrl" type="button">URLをコピー</button></div>
+<div class="browser-links"><a class="browser-launch" id="shareChromeIOS" href="googlechromes://yoshi2027s.github.io/challenge/">Chromeで開く（iPhone・iPad）</a><a class="browser-launch" id="shareChromeAndroid" href="intent://yoshi2027s.github.io/challenge/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Fyoshi2027s.github.io%2Fchallenge%2F;end">Chromeで開く（Android）</a><a class="browser-launch" id="shareSafari" href="x-safari-https://yoshi2027s.github.io/challenge/" aria-describedby="shareBrowserNote">Safariで開く（対応端末）</a></div>
+<p id="shareBrowserNote">表示中の年月・開催種類を引き継いで開きます。端末やブラウザーの設定によって直接開けない場合は、URLをコピーして貼り付けてください。</p>
+<p id="shareStatus" role="status" aria-live="polite"></p>
+<textarea class="home-url-fallback" id="shareUrlFallback" aria-label="共有するURL" readonly hidden></textarea>
+<div class="panel-actions"><button class="panel-close" id="closeShare" type="button" aria-label="共有メニューを閉じる">閉じる</button></div></div>
+</section>
+</header>
+<section class="distribution-warning" id="distributionWarning" role="alert" hidden>
+<h2>正規公開先をご利用ください</h2>
+<p>このURLは正規公開先ではありません。所有者の許可のない改変・改造（AI使用を含む）や、ファイルの再配布・別サイトへの再公開は許可していません。</p>
+<a href="https://yoshi2027s.github.io/challenge/" rel="noopener noreferrer">GitHub版を開く</a>
+</section>
+<section id="answerVersionNotice" class="notice" role="status" hidden><p id="answerVersionMessage"></p><button id="answerVersionReload" class="toolbar-button" type="button" hidden>最新版を開く</button></section>
+<section class="controls" aria-label="年月選択"><div class="month-row"><button class="nav" id="prev" type="button" aria-label="前月">‹</button><input class="month-input" id="month" type="month" min="2026-01" max="2026-10" value="2026-10" aria-label="表示する年月"><button class="nav" id="next" type="button" aria-label="翌月">›</button></div><div class="quick-row" id="quick"></div></section>
+<section class="event-selection" aria-label="開催種類の選択"><div id="eventControls" hidden><label for="event">開催種類</label><select id="event" aria-describedby="eventNotice"></select></div><p id="eventContext" class="status"></p><p id="eventNotice" class="status" role="status" aria-live="polite"></p></section>
+<section class="notice" aria-label="操作とお問い合わせの案内">
+<ul><li>端末用フリーメモはこの端末・ブラウザーだけに保存され、他の人や端末とは共有されません。一括コピーした内容も編集できます</li><li>解答を直接クリックで個別コピー可</li></ul>
+</section>
+<section id="answerRecovery" class="notice" role="alert" hidden><p>解答を表示できませんでした。ページを開き直してください。</p><button id="answerRecoveryRetry" class="toolbar-button" type="button">ページを開き直す</button><p>選択中の年月・開催種類を保って再読み込みします。入力途中のメモは失われる場合があります。</p></section>
+<section class="departments" id="departments" aria-live="polite"><p class="status" role="status">解答を読み込んでいます。表示されない場合はページを開き直してください。</p></section>
+<footer class="app-footer" aria-label="制作者・バージョン・管理"><div class="footer-actions footer-row"><div class="tool-creator-footer"><span class="tool-creator-logo" aria-label="制作者 Yoshi1012" style="display:inline-block;max-width:100%;box-sizing:border-box;padding:8px 18px 9px;border:1px solid #1676bc;border-left:3px solid #36c5ff;border-radius:3px;background:linear-gradient(115deg,#02050b 0%,#0b1d31 55%,#03070e 100%);color:#66d5ff;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:900;font-style:italic;letter-spacing:.08em;line-height:1.3;text-shadow:0 0 8px #008cce;box-shadow:inset 0 1px 0 #24618a,0 3px 12px #001c3c55">Yoshi1012</span></div><p class="status" id="toolReleaseVersion" title="最終更新バージョン" aria-label="最終更新バージョン：第210版"><strong>第210版</strong></p><div id="adminFooter" class="admin-link-row" hidden>
+<a id="adminPage" class="admin-link" href="https://pococha-challenge.freefreelife2000.chatgpt.site/admin" target="_blank" rel="noopener noreferrer" aria-label="管理ページを新しいタブで開く" title="新しいタブで開く" hidden>管理ページ</a>
+</div></div></footer>
 </main>
-<iframe hidden title="ぽこチャレ先生" referrerpolicy="origin" allow="clipboard-write; web-share; fullscreen"
-  sandbox="allow-same-origin allow-scripts allow-popups allow-popups-to-escape-sandbox allow-forms allow-modals allow-downloads"></iframe>
-<script src="../app-frame.js?v=1"></script>
-</body></html>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+
+
+
+
+
+</template><script id="display-settings-controls" type="text/plain">
+(() => {
+  'use strict';
+  const key = 'pococha_answers_display_settings_v1';
+  const fonts = ['gothic', 'mincho', 'mono'];
+  const themes = ['standard', 'blue', 'pink', 'green', 'dark'];
+  const root = document.documentElement;
+  const normalize = value => ({
+    font: fonts.includes(value?.font) ? value.font : 'gothic',
+    theme: themes.includes(value?.theme) ? value.theme : 'standard'
+  });
+  let settings = normalize(null);
+  try { settings = normalize(JSON.parse(localStorage.getItem(key))); } catch { /* Use defaults when device storage is unavailable or invalid. */ }
+  const apply = () => {
+    root.dataset.displayFont = settings.font;
+    root.dataset.displayTheme = settings.theme;
+  };
+  apply();
+  document.addEventListener('challenge-ready', () => {
+    const panel = document.getElementById('displaySettings');
+    const status = document.getElementById('displaySettingsStatus');
+    if (!panel || !status) return;
+    const controls = [...panel.querySelectorAll('input[data-display-setting]')];
+    const sync = () => controls.forEach(input => { input.checked = input.value === settings[input.dataset.displaySetting]; });
+    const save = () => {
+      try {
+        localStorage.setItem(key, JSON.stringify(settings));
+        status.textContent = 'この端末に設定を保存しました。';
+      } catch {
+        status.textContent = '設定を反映しました。この画面では保存できないため、再表示すると元に戻ります。';
+      }
+    };
+    sync();
+    controls.forEach(input => input.addEventListener('change', () => {
+      if (!input.checked) return;
+      const field = input.dataset.displaySetting;
+      if (field !== 'font' && field !== 'theme') return;
+      settings = normalize({ ...settings, [field]: input.value });
+      apply();
+      sync();
+      save();
+    }));
+    document.getElementById('resetDisplaySettings')?.addEventListener('click', () => {
+      settings = normalize(null);
+      apply();
+      sync();
+      save();
+    });
+  }, { once: true });
+})();
+</script>
+<script id="distribution-guard" type="text/plain">
+// This client-side check is removable. It is a distribution notice, not DRM,
+// proof of AI use, or a report about the person opening the page.
+(() => {
+  const github=location.origin==='https://yoshi2027s.github.io' && ['/challenge/','/challenge/index.html'].includes(location.pathname);
+  const sites=false;
+  // Keep local development usable. A local preview is not an official release.
+  const preview = location.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const permitted = github || sites || preview;
+  Object.defineProperty(globalThis, 'pocochaOfficialContext', { value: permitted, writable: false, configurable: false });
+  if (permitted) return;
+  document.getElementById('distributionWarning').hidden = false;
+  document.querySelector('.controls').hidden = true;
+  document.getElementById('departments').hidden = true;
+  for (const id of ['sharePage', 'refreshPage', 'homeScreenToggle']) { const control = document.getElementById(id); if (control) control.disabled = true; }
+  // Do not send unauthenticated clone reports, URLs, or personal data.
+})();
+</script>
+<script id="answer-recovery" type="text/plain">
+(() => {
+ 'use strict';
+ if(!globalThis.pocochaOfficialContext)return;
+ const answers=document.getElementById('departments');
+ const panel=document.getElementById('answerRecovery');
+ const retry=document.getElementById('answerRecoveryRetry');
+ if(!answers||!panel||!retry)return;
+ const show=()=>{
+  if(answers.dataset.answerState==='ready')return;
+  answers.innerHTML='';
+  answers.dataset.answerState='failed';
+  panel.hidden=false;
+ };
+ // Generic recovery only: do not display or send stack traces, URLs or memos.
+ globalThis.addEventListener?.('error',show);
+ globalThis.addEventListener?.('unhandledrejection',show);
+ setTimeout(show,8000);
+ retry.addEventListener('click',()=>location.reload());
+})();
+</script>
+<script id="title-panel-controls" type="text/plain">
+(() => {
+  for (const [toggleId, panelId] of [['displaySettingsToggle', 'displaySettings'], ['homeScreenToggle', 'homeScreenHelp'], ['disclaimerToggle', 'footerDisclaimer']]) {
+    const toggle = document.getElementById(toggleId);
+    const panel = document.getElementById(panelId);
+    const setOpen = open => {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(panel.hidden));
+    panel.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); setOpen(false); toggle.focus(); } });
+    panel.querySelector('[data-close-panel]')?.addEventListener('click', () => {
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+  const homeUrl = 'https://yoshi2027s.github.io/challenge/';
+  document.getElementById('copyHomeUrl').addEventListener('click', async () => {
+    const field = document.getElementById('homeUrlFallback');
+    const status = document.getElementById('homeCopyStatus');
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(homeUrl);
+      field.hidden = true;
+      status.textContent = 'コピーしました。SafariやChromeの検索する欄に貼り付けてください。';
+    } catch {
+      field.hidden = false;
+      field.value = homeUrl;
+      field.focus();
+      field.select();
+      status.textContent = '下のリンクを長押ししてコピーしてください。';
+    }
+  });
+})();
+</script>
+<script id="answer-version-notice" type="text/plain">
+const ANSWER_PAGE_VERSION=210;
+(() => {
+ 'use strict';
+ if(!globalThis.pocochaOfficialContext)return;
+ const panel=document.getElementById('answerVersionNotice'),message=document.getElementById('answerVersionMessage'),reload=document.getElementById('answerVersionReload');
+ if(!panel||!message||!reload)return;
+ const month=()=>new Date(new Date().getTime()+9*60*60*1000).toISOString().slice(0,7);
+ const openedMonth=month();let latest=ANSWER_PAGE_VERSION,lastCheck=-Infinity,busy=false;
+ const display=()=>{
+  const notes=[];
+  if(month()!==openedMonth)notes.push('日本時間で月が変わりました。今月の解答は年月欄から選べます。');
+  if(latest>ANSWER_PAGE_VERSION)notes.push('新しい第'+latest+'版があります。メモを控えてから開き直してください。');
+  panel.hidden=!notes.length;message.textContent=notes.join(' ');reload.hidden=latest<=ANSWER_PAGE_VERSION;
+ };
+ const check=async()=>{
+  if(document.hidden)return;
+  display();
+  const time=Date.now();if(busy||typeof fetch!=='function'||(time>=lastCheck&&time-lastCheck<300000))return;
+  lastCheck=time;busy=true;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  try{const response=await fetch('./version.json',{cache:'no-store',credentials:'same-origin',signal:controller.signal});if(!response.ok)throw Error('version');const data=await response.json();if(Number.isSafeInteger(data?.version)&&data.version>latest)latest=data.version;display();}
+  catch{/* Keep the current answers and memos. Never claim a failed check is current. */}
+  finally{clearTimeout(timer);busy=false;}
+ };
+ reload.addEventListener('click',()=>location.reload());
+ document.addEventListener?.('visibilitychange',check);
+ globalThis.addEventListener?.('pageshow',check);
+ globalThis.addEventListener?.('focus',check);
+ globalThis.addEventListener?.('online',check);
+ setInterval(()=>{void check();},60000);
+ void check();
+})();
+</script>
+<script id="answers-app" type="text/plain">
+(() => {
+'use strict';
+if (!globalThis.pocochaOfficialContext) return;
+const adminOnSites=false;
+const adminOnGithub=location.origin==='https://yoshi2027s.github.io' && ['/challenge/','/challenge/index.html'].includes(location.pathname);
+document.getElementById('adminPage').hidden=!(adminOnSites||adminOnGithub);
+document.getElementById('adminFooter').hidden=document.getElementById('adminPage').hidden;
+
+
+const FAQ='https://pococha-jp.pococha.com/hc/ja/articles/31868519743385-%E3%81%BD%E3%81%93%E3%83%81%E3%83%A3%E3%83%AC';
+const HAISHIN_MAP='https://haishin-lab.com/sitemap/';
+function missions(words,family=false){const out=[];out.push({need:family?'Ｆ5人':'15人',label:words[0],f:family});out.push({need:'10人',label:'コメント'});out.push({need:'10個',label:'BOX開封'});out.push({need:'1万',label:'いいね長押し'});out.push({need:family?'Ｆ5人':'15人',label:words[1],f:family});out.push({need:'2人',label:'初見コメント'});out.push({need:'2万',label:'いいね長押し'});out.push({need:'15人',label:'コメント'});out.push({need:'15個',label:'BOX開封'});out.push({need:'20人',label:'いいねワンぽち'});out.push({need:'3人',label:'初見コメント'});out.push({need:family?'Ｆ5人':'15人',label:words[2],f:family});out.push({need:'3万',label:'いいね長押し'});return out;}
+
+const DATA={
+'2026-04':{
+ title:'2026年4月',start:'未確認',end:'未確認',
+ verified:{open:true,family:false},
+ confidence:{open:'1サイト確認',family:'未確認'},
+ labels:{open:'🟠オープン',family:'🩷ファミリー'},
+ open:missions(['復活祭','エイプリルフール','入学式']),
+ family:null,
+ lockReason:{family:'ファミリー部門の全13問を確認できる公開サイトが見つかっていないため非表示。'},
+ evidence:[
+  'オープン部門はGTオレンジの記事で全13問を確認できたため、1サイト確認ルールで収録。',
+  '解答：［01］復活祭／［05］エイプリルフール／［12］入学式。',
+  '開始・終了日時は今回確認できる資料では確定できないため「未確認」と表示。',
+  'ファミリー部門はユーザー提供画像で全13問・Ｆ条件を確認。'
+ ],
+ sources:[
+  ['全13問・オープン','GTオレンジ「4月ポコチャレ解答」','https://note.com/gt_orange/n/nb6b568e5d5c0','オープン13問と必要数を確認。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'公式の確認方法。過去4月の全問一覧ではありません。']
+ ]
+},
+'2026-05':{
+ title:'2026年5月',start:'未確認',end:'未確認',
+ verified:{open:true,family:false},
+ confidence:{open:'1サイト確認',family:'未確認'},
+ labels:{open:'🟠オープン',family:'🩷ファミリー'},
+ open:missions(['メーデー','憲法記念日','みどりの日']),
+ family:null,
+ lockReason:{family:'ファミリー部門の全13問を確認できる公開サイトが見つかっていないため非表示。'},
+ evidence:[
+  'オープン部門はGTオレンジの記事で全13問を確認できたため、1サイト確認ルールで収録。',
+  '解答：［01］メーデー／［05］憲法記念日／［12］みどりの日。',
+  'Pococha公開タグ・SNS公開ミラーでも「憲法記念日」を部分照合。',
+  '開始・終了日時は今回確認できる資料では確定できないため「未確認」と表示。'
+ ],
+ sources:[
+  ['全13問・オープン','GTオレンジ「5月ポコチャレ解答」','https://note.com/gt_orange/n/n87cbeba75728','オープン13問と必要数を確認。'],
+  ['部分照合・Pococha公開タグ','Pococha公開ライブタグ','https://www.pococha.com/en-us/app/users/b377ed81-03a4-4524-b2bf-6b4a931687f8/live-tags','MISSION5「憲法記念日」を部分照合。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'公式の確認方法。']
+ ]
+},
+'2026-06':{
+ title:'2026年6月',start:'6/11(木)15:00',end:'6/24(水)23:59',
+ verified:{open:true,family:false},
+ confidence:{open:'1サイト全問＋日程別確認',family:'対象なし'},
+ labels:{open:'⚾甲子園',family:'ファミリーなし'},
+ open:[
+  {need:'10人',label:'いいねワンぽち'},{need:'10人',label:'Pococha甲子園'},{need:'10回',label:'BOX開封'},
+  {need:'10人',label:'福岡'},{need:'3人',label:'初見コメント'},{need:'1000',label:'いいね長押し'},
+  {need:'10人',label:'始球式'},{need:'3人',label:'1K以上いいね'},{need:'10人',label:'フェリ'},
+  {need:'10人',label:'BOX開封'},{need:'5人',label:'1K以上コメント'},{need:'10人',label:'コメント'},
+  {need:'9999',label:'いいね長押し'}
+ ],
+ family:null,
+ lockReason:{family:'2026年6月は通常のオープン／withファミリーではなく「甲子園ぽこチャレ」として確認。'},
+ evidence:[
+  'GTオレンジの記事で甲子園ぽこチャレ全13問を確認できたため収録。',
+  '開催日時は同記事に6/11(木)15:00〜6/24(水)23:59と掲載。',
+  'HAISHIN Labでも甲子園ぽこチャレの開催期間6/11〜6/24を確認。',
+  '通常月と問題構成が異なるため、6月専用の13問をそのまま収録。'
+ ],
+ sources:[
+  ['全13問・甲子園','GTオレンジ「6月ポコチャレ甲子園の答え」','https://note.com/gt_orange/n/nddc6a992e59e','甲子園ぽこチャレ13問と開始・終了日時を確認。'],
+  ['開催期間','HAISHIN Lab「Pococha甲子園2026」','https://haishin-lab.com/news/2281/','甲子園ぽこチャレ6/11〜6/24を確認。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'通常ぽこチャレの確認方法。']
+ ]
+},
+'2026-08':{
+ title:'2026年8月',start:'8/7(金)15:00',end:'8/13(木)23:59',
+ verified:{open:true,family:true},
+ open:missions(['山の日','お盆休み','かき氷']),
+ family:missions(['水の日','野球','野菜'],true),
+ lockReason:{},
+ evidence:[
+  'ファミリー部門は、GTオレンジと「つばさ」の別記事で13問すべてを照合し一致。',
+  'Ｆ対象は［01］水の日・［05］野球・［12］野菜。',
+  'オープン部門もGTオレンジの記事で全13問を確認できたため、1サイト確認ルールで収録。',
+  'オープン［01］山の日は、別記事・公開SNSでも実施例を確認済み。ただし［05］お盆休み・［12］かき氷まで全問照合できていません。',
+  '提供画像で8/7(金)15:00開始・8/13(木)23:59終了を確認。画像に年の記載はありません。'
+ ],
+ sources:[
+  ['全問解答','GTオレンジ「8月ぽこチャレ解答」','https://note.com/gt_orange/n/n7539a4117976','オープン・ファミリー13問を掲載。'],
+  ['独立照合・ファミリー','つばさ「20時30分オープン予定」','https://note.com/large_drake8778/n/n83c298d890a0','ファミリー13問とＦ対象を独立照合。GTオレンジと一致。'],
+  ['部分照合・オープン','こはく「流れ星になる女」','https://note.com/kohaku_8888/n/nc4ab94fac533','8/7開始とオープン［01］山の日を確認。'],
+  ['部分照合・X公開投稿','Yahoo!リアルタイム検索「ポコチャ ありがとう」','https://search.yahoo.co.jp/realtime/search?ei=UTF-8&ifr=tl_unit&p=%E3%83%9D%E3%82%B3%E3%83%81%E3%83%A3+%E3%81%82%E3%82%8A%E3%81%8C%E3%81%A8%E3%81%86&rkf=1','アキラくん等、複数のX公開投稿で「山の日コメント」と進捗人数を確認。MISSION1の独立した部分照合。'],
+  ['イベント存在','HAISHIN Lab サイトマップ',HAISHIN_MAP,'「ぽこチャレ8月」「with ファミリー8月」の掲載を確認。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'ミッションの公式確認場所を案内。過去8月の本文そのものではありません。']
+ ]
+},
+'2026-09':{
+ title:'2026年9月',start:'9/7(月)15:00',end:'9/13(日)23:59',
+ verified:{open:true,family:true},
+ open:missions(['防災の日','カンパン','さつまいも']),
+ family:missions(['金木犀','敬老の日','シルバーウィーク'],true),
+ lockReason:{},
+ evidence:[
+  'オープン・ファミリーの解答と必要数を複数の公開資料で照合。',
+  'ファミリー限定表示：［01］［05］［12］の必要数左側に「Ｆ」を付与。',
+  '［10］は総いいね数ではなく、20人が各1回以上いいねする「いいねワンぽち」として区別。',
+  '同文・転載性が高い記事は独立資料として過大評価せず、補助情報として扱います。'
+ ],
+ sources:[
+  ['解答・必要数','GTオレンジ「9月ポコチャレ回答」','https://note.com/gt_orange/n/n6decf5e63197','オープン・ファミリーの解答と必要数を確認。'],
+  ['Ｆ条件・別資料','さいとう園長「9月ぽこチャレ」','https://note.com/sauron_drum/n/n0fdf20bc4710','ファミリー限定対象を別資料で照合。'],
+  ['補助照合','夜遊び紳士「9月ぽこチャレ」','https://note.com/gt_pink/n/ne56ae74b68d5','同文傾向があるため補助資料扱い。'],
+  ['部分照合・X公開投稿','Yahoo!リアルタイム検索 Pocochaテーマ','https://search.yahoo.co.jp/realtime/search/theme/0759cedd2473359c8123?btid=MjA0NDAyNjYyMDI4NjI2MzUwMg%3D%3D','X公開投稿に「ぽこチャレ中！さつまいもよろしく」を確認。MISSION12の独立部分照合。'],
+  ['開催日時','HAISHIN Lab・オープン部門','https://haishin-lab.com/pocochaevent/1001223080/','開始・終了日時を確認。'],
+  ['開催日時','HAISHIN Lab・ファミリー部門','https://haishin-lab.com/pocochaevent/1001223090/','開始・終了日時を確認。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'公式の確認方法。']
+ ]
+},
+'2026-11':{title:'2026年11月',start:'11/7(土)15:00',end:'11/13(金)23:59',verified:{},confidence:{},sources:[]},
+'2026-10':{
+ title:'2026年10月',start:'10/7(水)15:00',end:'10/13(火)23:59',
+ verified:{open:true,family:true},
+ open:missions(['衣替え','スポーツ','ハロウィン']),
+ family:missions(['神無月','寒露','鉄道'],true),
+ lockReason:{},
+ evidence:[
+  '姫桜愛華の記事の問題文とGTオレンジの解答一覧を照合。',
+  '衣替え：末尾の「え」まで入力。スポーツ：「の日」は付けない。ハロウィン：「ィ」は小文字。',
+  '神無月：末尾の「月」まで入力。寒露：漢字2文字。鉄道：「の日」は付けない。',
+  'ファミリー限定表示：［01］［05］［12］の必要数左側に「Ｆ」を付与。',
+  '［10］は「20人 いいねワンぽち」を採用。記事内画像の「20人回」は本文・問題文との表記差として扱います。'
+ ],
+ sources:[
+  ['問題文・解答・Ｆ条件','姫桜愛華「ぽこチャレ／2026年10月情報」','https://note.com/himezakuraaika/n/nf9ea1209ef68','問題文、入力文字、必要数、Ｆ対象を照合。'],
+  ['解答・必要数','GTオレンジ・オープン部門','https://note.com/gt_orange/n/neaea6fcbd8a7','オープン13問を別資料で照合。'],
+  ['解答・必要数','GTオレンジ・ファミリー部門','https://note.com/gt_orange/n/n48b86af7bd77','ファミリー部門の補助資料。'],
+  ['開催日時','HAISHIN Lab 2026年10月イベント一覧','https://haishin-lab.com/pocochaevent/2026/10/','両部門が10/7〜10/13開催と掲載。'],
+  ['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'公式の確認方法。']
+ ]
+}
+};
+
+// BEGIN event definitions
+const EVENT_DEFINITIONS=[{"id":"koshien-2026","name":"Pococha甲子園2026","months":["2026-06"]},{"id":"poco-land-2026","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226420/","note":"開催時刻はCDEランク別掲載情報、解答は提供画像2枚で照合。","singleDepartment":"family","departmentLabel":"CDEランク"},{"id":"poco-land-2026-sab","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226410/","note":"開催時刻はSABランク別掲載情報、解答は提供画像で確認。","singleDepartment":"family","departmentLabel":"SABランク"}];
+// BEGIN answer event state
+let selectionRevision=0;
+const EVENT_DATA=Object.create(null);
+if(DATA['2026-06']?.labels?.open==='⚾甲子園'){
+ EVENT_DATA['2026-06']=Object.create(null);
+ EVENT_DATA['2026-06']['koshien-2026']={...DATA['2026-06'],eventId:'koshien-2026',eventName:'Pococha甲子園2026'};
+ DATA['2026-06']={title:'2026年6月',start:'未確認',end:'未確認',verified:{},confidence:{}};
+}
+const POCO_LAND_CDE='poco-land-2026';
+const POCO_LAND_SAB='poco-land-2026-sab';
+function combinedPocoLand(month,eventId){return month==='2026-11'&&eventId===POCO_LAND_CDE;}
+function monthEvents(month){
+ const events=[{id:'standard',name:'通常版'}];
+ for(const known of EVENT_DEFINITIONS)if(known.months[0]===month)events.push(known);
+ for(const [id,data] of Object.entries(EVENT_DATA[month]||{}))if(!EVENT_DEFINITIONS.some(event=>event.id===id))events.push({id,name:data.eventName||id});
+ if(month==='2026-11')return events.filter(event=>event.id!==POCO_LAND_SAB).map(event=>event.id===POCO_LAND_CDE?{...event,departmentLabel:'EDC・BAS'}:event);
+ return events;
+}
+function eventMonthLabel(month,eventId,withYear=false){
+ const events=monthEvents(month),index=events.findIndex(event=>event.id===eventId);
+ const number=index+1,suffix=events.length>1&&index>=0?(number<=20?String.fromCodePoint(0x245f+number):'（'+number+'）'):'';
+ return (withYear?month.slice(0,4)+'年':'')+Number(month.slice(5))+'月'+suffix;
+}
+function eventOptionLabel(month,event){return eventMonthLabel(month,event.id)+' · '+event.name+(event.departmentLabel?' · '+event.departmentLabel:'');}
+// BEGIN selected month visibility
+function revealSelectedQuickMonth(){
+ const reveal=()=>{
+  const row=$('quick'),selected=[...row.children].find(button=>button.getAttribute?.('aria-current')==='true');
+  if(!selected||!row.clientWidth||typeof row.getBoundingClientRect!=='function'||typeof selected.getBoundingClientRect!=='function')return;
+  const bounds=row.getBoundingClientRect(),button=selected.getBoundingClientRect();
+  const target=row.scrollLeft+button.left-bounds.left-row.clientLeft+(button.width-row.clientWidth)/2;
+  row.scrollLeft=Math.max(0,Math.min(target,row.scrollWidth-row.clientWidth));
+ };
+ if(typeof requestAnimationFrame==='function')requestAnimationFrame(reveal);else reveal();
+}
+globalThis.addEventListener?.('resize',revealSelectedQuickMonth,{passive:true});
+// END selected month visibility
+function renderQuickMonths(){
+ $('quick').innerHTML=keys.flatMap(month=>monthEvents(month).map(event=>'<button type="button" class="quick" data-month="'+esc(month)+'" data-event="'+esc(event.id)+'" title="'+esc(eventOptionLabel(month,event))+'">'+esc(eventMonthLabel(month,event.id))+'</button>')).join('');
+}
+function eventMemoKey(month,eventId){return EVENT_DEFINITIONS.some(event=>event.id===eventId&&event.months.length>1)?'event/'+eventId:month+'/'+eventId;}
+function selectedEventRecord(){
+ if(currentEvent==='standard')return DATA[current];
+ const metadata=monthEvents(current).find(event=>event.id===currentEvent);
+ const data=EVENT_DATA[current]?.[currentEvent];
+ if(!metadata)return null;
+ const record={...(data||{title:current.slice(0,4)+'年'+Number(current.slice(5))+'月',verified:{},confidence:{}}),title:current.slice(0,4)+'年'+Number(current.slice(5))+'月',eventId:currentEvent,eventName:metadata.name,singleDepartment:metadata.singleDepartment,labels:metadata.singleDepartment?{...data?.labels,[metadata.singleDepartment]:metadata.departmentLabel}:data?.labels,start:(data?.start&&data.start!=='未確認'?data.start:metadata.start)||'未確認',end:(data?.end&&data.end!=='未確認'?data.end:metadata.end)||'未確認'};
+ if(!combinedPocoLand(current,currentEvent))return record;
+ const sab=EVENT_DATA[current]?.[POCO_LAND_SAB];
+ return {...record,combinedRanks:true,singleDepartment:undefined,open:sab?.family,
+  labels:{family:'EDC',open:'BAS'},
+  verified:{family:record.verified?.family,open:sab?.verified?.family},
+  confidence:{family:record.confidence?.family,open:sab?.confidence?.family}};
+}
+function eventCopyHeading(d){return d.eventId&&d.eventId!=='standard'?'【'+eventMonthLabel(current,currentEvent,true)+' '+d.eventName+' ぽこチャレ】':'【'+eventMonthLabel(current,currentEvent,true)+' ぽこチャレ】';}
+function selectEvent(value){setMonth(current,true,value);}
+// END answer event state
+
+// END event definitions
+// BEGIN collected answers
+const COLLECTED_ANSWERS=[{"month":"2026-04","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"花見","need":"Ｆ5人","f":true},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"昭和の日","need":"Ｆ5人","f":true},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"花見団子","need":"Ｆ5人","f":true},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-05","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"こどもの日","need":"5人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"ゴールデンウィーク","need":"5人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"母の日","need":"5人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-07","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"織姫","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"海の日","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"夏休み","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-07","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"お中元","need":"5人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"スイカ","need":"5人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"夏バテ","need":"5人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-10-11T18:02:55.572Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-05","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"メーデー","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"憲法記念日","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"みどりの日","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n87cbeba75728"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-04","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"復活祭","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"エイプリルフール","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"入学式","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/nb6b568e5d5c0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-10","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":2,"userImageReviewed":false,"rows":[{"mission":1,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"衣替え","need":"15人","f":false},{"mission":2,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"スポーツ","need":"15人","f":false},{"mission":6,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"ハロウィン","need":"15人","f":false},{"mission":13,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/neaea6fcbd8a7"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-10","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":2,"userImageReviewed":false,"rows":[{"mission":1,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"神無月","need":"Ｆ5人","f":true},{"mission":2,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"寒露","need":"Ｆ5人","f":true},{"mission":6,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"鉄道","need":"Ｆ5人","f":true},{"mission":13,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/himezakuraaika/n/nf9ea1209ef68","https://note.com/gt_orange/n/n48b86af7bd77"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":false,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-09","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":2,"userImageReviewed":true,"rows":[{"mission":1,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"金木犀","need":"Ｆ5人","f":true},{"mission":2,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10個","f":false},{"mission":4,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"10000個","f":false},{"mission":5,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"敬老の日","need":"Ｆ5人","f":true},{"mission":6,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"20000個","f":false},{"mission":8,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15個","f":false},{"mission":10,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"シルバーウィーク","need":"Ｆ5人","f":true},{"mission":13,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n6decf5e63197","https://note.com/sauron_drum/n/n0fdf20bc4710"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"30000個","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-09","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"防災の日","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"カンパン","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15回","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"さつまいも","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n6decf5e63197"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-08","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"山の日","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"お盆休み","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15回","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"かき氷","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/gt_orange/n/n7539a4117976"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-08","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":2,"userImageReviewed":true,"rows":[{"mission":1,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"水の日","need":"Ｆ5人","f":true},{"mission":2,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"野球","need":"Ｆ5人","f":true},{"mission":6,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"BOX開封","need":"15回","f":false},{"mission":10,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"野菜","need":"Ｆ5人","f":true},{"mission":13,"status":"agreed","confirmed":true,"conditionsConfirmed":true,"sourceCount":2,"urls":["https://note.com/gt_orange/n/n7539a4117976","https://note.com/large_drake8778/n/n83c298d890a0"],"lastCheckedAt":"2026-10-27T20:08:42.374Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-11","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"open","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"霜月","need":"15人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"七五三","need":"15人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"BOX開封","need":"15回","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"勤労感謝の日","need":"15人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-11","eventId":"standard","eventName":"通常版","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"文化の日","need":"Ｆ5人","f":true},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"コメント","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"酉の市","need":"Ｆ5人","f":true},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"初見コメント","need":"2人","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"2万","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"コメント","need":"15人","f":false},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"BOX開封","need":"15回","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"とおかんや","need":"Ｆ5人","f":true},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":["https://note.com/himezakuraaika/n/nf0b77206bbb0"],"lastCheckedAt":"2026-11-05T20:06:41.618Z","userImageReviewed":true,"label":"いいね長押し","need":"3万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-11","eventId":"poco-land-2026","eventName":"POCO LAND 2026","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"いいねワンぽち","need":"10人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"POCOLAND2026","need":"10人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"BOX開封","need":"10回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"EVE","need":"10人","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"初見コメント","need":"3人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"いいね長押し","need":"1000","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"ジェネレーションズ","need":"10人","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"いいねワンぽち","need":"Ｆ5人","f":true},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"10周年","need":"10人","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"BOX開封","need":"10人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"コメント","need":"Ｆ5人","f":true},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"フォロー","need":"10人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-20T05:42:10.237Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false}],"complete":true,"confirmed":13,"rejected":[]},{"month":"2026-11","eventId":"poco-land-2026-sab","eventName":"POCO LAND 2026","missionCount":13,"kind":"family","sourceCount":1,"userImageReviewed":true,"rows":[{"mission":1,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"いいねワンぽち","need":"20人","f":false},{"mission":2,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"POCOLAND2026","need":"20人","f":false},{"mission":3,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"BOX開封","need":"20回","f":false},{"mission":4,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"EVE","need":"20人","f":false},{"mission":5,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"初見コメント","need":"6人","f":false},{"mission":6,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"いいね長押し","need":"1万","f":false},{"mission":7,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"ジェネレーションズ","need":"20人","f":false},{"mission":8,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"いいねワンぽち","need":"Ｆ10人","f":true},{"mission":9,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"10周年","need":"20人","f":false},{"mission":10,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"BOX開封","need":"20人","f":false},{"mission":11,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"コメント","need":"Ｆ15人","f":true},{"mission":12,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"フォロー","need":"20人","f":false},{"mission":13,"status":"single_source","confirmed":true,"conditionsConfirmed":true,"sourceCount":1,"urls":[],"lastCheckedAt":"2026-11-26T04:33:32.597Z","userImageReviewed":true,"label":"いいね長押し","need":"10万","f":false}],"complete":true,"confirmed":13,"rejected":[]}];
+for(const r of COLLECTED_ANSWERS){const store=r.eventId==='standard'?DATA:(EVENT_DATA[r.month]||(EVENT_DATA[r.month]=Object.create(null)));const recordKey=r.eventId==='standard'?r.month:r.eventId;const d=store[recordKey]||(store[recordKey]={title:r.month.slice(0,4)+'年'+Number(r.month.slice(5))+'月',start:'未確認',end:'未確認',verified:{},confidence:{},sources:[]});d.eventId=r.eventId;d.eventName=r.eventName;d.missionCount=r.missionCount;d.verified||={};d.confidence||={};d.sources||=[];d[r.kind]=r.rows;d.verified[r.kind]=true;d.confidence[r.kind]=r.complete?(r.sourceCount>1?'複数資料一致':r.userImageReviewed?(r.rows.some(row=>row.urls.length)?'提供画像・公開資料確認':'提供画像確認'):'1資料確認'):'照合待ちあり';for(const row of r.rows)for(const url of row.urls)if(!d.sources.some(s=>s[2]===url))d.sources.push(['解答照合',new URL(url).hostname,url,'解答・必要数・Ｆ条件を解答ごとに照合。']);}
+// END collected answers
+
+const RESEARCH={
+'2026-01':{title:'2026年1月',note:'全13問を確認できる信頼できる公開資料を複数確認できていません。解答は表示しません。',sources:[['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'過去1月の解答一覧ではありません。']]},
+'2026-02':{title:'2026年2月',note:'ぽこチャレ実施の記録は確認できましたが、2026年2月の全13問を複数資料で照合できません。',sources:[['参加記録','connita の公開note','https://note.com/connita/n/nb7bdbd01723c','2月のwithファミリー参加記録。全問解答ではありません。'],['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'過去2月の解答一覧ではありません。']]},
+'2026-03':{title:'2026年3月',note:'実施・参加記録は確認できましたが、全13問の解答を複数資料で照合できません。',sources:[['参加記録','yama の公開note','https://note.com/yama_pococha/n/nac9054b6f3f3','3月のぽこチャレ参加記録。全問解答ではありません。'],['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'過去3月の解答一覧ではありません。']]},
+'2026-07':{title:'2026年7月',note:'通常ぽこチャレ／withファミリーのイベント存在は確認できましたが、全13問の解答資料を複数確認できていません。',sources:[['イベント存在','HAISHIN Lab サイトマップ',HAISHIN_MAP,'「ぽこチャレ7月」「with ファミリー7月」の掲載を確認。'],['追加検索結果','note・Ameblo・一般ブログ・X公開投稿を横断','https://search.yahoo.co.jp/realtime','「ぽこチャレ7月／withファミリー7月／解答／答え」で追加検索しましたが、2026年7月の全13問一覧は確認できませんでした。'],['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'過去7月の解答一覧ではありません。']]}
+};
+
+const keys=[...new Set([...Array.from({length:10},(_,i)=>'2026-'+String(i+1).padStart(2,'0')),...Object.keys(DATA),...EVENT_DEFINITIONS.flatMap(e=>e.months),...Object.keys(EVENT_DATA)])].sort();
+const $=id=>document.getElementById(id);let current='2026-10',currentEvent='standard';const memoByEvent=Object.create(null);const freeMemos={open:'',family:''};
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function line(m,i){const n=String(i+1).padStart(2,'0');return `［${n}］${m.need} ${m.label}`;}
+function copyText(kind,index=null){const d=selectedEventRecord();if(!d||!d.verified?.[kind]||!Array.isArray(d[kind]))return null;if(index!==null)return Number.isInteger(index)&&index>=0&&index<d[kind].length&&d[kind][index].confirmed!==false?d[kind][index].label:null;if(d[kind].some(m=>m.confirmed===false))return null;const name=d.labels?.[kind]||(kind==='open'?'🟠オープン部門':'🩷ファミリー部門'),rows=d[kind].map(line).join('\n');return `${eventCopyHeading(d)}\n${name}\n\n開始：${d.start}\n終了：${d.end}\n\n${rows}`;}
+function answerEvidence(){return "";}
+function departmentStatus(kind,d){
+ const rows=d[kind],pending=rows.filter(row=>row.confirmed===false).length;
+ const available=rows.length-pending,conditions=rows.filter(row=>row.confirmed!==false&&row.conditionsConfirmed===false).length;
+ const label=pending?available+'／'+rows.length+'問を表示・'+pending+'問は照合待ち':'';
+ const confidence=['複数資料一致','提供画像確認'].includes(d.confidence?.[kind])?'':d.confidence?.[kind];
+ const evidence=conditions?'人数・Ｆ条件が未確認：'+conditions+'問':confidence;
+ if(!label&&!evidence)return '';
+ return '<p class="department-status">'+esc(label)+(evidence?(label?'<br>':'')+'<small>'+esc(evidence)+'</small>':'')+'</p>';
+}
+function lockedCard(kind,d){const isOpen=kind==='open',title=d?.labels?.[kind]||(isOpen?'🟠オープン':'🩷ファミリー'),status=d?.confidence?.[kind]==='対象なし'?'対象なし':'未収録';return `<article class="department ${kind} locked"><div class="department-head"><h2>${esc(title)}</h2></div><div class="locked-note">${status}<p>${status==='対象なし'?'この部門は対象なしとして登録されています。':'この開催・部門の確認済み解答はまだありません。他の年月・開催種類も確認できます。'}</p></div></article>`;}
+function card(kind,d){if(!d.verified?.[kind]||!Array.isArray(d[kind]))return lockedCard(kind,d,d.lockReason?.[kind]);const isOpen=kind==='open',title=d?.labels?.[kind]||(isOpen?'🟠オープン':'🩷ファミリー'),actionLabel=d.combinedRanks||d.singleDepartment===kind?title:(isOpen?'オープン':'ファミリー'),lis=d[kind].map((m,i)=>{const num=`［${String(i+1).padStart(2,'0')}］`,need=m.f?`<span class="f">Ｆ</span>${esc(m.need.trim().replace(/^[ＦF]/,''))}`:esc(m.need);if(m.confirmed===false)return `<li class="mission"><span class="num">${num}</span><span class="need">—</span><span class="answer" title="不一致または根拠不足">照合待ち</span></li>`;return `<li class="mission"><span class="num">${num}</span><span class="need">${need}</span><button class="answer answer-copy" type="button" data-copy="${kind}" data-copy-index="${i}" aria-label="${esc(m.label)}だけをコピー" title="単語だけをコピー">${esc(m.label)}</button></li>`;}).join('');return `<article class="department ${kind}"${d.singleDepartment===kind?' style="grid-column:1/-1"':''}><div class="free-memo"><span>端末用フリーメモ</span><small>この端末・ブラウザーだけに保存</small><textarea data-memo="${kind}" aria-label="${esc(actionLabel)}端末用フリーメモ" autocomplete="off" spellcheck="false" readonly aria-haspopup="dialog" title="この端末用のメモ帳を開く（他の人とは共有されません）">${esc(freeMemos[kind])}</textarea></div><div class="department-head"><h2>${esc(title)}</h2>${departmentStatus(kind,d)}<div class="period"><span>開始 <b>${esc(d.start)}</b></span><span>終了 <b>${esc(d.end)}</b></span></div></div><div class="copy-memo-row"><button class="copy-btn" type="button" ${d[kind].some(m=>m.confirmed===false)?'disabled title="全問の照合完了後に利用できます"':''} data-copy="${kind}" aria-label="${esc(actionLabel)}一括コピー"><span>${esc(actionLabel)}</span><span>一括コピー</span></button></div><ol class="missions">${lis}</ol>${answerEvidence(kind,d)}</article>`;}
+function researchView(){return lockedCard('open')+lockedCard('family');}
+function setMonth(key,push=true,eventId){
+ $('departments').dataset.answerState='loading';
+ selectionRevision++;
+ const validMonth=typeof key==='string'&&/^20\d{2}-(0[1-9]|1[0-2])$/.test(key);
+ const legacyEvent=validMonth&&eventId&&EVENT_DEFINITIONS.find(event=>event.id===eventId&&event.months.slice(1).includes(key));
+ if(legacyEvent)key=legacyEvent.months[0];
+ if(!validMonth)key='';
+ else if(!keys.includes(key)){keys.push(key);keys.sort();}
+ for(const editor of Object.values(memoEditors))if(!editor.closed())editor.close();
+ // Save the outgoing event memo before replacing its cards or selection.
+ if(memoSelectionLoaded)cacheCurrentMemos();
+ const previousEvent=currentEvent;
+ current=key;
+ const events=monthEvents(key);
+ if(key==='2026-11'&&eventId===POCO_LAND_SAB)eventId=POCO_LAND_CDE;
+ currentEvent=eventId===undefined?(previousEvent!=='standard'&&events.some(event=>event.id===previousEvent)?previousEvent:DATA[key]?.verified?.open||DATA[key]?.verified?.family?'standard':events.find(e=>e.id!=='standard')?.id||'standard'):eventId;
+ loadCurrentMemos();memoSelectionLoaded=true;
+ const valid=events.some(event=>event.id===currentEvent);
+ $('event').innerHTML=(valid?'':'<option value="" disabled>指定した開催種類は未収録</option>')+events.map(event=>'<option value="'+esc(event.id)+'">'+esc(eventOptionLabel(key,event))+'</option>').join('');
+ $('event').value=valid?currentEvent:'';
+ $('eventControls').hidden=events.length===1&&valid;
+ const d=valid?selectedEventRecord():null;
+ $('eventContext').textContent=!validMonth?'年月を確認できません。解答は表示しません。':valid?eventOptionLabel(key,events.find(e=>e.id===currentEvent))+' · '+(d?.start||'未確認')+' 〜 '+(d?.end||'未確認'):'指定した開催種類は未収録です。解答は表示しません。';
+ $('eventNotice').textContent=!validMonth?'正しい年月を選び直してください。':!valid?'開催種類を選び直してください。':currentEvent!=='standard'&&!d?.verified?.open&&!d?.verified?.family?'この特別版の解答・部門構成は未確認です。通常版の解答は流用しません。':currentEvent==='standard'&&!d?.verified?.open&&!d?.verified?.family?'通常版の開催・解答は未確認です。':'';
+ const pendingCount=d?['open','family'].reduce((n,kind)=>n+(d.verified?.[kind]&&Array.isArray(d[kind])?d[kind].filter(row=>row.confirmed===false).length:0),0):0;
+ if(validMonth&&valid&&pendingCount)$('eventNotice').textContent=pendingCount+'問が照合待ちです。確認できた解答は個別コピーできます。未照合のある部門の一括コピーはできません。';
+ updateShareLinks();$('shareUrlFallback').hidden=true;$('shareStatus').textContent='';$('month').value=key;
+ document.querySelector('.manual-copy')?.remove();
+ renderQuickMonths();
+ [...$('quick').children].forEach(b=>b.setAttribute('aria-current',b.dataset.month===key&&b.dataset.event===currentEvent?'true':'false'));
+ revealSelectedQuickMonth();
+ $('departments').innerHTML=d?(d.combinedRanks?card('family',d)+card('open',d):d.singleDepartment?card(d.singleDepartment,d):card('open',d)+card('family',d)):researchView();
+ $('month').min=keys[0];$('month').max=keys[keys.length-1];
+ $('prev').disabled=!validMonth||keys.indexOf(key)<=0;$('next').disabled=!validMonth||keys.indexOf(key)>=keys.length-1;
+ $('sharePage').disabled=!validMonth||globalThis.pocochaOfficialContext===false;
+ if(!validMonth)setShareOpen(false);
+ if(push||legacyEvent){const u=new URL(location.href);u.searchParams.set('month',key);if(currentEvent==='standard')u.searchParams.delete('event');else u.searchParams.set('event',currentEvent);history.replaceState(null,'',u);}
+ $('departments').dataset.answerState='ready';
+ $('answerRecovery').hidden=true;
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1900);}
+async function copy(kind,index=null){const text=copyText(kind,index),requestRevision=selectionRevision;if(!text){toast('未収録');return;}try{if(!navigator.clipboard)throw new Error('fallback');await navigator.clipboard.writeText(text);if(requestRevision===selectionRevision)toast(index===null?'一括コピーしました':'「'+text+'」をコピーしました');}catch(e){if(requestRevision!==selectionRevision)return;let box=document.querySelector('.manual-copy');if(!box){box=document.createElement('textarea');box.className='manual-copy';box.readOnly=true;box.setAttribute('aria-label','コピー用テキスト');document.querySelector('main').appendChild(box);}box.value=text;box.focus();box.select();toast('自動コピーできませんでした。選択した文章をコピーしてください');}}
+const MEMO_STORAGE_PREFIX='pococha_answers_event_memo_v1/';
+let memoStorageUnavailable=false;
+let memoSelectionLoaded=false;
+let memoSaveConflict=false;
+const memoConflictedEvents=new Set();
+const memoStoredSnapshots=Object.create(null);
+function encodeMemoBackup(scope,kind,text){
+ return JSON.stringify({format:'pococha-event-memo',version:1,scope,kind,text},null,2);
+}
+function decodeMemoBackup(raw,scope,kind){
+ if(typeof raw!=='string'||raw.length>1048576)throw Error('size');
+ const value=JSON.parse(raw);
+ if(value?.format!=='pococha-event-memo'||value.version!==1||value.scope!==scope||value.kind!==kind||typeof value.text!=='string')throw Error('format');
+ return value.text;
+}
+function loadEventMemo(key){
+ try{
+  const raw=globalThis.localStorage.getItem(MEMO_STORAGE_PREFIX+key);
+  if(raw===null){memoStoredSnapshots[key]={open:'',family:''};return {open:'',family:''};}
+  const value=JSON.parse(raw);
+  if(value?.version!==1||typeof value.open!=='string'||typeof value.family!=='string')throw Error('memo format');
+  memoStoredSnapshots[key]={open:value.open,family:value.family};
+  return {...memoStoredSnapshots[key]};
+ }catch{memoStorageUnavailable=true;return {open:'',family:''};}
+}
+function memoLocation(kind){
+ if(kind==='open'&&combinedPocoLand(current,currentEvent))return {key:eventMemoKey(current,POCO_LAND_SAB),field:'family'};
+ return {key:eventMemoKey(current,currentEvent),field:kind};
+}
+function loadCurrentMemos(){
+ for(const kind of ['open','family']){
+  const {key,field}=memoLocation(kind);
+  memoByEvent[key]??=loadEventMemo(key);
+  freeMemos[kind]=memoByEvent[key][field];
+ }
+}
+function cacheCurrentMemos(){
+ for(const kind of ['open','family']){
+  const {key,field}=memoLocation(kind);
+  (memoByEvent[key]??=loadEventMemo(key))[field]=freeMemos[kind];
+ }
+}
+function persistCurrentMemo(kind){
+ cacheCurrentMemos();
+ const groups=new Map();
+ for(const slot of kind==='open'||kind==='family'?[kind]:['open','family']){
+  const {key,field}=memoLocation(slot);
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(field);
+ }
+ let saved=true,conflict=false;
+ for(const [key,fields] of groups){
+  saved=persistMemoFields(key,fields)&&saved;
+  conflict=memoSaveConflict||conflict;
+ }
+ memoSaveConflict=conflict;
+ memoStorageUnavailable=!saved&&!conflict;
+ return saved;
+}
+function persistMemoFields(key,fields){
+ memoSaveConflict=false;
+ try{
+  const raw=globalThis.localStorage.getItem(MEMO_STORAGE_PREFIX+key);
+  const stored=raw===null?{version:1,open:'',family:''}:JSON.parse(raw);
+  if(stored.version!==1||typeof stored.open!=='string'||typeof stored.family!=='string')throw Error('memo format');
+  const baseline=memoStoredSnapshots[key]||{open:'',family:''};
+  if(fields.some(field=>stored[field]!==baseline[field])){memoSaveConflict=true;memoConflictedEvents.add(key);return false;}
+  for(const field of fields)stored[field]=memoByEvent[key][field];
+  globalThis.localStorage.setItem(MEMO_STORAGE_PREFIX+key,JSON.stringify(stored));
+  memoStoredSnapshots[key]={...baseline};for(const field of fields)memoStoredSnapshots[key][field]=stored[field];
+  memoStorageUnavailable=false;memoConflictedEvents.delete(key);return true;
+ }
+ catch{memoStorageUnavailable=true;return false;}
+}
+const memoEditors={};
+function openFreeMemo(kind){
+  if(kind!=='open'&&kind!=='family')return;
+  const existing=memoEditors[kind];
+  if(existing&&!existing.closed()){existing.focus();return;}
+  existing?.close();
+  for(const editor of Object.values(memoEditors))if(!editor.closed())editor.close();
+  const mobile=window.matchMedia?.('(max-width:699px), (pointer:coarse)').matches||false;
+  let popup=null,doc=document;
+  if(!mobile){
+    try{
+      popup=window.open('about:blank','_blank','popup=yes,width=960,height=800,resizable=yes,scrollbars=yes');
+      if(popup&&!popup.closed&&popup.document?.body){doc=popup.document;doc.title=(kind==='open'?'オープン':'ファミリー')+' 端末用フリーメモ';doc.documentElement.lang='ja';const meta=doc.createElement('meta');meta.name='viewport';meta.content='width=device-width,initial-scale=1';doc.head.append(meta);}
+      else{try{popup?.close();}catch{}popup=null;}
+    }catch{try{popup?.close();}catch{}popup=null;doc=document;}
+  }
+  const memoTitle=(selectedEventRecord()?.labels?.[kind]||(kind==='open'?'オープン':'ファミリー'))+' 端末用フリーメモ';
+  const root=doc.createElement('div');
+  root.setAttribute('role','dialog');root.setAttribute('aria-label',memoTitle);root.setAttribute('aria-modal','true');
+  root.style.cssText='position:fixed;inset:0;width:100%;max-width:none;max-height:none;margin:0;border-radius:0;height:100%;height:100dvh;overflow:auto;overscroll-behavior:contain;z-index:10000;display:flex;flex-direction:column;gap:6px;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#f8fafc;color:#111827;font-family:system-ui,sans-serif;';
+  const {key:scope,field:backupKind}=memoLocation(kind);
+  const heading=doc.createElement('strong');heading.textContent=memoTitle;heading.style.cssText='font-size:16px;flex:none;';
+  const field=doc.createElement('textarea');field.value=freeMemos[kind];field.setAttribute('aria-label',heading.textContent);field.spellcheck=false;field.setAttribute('autocapitalize','off');field.setAttribute('autocorrect','off');field.style.cssText='flex:1 1 0%;min-height:48px;min-width:0;width:100%;box-sizing:border-box;resize:none;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;border:1px solid #94a3b8;border-radius:10px;padding:8px;font:16px/1.4 ui-monospace,monospace;background:#fff;color:#111827;';
+  const origin=document.querySelector('button[data-memo="'+kind+'"]')||document.querySelector('[data-memo="'+kind+'"]');
+  const savedNote=doc.createElement('span');savedNote.setAttribute('role','status');savedNote.setAttribute('aria-live','polite');savedNote.style.cssText='font-size:13px;line-height:1.5;flex:none;';
+  savedNote.textContent=memoConflictedEvents.has(scope)?'別タブで更新されています。内容を全コピーで控え、ページを開き直してください。':memoStorageUnavailable?'端末に保存できません。閉じる前に全コピーで控えてください。':'この端末・ブラウザーに自動保存します。他の人や端末には共有・送信されません。同じブラウザーを使う人は閲覧できます。サイトデータを消すとメモも消えるため、必要に応じて書き出してください。';
+  const sync=()=>{if(freeMemos[kind]===field.value&&!memoStorageUnavailable&&!memoSaveConflict)return;freeMemos[kind]=field.value;const inline=document.querySelector('textarea[data-memo="'+kind+'"]');if(inline)inline.value=field.value;const saved=persistCurrentMemo(kind);savedNote.textContent=saved?'この端末・ブラウザーに保存しました。他の人や端末とは共有されません。':memoSaveConflict?'別タブで更新されています。内容を全コピーで控え、ページを開き直してください。':'端末に保存できません。閉じる前に全コピーで控えてください。';};
+  let closed=false;const cleanups=[];
+  const focus=()=>{if(closed)return;fit();try{popup?.focus();field.focus({preventScroll:true});}catch{field.focus();}};
+  const close=()=>{if(closed)return;sync();closed=true;for(const cleanup of cleanups)cleanup();field.blur();root.remove();delete memoEditors[kind];try{popup?.close();}catch{}try{origin?.focus({preventScroll:true});}catch{origin?.focus();}};
+  const status=doc.createElement('span');status.setAttribute('role','status');status.setAttribute('aria-live','polite');status.style.cssText='font-size:13px;min-height:18px;flex:none;';
+  const controls=[];
+  const button=(text,handler)=>{const b=doc.createElement('button');b.type='button';b.textContent=text;b.style.cssText='flex:1;min-width:0;min-height:44px;padding:6px;border:1px solid #64748b;border-radius:8px;background:#fff;color:#111827;font:16px system-ui,sans-serif;touch-action:manipulation;cursor:pointer;';b.addEventListener('click',handler);controls.push(b);return b;};
+  let copyRevision=0;
+  const copyAll=async()=>{
+    const revision=++copyRevision,text=field.value;
+    try{const clipboard=doc.defaultView?.navigator?.clipboard;if(!clipboard)throw new Error('clipboard unavailable');await clipboard.writeText(text);if(!closed&&revision===copyRevision)status.textContent=field.value===text?'全コピーしました':'コピー開始時の内容をコピーしました。最新の内容はもう一度コピーしてください';}
+    catch{if(closed||revision!==copyRevision)return;if(field.value!==text){status.textContent='コピー中に内容が変更されました。もう一度全コピーしてください';return;}focus();field.select();field.setSelectionRange(0,field.value.length);let copied=false;try{copied=doc.execCommand('copy');}catch{}status.textContent=copied?'全コピーしました':'全選択しました。コピー操作をしてください';}
+  };
+  let clearedMemo=null;const clearButtons=[];
+  const clearLabels=()=>{for(const b of clearButtons)b.textContent=clearedMemo===null?'全削除':'削除を戻す';};
+  const clearAll=()=>{
+   if(clearedMemo!==null){field.value=clearedMemo;clearedMemo=null;sync();status.textContent='削除前のメモに戻しました。';}
+   else if(field.value){clearedMemo=field.value;field.value='';sync();status.textContent='削除しました。「削除を戻す」で戻せます。';}
+   else status.textContent='メモは空です。';
+   clearLabels();focus();
+  };
+  const bar=()=>{const actions=doc.createElement('div');actions.style.cssText='display:flex;gap:6px;flex:none;';const closeButton=button('閉じる',close),copyButton=button('全コピー',copyAll),clear=button('全削除',clearAll);clearButtons.push(clear);actions.append(closeButton,copyButton,clear);return actions;};
+  const backup=doc.createElement('details');backup.style.cssText='flex:none;font-size:13px;line-height:1.5;';
+  const summary=doc.createElement('summary');summary.textContent='メモの書き出し・読み込み';summary.style.cssText='min-height:44px;padding:8px;cursor:pointer;';
+  const note=doc.createElement('p');note.textContent='この部門のメモを書き出せます。同じ年月・開催種類・部門のファイルを読み込めます（1MBまで）。読み込みだけでは今のメモは変わりません。ファイルにはメモ本文が含まれます。';
+  const file=doc.createElement('input');file.type='file';file.accept='.json,application/json';file.setAttribute('aria-label','メモのバックアップを選択');file.style.cssText='width:100%;min-height:44px;font-size:16px;';
+  const preview=doc.createElement('textarea');preview.readOnly=true;preview.hidden=true;preview.setAttribute('aria-label','読み込んだメモの確認');preview.style.cssText='width:100%;height:96px;font-size:16px;';
+  let pendingImport=null,importRevision=0;
+  const exportButton=button('ファイルに書き出す',()=>{
+   let url;
+   try{const blob=new Blob([encodeMemoBackup(scope,backupKind,field.value)],{type:'application/json'});if(blob.size>1048576){status.textContent='1MBを超えるため書き出せません。全コピーで控えてください。';return;}url=URL.createObjectURL(blob);const link=doc.createElement('a');link.href=url;link.download='pococha-memo-'+scope.replace(/[^a-zA-Z0-9-]/g,'_')+'-'+backupKind+'.json';doc.body.append(link);link.click();link.remove();status.textContent='書き出しを開始しました。保存先でファイルを確認してください。';setTimeout(()=>URL.revokeObjectURL(url),30000);}
+   catch{if(url)URL.revokeObjectURL(url);status.textContent='書き出せませんでした。全コピーで控えてください。';}
+  });
+  const importButton=button('確認したメモを末尾に追加',()=>{
+   if(pendingImport===null||closed)return;
+   field.value=field.value+(field.value&&pendingImport?'\n':'')+pendingImport;pendingImport=null;preview.value='';preview.hidden=true;file.value='';importButton.disabled=true;clearedMemo=null;clearLabels();sync();status.textContent='読み込んだメモを末尾に追加しました。';focus();
+  });importButton.disabled=true;
+  file.addEventListener('change',async()=>{
+   const revision=++importRevision,selected=file.files?.[0];file.value='';pendingImport=null;preview.value='';preview.hidden=true;importButton.disabled=true;
+   if(!selected)return;
+   if(selected.size>1048576){status.textContent='1MB以下のメモファイルを選んでください。';return;}
+   try{const raw=await selected.text();if(closed||revision!==importRevision)return;const text=decodeMemoBackup(raw,scope,backupKind);pendingImport=text;preview.value=text;preview.hidden=false;importButton.disabled=false;status.textContent='内容を確認してから「末尾に追加」を押してください。';}
+   catch{if(!closed&&revision===importRevision)status.textContent='形式または年月・開催種類・部門が一致しません。今のメモは変更していません。';}
+  });
+  backup.append(summary,note,exportButton,file,preview,importButton);
+  root.append(bar(),heading,savedNote,field,status,backup,bar());doc.body.append(root);
+  field.addEventListener('input',()=>{clearedMemo=null;clearLabels();sync();});
+  const view=doc.defaultView||window,viewport=view.visualViewport;
+  const availableHeight=()=>Math.max(0,Number(view.innerHeight)||0,Number(viewport?.height)||0);
+  let fullHeight=availableHeight();
+  const layoutWidth=()=>Number(view.innerWidth)||Number(viewport?.width)||0;
+  let fullWidth=layoutWidth();
+  const fit=()=>{
+    if(closed)return;
+    if(mobile){const width=layoutWidth();if(width>0&&fullWidth>0&&Math.abs(width-fullWidth)>1&&(!viewport?.scale||viewport.scale===1)){fullHeight=availableHeight();fullWidth=width;}fullHeight=Math.max(fullHeight,availableHeight());root.style.top='0px';root.style.height=fullHeight?fullHeight+'px':'100svh';root.style.left='0px';root.style.width='100%';root.style.right='0px';root.style.bottom='auto';return;}
+    if(!viewport)return;
+    root.style.top=Math.max(0,viewport.offsetTop||0)+'px';root.style.height=Math.max(0,viewport.height)+'px';root.style.bottom='auto';
+    if(Number.isFinite(viewport.width)&&viewport.width>0){root.style.width=viewport.width+'px';root.style.left=Math.max(0,viewport.offsetLeft||0)+'px';root.style.right='auto';}
+  };
+  const rotate=()=>{fullHeight=availableHeight();fullWidth=layoutWidth();fit();};
+  view.addEventListener('resize',fit);cleanups.push(()=>view.removeEventListener('resize',fit));
+  view.addEventListener('orientationchange',rotate);cleanups.push(()=>view.removeEventListener('orientationchange',rotate));
+  if(viewport){for(const event of ['resize','scroll']){viewport.addEventListener(event,fit);cleanups.push(()=>viewport.removeEventListener(event,fit));}fit();}
+  if(!popup){
+    const overflow=document.body.style.overflow;document.body.style.overflow='hidden';cleanups.push(()=>{document.body.style.overflow=overflow;});
+    const background=[...document.body.children].filter(element=>element!==root).map(element=>[element,element.inert]);for(const [element] of background)element.inert=true;cleanups.push(()=>{for(const [element,inert] of background)element.inert=inert;});
+  }
+  root.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();close();return;}
+    if(e.key==='Tab'){const order=typeof root.querySelectorAll==='function'?[...root.querySelectorAll('button,textarea,input,summary,a[href]')].filter(element=>!element.disabled&&element.getClientRects().length):[...controls.slice(2,5),field,...controls.slice(5)],index=order.indexOf(doc.activeElement);if(index<0||(!e.shiftKey&&index===order.length-1)||(e.shiftKey&&index===0)){e.preventDefault();order[e.shiftKey?order.length-1:0].focus();}}
+  });
+  const pagehide=()=>{sync();for(const cleanup of cleanups)cleanup();closed=true;root.remove();delete memoEditors[kind];};
+  view.addEventListener('pagehide',pagehide,{once:true});cleanups.push(()=>view.removeEventListener('pagehide',pagehide));
+  memoEditors[kind]={closed:()=>closed||(popup?popup.closed:!root.isConnected),focus,close};focus();
+}
+$('departments').addEventListener('click',e=>{const memo=e.target.closest('[data-memo]');if(memo&&(memo.dataset.memo==='open'||memo.dataset.memo==='family')){openFreeMemo(memo.dataset.memo);return;}const b=e.target.closest('[data-copy]');if(b)copy(b.dataset.copy,b.dataset.copyIndex===undefined?null:Number(b.dataset.copyIndex));});
+$('departments').addEventListener('keydown',e=>{if(e.target.dataset.memo&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openFreeMemo(e.target.dataset.memo);}});
+// BEGIN share menu
+function sharedPageUrl(){const url=new URL('https://yoshi2027s.github.io/challenge/');if(currentEvent!=='standard')url.searchParams.set('event',currentEvent);url.searchParams.set('month',current);return url.href;}
+function updateShareLinks(){
+  const url=sharedPageUrl(),address=url.slice('https://'.length);
+  $('shareChromeIOS').href='googlechromes://'+address;
+  $('shareSafari').href='x-safari-https://'+address;
+  $('shareChromeAndroid').href='intent://'+address+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end';
+  $('shareUrlFallback').value=url;
+}
+function setShareOpen(open){$('sharePanel').hidden=!open;$('sharePage').setAttribute('aria-expanded',String(open));if(open){updateShareLinks();$('shareSystem').focus();}}
+async function copySharedUrl(){
+  const revision=selectionRevision,url=sharedPageUrl(),field=$('shareUrlFallback'),status=$('shareStatus');
+  try{if(!navigator.clipboard)throw Error('clipboard unavailable');await navigator.clipboard.writeText(url);if(revision!==selectionRevision)return null;field.hidden=true;status.textContent='URLをコピーしました';return true;}
+  catch{if(revision!==selectionRevision)return null;field.hidden=false;field.value=url;field.focus();field.select();status.textContent='表示されたURLをコピーしてブラウザーに貼り付けてください。';return false;}
+}
+setShareOpen(false);
+$('sharePage').addEventListener('click',()=>setShareOpen($('sharePanel').hidden));
+$('closeShare').addEventListener('click',()=>{setShareOpen(false);$('sharePage').focus();});
+$('sharePanel').addEventListener('keydown',event=>{if(event.key==='Escape'&&!$('sharePanel').hidden){event.preventDefault();setShareOpen(false);$('sharePage').focus();}});
+$('copyShareUrl').addEventListener('click',async()=>{const copied=await copySharedUrl();if(copied!==null)toast(copied?'URLをコピーしました':'URLを選択しました');});
+$('shareSystem').addEventListener('click',async()=>{
+  const revision=selectionRevision,url=sharedPageUrl();
+  try{if(navigator.share)await navigator.share({title:'ポコチャレ先生',text:'ポコチャレ先生',url});else {const copied=await copySharedUrl();if(copied!==null)toast(copied?'URLをコピーしました':'共有できませんでした');}}
+  catch(error){if(error?.name==='AbortError'||revision!==selectionRevision)return;const copied=await copySharedUrl();if(copied!==null)toast(copied?'URLをコピーしました':'共有できませんでした');}
+});
+// END share menu
+
+
+
+$('event').addEventListener('change',e=>selectEvent(e.target.value));$('month').addEventListener('change',e=>setMonth(e.target.value));$('prev').addEventListener('click',()=>{const i=keys.indexOf(current);if(i>0)setMonth(keys[i-1]);});$('next').addEventListener('click',()=>{const i=keys.indexOf(current);if(i<keys.length-1)setMonth(keys[i+1]);});$('month').min=keys[0];$('month').max=keys[keys.length-1];renderQuickMonths();$('quick').addEventListener('click',e=>{const b=e.target.closest('[data-month]');if(b)setMonth(b.dataset.month,true,b.dataset.event);});const monthParams=new URL(location.href).searchParams.getAll('month');const now=new Date();const currentMonth=new Date(now.getTime()+9*60*60*1000).toISOString().slice(0,7);const initial=monthParams.length===0?currentMonth:monthParams.length===1?monthParams[0]:'';const eventParams=new URL(location.href).searchParams.getAll('event');setMonth(initial,false,eventParams.length===0?undefined:eventParams.length===1?eventParams[0]:'');
+})();
+</script>
+<script id="pococha-public-access-tracker" type="text/plain">(() => {
+  "use strict";
+  const toolId = "answers";
+  const allowedPages = [{"origin":"https://yoshi2027s.github.io","paths":["/challenge/","/challenge/index.html"]}];
+  const collectorOrigin = "https://pococha-comment-access.freefreelife2000.chatgpt.site";
+  const guard = "__pococha1012Visit_" + toolId;
+  if (window[guard]) return;
+  window[guard] = true;
+  let preparing = false, sent = false, eventId;
+  function allowed() {
+    try {
+      if (!allowedPages.some(item => location.origin === item.origin && item.paths.includes(location.pathname))) return false;
+      if (navigator.webdriver || document.visibilityState === "hidden") return false;
+      if (navigator.globalPrivacyControl === true) return false;
+      if ([navigator.doNotTrack, navigator.msDoNotTrack, window.doNotTrack].some(value => /^(?:1|yes)$/i.test(String(value || "")))) return false;
+      if (/bot|spider|crawl|slurp|headless|phantom|selenium|playwright|puppeteer|lighthouse|preview|facebookexternalhit|whatsapp|telegrambot/i.test(String(navigator.userAgent || ""))) return false;
+      if (window.top !== window.self) {
+        if (!location.origin.endsWith(".chatgpt.site")) return false;
+        const parentOrigin = new URL(document.referrer || "").origin;
+        const ancestors = Array.from(location.ancestorOrigins || []);
+        const hub = "https://yoshi2027s.github.io";
+        const fromHub = toolId === "answers" && parentOrigin === hub &&
+          ancestors.length === 1 && ancestors[0] === hub;
+        if (!fromHub && (parentOrigin !== "https://chatgpt.com" ||
+          ancestors.some(origin => origin !== "https://chatgpt.com" && origin !== location.origin))) return false;
+      }
+      return typeof fetch === "function";
+    } catch { return false; }
+  }
+  function metadata() {
+    const ua = String(navigator.userAgent || "");
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && Number(navigator.maxTouchPoints || 0) > 1);
+    const android = /Android/i.test(ua);
+    let os = "unknown";
+    if (ios) os = "ios";
+    else if (android) os = "android";
+    else if (/Windows/i.test(ua)) os = "windows";
+    else if (/CrOS/i.test(ua)) os = "chromeos";
+    else if (/Macintosh|Mac OS X/i.test(ua)) os = "macos";
+    else if (/Linux|X11/i.test(ua)) os = "linux";
+    let device = "unknown";
+    if (/iPad/i.test(ua) || (ios && /Macintosh/i.test(ua))) device = "tablet";
+    else if (/iPhone|iPod|Mobile/i.test(ua)) device = "mobile";
+    else if (android) device = "tablet";
+    else if (os !== "unknown") device = "desktop";
+    let browser = "unknown";
+    if (/Edg(?:e|A|iOS)?\//i.test(ua)) browser = "edge";
+    else if (/OPR\/|Opera|OPT\//i.test(ua)) browser = "opera";
+    else if (/SamsungBrowser\//i.test(ua)) browser = "samsung";
+    else if (/Firefox\/|FxiOS\//i.test(ua)) browser = "firefox";
+    else if (/Chrome\/|CriOS\//i.test(ua)) browser = "chrome";
+    else if (/Safari\//i.test(ua)) browser = "safari";
+    else if (ua) browser = "other";
+    return { device, os, browser, model: "unknown" };
+  }
+  async function withReportedModel(meta) {
+    let timer;
+    try {
+      const hints = navigator.userAgentData;
+      if (!hints || typeof hints.getHighEntropyValues !== "function") return meta;
+      const result = await Promise.race([
+        Promise.resolve().then(() => hints.getHighEntropyValues(["model"])),
+        new Promise(resolve => { timer = setTimeout(() => resolve(null), 500); })
+      ]);
+      const model = typeof result?.model === "string" ? result.model.trim() : "";
+      if (/^[A-Za-z0-9][A-Za-z0-9 ._()+,-]{0,79}$/.test(model) && !/^(?:k|unknown|generic|android|iphone|ipad|ipod|pc)$/i.test(model) && !/^(?:\d{1,3}\.){3}\d{1,3}$/.test(model)) meta.model = "reported:" + model;
+    } catch { /* Unsupported hints remain unknown. */ }
+    finally { if (timer !== undefined) clearTimeout(timer); }
+    return meta;
+  }
+  function uuid() {
+    try {
+      if (typeof crypto.randomUUID === "function") {
+        const value = crypto.randomUUID();
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)) return value;
+      }
+      const bytes = new Uint8Array(16);
+      crypto.getRandomValues(bytes);
+      bytes[6] = (bytes[6] & 15) | 64;
+      bytes[8] = (bytes[8] & 63) | 128;
+      const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+      return hex.slice(0, 8) + "-" + hex.slice(8, 12) + "-" + hex.slice(12, 16) + "-" + hex.slice(16, 20) + "-" + hex.slice(20);
+    } catch { return undefined; }
+  }
+  function analyticsInfo() {
+    let visitorId = null;
+    try {
+      const key = "pococha_answers_analytics_browser_v1";
+      const saved = localStorage.getItem(key);
+      visitorId = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(saved || "") ? saved : uuid();
+      if(visitorId) { localStorage.setItem(key, visitorId); if(localStorage.getItem(key)!==visitorId)visitorId=null; }
+    } catch { visitorId = null; }
+    let referrer = "none";
+    try { if(document.referrer) { const h = new URL(document.referrer).hostname.toLowerCase(); const is = d => h===d || h.endsWith("."+d); referrer = h===location.hostname?"internal":is("google.com")||is("google.co.jp")||is("bing.com")||is("yahoo.co.jp")?"search":is("instagram.com")?"instagram":is("x.com")||is("twitter.com")||is("t.co")?"x":is("tiktok.com")?"tiktok":is("line.me")||is("lin.ee")?"line":is("facebook.com")?"facebook":is("youtube.com")||is("youtu.be")?"youtube":is("chatgpt.com")?"chatgpt":"other"; } } catch { referrer="unknown"; }
+    const ua=String(navigator.userAgent||"");
+    const browserVersion=(ua.match(/(?:Edg(?:e|A|iOS)?|SamsungBrowser|OPR|OPiOS|Firefox|FxiOS|Chrome|CriOS|Version)\/(\d+)/i)||[])[1]||"unknown";
+    const osVersion=(ua.match(/(?:CPU (?:iPhone )?OS|iPhone OS|Android|Windows NT|Mac OS X)[ _]+(\d+)/i)||[])[1]||"unknown";
+    return {visitorId,referrer,browserVersion,osVersion};
+  }
+  async function record() {
+    if (sent || preparing || !allowed()) return;
+    preparing = true;
+    try {
+      const meta = await withReportedModel(metadata());
+      if (!allowed()) return;
+      eventId ||= uuid();
+      if (!eventId) return;
+      const page = location.origin + location.pathname;
+      const body = JSON.stringify({ toolId, eventId, page, meta, analytics: analyticsInfo() });
+      if (body.length > 1024) return;
+      sent = true;
+      await fetch(collectorOrigin + "/api/visits", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body,
+        credentials: "omit", cache: "no-store", keepalive: true, referrerPolicy: "no-referrer"
+      });
+    } catch { /* Tracking failure must never interrupt the tool. */ }
+    finally { preparing = false; }
+  }
+  window.addEventListener("pageshow", record);
+  document.addEventListener("visibilitychange", record);
+  void record();
+})();</script><script>async function published(id) {
+  const local = location.protocol==='http:' && ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+  const root = '/'+id+'/';
+  const paths = [root,root+'index.html'];
+  if (id==='library') paths.push(root+'memo/',root+'memo/index.html');
+  if (window.top!==window || !paths.includes(location.pathname) ||
+      (!local && location.origin!=='https://yoshi2027s.github.io')) throw Error('公式の配信ページから開いてください。');
+  const allowed = new URLSearchParams();
+  if (id==='challenge') {
+    const source = new URLSearchParams(location.search);
+    for (const [key,re] of [['event',/^[a-z0-9-]{1,64}$/],['month',/^[0-9]{4}-(0[1-9]|1[0-2])$/]]) {
+      const values = source.getAll(key);
+      if (values.length===1 && re.test(values[0])) allowed.set(key,values[0]);
+    }
+  }
+  if (location.search) history.replaceState(null,'',location.pathname+(allowed.size?'?'+allowed:'')+location.hash);
+  window.addEventListener('pageshow', e=>{if(e.persisted)location.reload()});
+  const r = await fetch('https://pococha-comment-access.freefreelife2000.chatgpt.site/api/catalog',{
+    cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)
+  });
+  if (!r.ok) throw Error();
+  const entry = id==='challenge'?'answers':'comments-library';
+  const rows = (await r.json()).tools.filter(t=>t.id===entry);
+  if (rows.length!==1 || rows[0].enabled!==true || rows[0].available!==true)
+    throw Error('現在このツールは利用できません。');
+}
+function failed(error){
+  document.getElementById('opening').textContent = /^(公式の配信|現在このツール)/.test(error.message) ?
+    error.message : '公開状態を確認できません。通信を確認して再読み込みしてください。';
+}
+
+published('challenge').then(()=>{
+  const content=document.querySelector('#content');document.getElementById('gate').remove();
+  content.replaceWith(content.content);
+  document.querySelectorAll('script[type="text/plain"]').forEach(node=>{
+    const s=document.createElement('script');s.id=node.id;s.text=node.text;node.replaceWith(s);
+  });document.dispatchEvent(new Event('challenge-ready'));
+}).catch(failed);</script></body>
+</html>

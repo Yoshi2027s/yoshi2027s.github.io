@@ -34,6 +34,9 @@ const status = document.querySelector('#status');
 const retry = document.querySelector('#retry');
 const emptyResults = document.querySelector('#empty-results');
 const search = document.querySelector('#search');
+const filterState = document.querySelector('#filter-state');
+const photos = document.querySelector('#photos');
+const heading = document.querySelector('.section-heading');
 const jump = document.querySelector('#tool-jump');
 const dialog = document.querySelector('#preview-dialog');
 const viewerImage = document.querySelector('#viewer-image');
@@ -96,7 +99,14 @@ function listedTools() {
     try { return typeof tool.public === 'boolean' && new URL(tool.url).protocol === 'https:'; } catch { return false; }
   });
 }
+let swipe = null;
+function cancelSwipe() { swipe = null; }
 function setZoom(index) {
+  cancelSwipe();
+  // Keep the point under the centre of the viewport in view when panning and zooming.
+  const {scrollLeft, scrollTop, clientWidth, clientHeight, scrollWidth, scrollHeight} = viewerCanvas;
+  const x = (scrollLeft + clientWidth / 2) / scrollWidth;
+  const y = (scrollTop + clientHeight / 2) / scrollHeight;
   zoomIndex = Math.max(0, Math.min(zoomLevels.length - 1, index));
   const scale = zoomLevels[zoomIndex];
   viewerCanvas.classList.toggle('is-zoomed', scale > 1);
@@ -104,7 +114,12 @@ function setZoom(index) {
   document.querySelector('#viewer-zoom-level').textContent = `${scale * 100}%`;
   document.querySelector('#viewer-zoom-out').disabled = zoomIndex === 0;
   document.querySelector('#viewer-zoom-in').disabled = zoomIndex === zoomLevels.length - 1;
-  viewerCanvas.scrollTo({left:0, top:0, behavior:'auto'});
+  document.querySelector('.viewer-zoom p').textContent = zoomIndex ? '画像を指で動かせます' : '左右にスワイプで切り替え';
+  viewerCanvas.scrollTo({
+    left: zoomIndex ? x * viewerCanvas.scrollWidth - viewerCanvas.clientWidth / 2 : 0,
+    top: zoomIndex ? y * viewerCanvas.scrollHeight - viewerCanvas.clientHeight / 2 : 0,
+    behavior: 'auto'
+  });
 }
 function showViewerImage(index) {
   if (!viewer) return;
@@ -133,6 +148,7 @@ document.querySelector('#viewer-close').addEventListener('click', () => dialog.c
 dialog.addEventListener('close', () => {
   document.body.classList.remove('viewer-open');
   document.documentElement.classList.remove('viewer-open');
+  cancelSwipe();
   viewerImage.removeAttribute('src');
   viewer = null;
   const target = returnFocus?.();
@@ -159,6 +175,30 @@ document.querySelector('#viewer-previous').addEventListener('click', () => { if 
 document.querySelector('#viewer-next').addEventListener('click', () => { if (viewer) showViewerImage(viewer.index + 1); });
 document.querySelector('#viewer-zoom-out').addEventListener('click', () => setZoom(zoomIndex - 1));
 document.querySelector('#viewer-zoom-in').addEventListener('click', () => setZoom(zoomIndex + 1));
+// Native scrolling and pinch zoom take priority over photo navigation.
+viewerCanvas.addEventListener('touchstart', event => {
+  cancelSwipe();
+  if (!viewer || zoomIndex || event.touches.length !== 1) return;
+  const {clientX, clientY, identifier} = event.touches[0];
+  swipe = {clientX, clientY, identifier};
+}, {passive:true});
+dialog.addEventListener('touchstart', event => {
+  if (event.touches.length > 1) cancelSwipe();
+}, {passive:true});
+viewerCanvas.addEventListener('touchend', event => {
+  const start = swipe;
+  cancelSwipe();
+  if (!start || !viewer || zoomIndex || event.touches.length) return;
+  const end = event.changedTouches[0];
+  if (end.identifier !== start.identifier) return;
+  const dx = end.clientX - start.clientX;
+  if (Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(end.clientY - start.clientY)) return;
+  showViewerImage(viewer.index + (dx < 0 ? 1 : -1));
+}, {passive:true});
+viewerCanvas.addEventListener('touchcancel', cancelSwipe);
+window.addEventListener('blur', cancelSwipe);
+document.addEventListener('visibilitychange', cancelSwipe);
+
 function makePreview(tool, eager) {
   const allowed = path => typeof path === 'string' && /^assets\/thumbnails\/[a-z0-9-]+\.webp$/.test(path);
   let pictures = Array.isArray(tool.previews) ? tool.previews.filter(p => p && allowed(p.src)).slice(0, 10) : [];
@@ -203,10 +243,12 @@ function makePreview(tool, eager) {
   const caption = document.createElement('p'); caption.className = 'gallery-caption'; caption.setAttribute('aria-live','polite'); caption.setAttribute('aria-atomic','true');
   const dots = document.createElement('div'); dots.className = 'gallery-dots'; dots.setAttribute('aria-hidden','true');
   const dotItems = pictures.map(() => { const dot = document.createElement('span'); dots.append(dot); return dot; });
-  let selected = 0;
+  let selected = -1;
   let observedWidth = 0;
   function update(index) {
-    selected = Math.max(0, Math.min(pictures.length - 1, index));
+    const current = Math.max(0, Math.min(pictures.length - 1, index));
+    if (current === selected) return;
+    selected = current;
     counter.textContent = `${selected + 1} / ${pictures.length}`;
     caption.textContent = `${selected + 1} / ${pictures.length}　${pictures[selected].caption || '画面プレビュー'}`;
     previous.disabled = selected === 0; next.disabled = selected === pictures.length - 1;
@@ -348,12 +390,26 @@ function showAccess(tool, title, footer) {
   }
 }
 
-function render() {
+function render(resetPosition = false) {
   if (!tools.length) return;
   galleryObservers.splice(0).forEach(observer => observer.disconnect());
   grid.replaceChildren();
-  const query = normalized(search.value.trim());
-  const visible = listedTools().filter(t => (category === 'すべて' || t.category === category) && normalized(t.name + t.description + t.category + (gameIds.has(t.id) ? 'ゲーム' : 'ツール')).includes(query));
+  const query = search.value.trim();
+  const words = normalized(query).split(/\s+/).filter(Boolean);
+  const listed = listedTools();
+  const visible = listed.filter(tool => {
+    if (category !== 'すべて' && tool.category !== category) return false;
+    const text = normalized([tool.name, tool.description, tool.category, gameIds.has(tool.id) ? 'ゲーム' : 'ツール'].join(' '));
+    return words.every(word => text.includes(word));
+  });
+  const criteria = [category !== 'すべて' ? category : '', query && '「' + query + '」'].filter(Boolean).join('・');
+  filterState.hidden = !criteria;
+  document.querySelector('#criteria').textContent = criteria;
+  const matches = visible.length + ' / ' + listed.length + '件';
+  document.querySelector('#matches').textContent = matches;
+  document.querySelector('#result-summary').textContent = criteria ? criteria + '、' + matches : '全' + listed.length + '件';
+  photos.hidden = false;
+  updateJump(visible);
   document.querySelector('#count').textContent = `${visible.length}件`;
   emptyResults.hidden = visible.length > 0;
   for (const tool of visible) {
@@ -372,6 +428,10 @@ function render() {
     content.append(top, desc);
     card.append(content, preview, footer);
     grid.append(card);
+  }
+  // A shorter result set can otherwise leave the first rows above the sticky controls.
+  if (resetPosition && heading.getBoundingClientRect().bottom < 0) {
+    heading.scrollIntoView({block:'start', behavior:'auto'});
   }
 }
 function withVisibility(tool, visible, catalog) {
@@ -404,7 +464,9 @@ async function load(retrying = false) {
   if (!partial) {
     if (dialog.open) dialog.close();
     galleryObservers.splice(0).forEach(observer => observer.disconnect());
-    tools = []; grid.replaceChildren(); updateJump();
+    tools = []; grid.replaceChildren(); updateJump([]);
+    filterState.hidden = photos.hidden = true;
+    document.querySelector('#result-summary').textContent = '';
     document.querySelector('#count').textContent = '';
     emptyResults.hidden = true;
   }
@@ -436,7 +498,7 @@ async function load(retrying = false) {
         if (card) showAccess(tool, card.querySelector('h3'), card.querySelector('.card-footer'));
       });
     } else {
-      updateJump(); render();
+      render();
     }
     const missing = tools.filter(tool => tool.unknown).length;
     status.textContent = missing ? missing + '件の配信状態を確認できませんでした。' : '';
@@ -452,12 +514,14 @@ async function load(retrying = false) {
     if (current === requestNumber) retry.removeAttribute('aria-disabled');
   }
 }
-function updateJump() {
+function updateJump(visible) {
   const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = '一覧から選択';
   jump.replaceChildren(placeholder);
   const listed = listedTools();
   listed.forEach(tool => {
-    const option = document.createElement('option'); option.value = tool.id; option.textContent = `${tool.icon} ${tool.name}`; jump.append(option);
+    const option = document.createElement('option'); option.value = tool.id; option.textContent = `${tool.icon} ${tool.name}`;
+    if (!visible.includes(tool)) option.textContent += '（絞り込みを解除）';
+    jump.append(option);
   });
   jump.disabled = listed.length === 0;
   jump.value = '';
@@ -472,7 +536,9 @@ function setCategory(value) {
 jump.addEventListener('change', () => {
   const id = jump.value;
   if (!listedTools().some(tool => tool.id === id)) return;
-  search.value = ''; setCategory('すべて'); render();
+  if (!document.getElementById('tool-' + id)) {
+    search.value = ''; setCategory('すべて'); render();
+  }
   const card = Array.from(grid.children).find(element => element.dataset.id === id);
   if (card) {
     card.scrollIntoView({behavior:'auto', block:'start'});
@@ -482,12 +548,17 @@ jump.addEventListener('change', () => {
 });
 document.querySelectorAll('.filter').forEach(button => button.addEventListener('click', () => {
   setCategory(button.dataset.category);
-  render();
+  render(true);
 }));
-search.addEventListener('input', render);
+search.addEventListener('input', () => render(true));
+photos.addEventListener('click', () => {
+  const compact = grid.classList.toggle('compact');
+  photos.setAttribute('aria-checked', String(!compact));
+  document.querySelector('#photo-note').hidden = compact;
+});
 document.querySelector('#clear-filters').addEventListener('click', () => {
-  search.value = ''; setCategory('すべて'); render();
-  search.focus();
+  search.value = ''; setCategory('すべて'); render(true);
+  search.focus({preventScroll:true});
 });
 retry.addEventListener('click', () => {
   if (!retry.hasAttribute('aria-disabled')) load(true);

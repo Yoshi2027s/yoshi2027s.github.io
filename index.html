@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
 
-<link rel="stylesheet" href="style.css?v=16"><script src="share-codes.js?v=2" defer></script><script src="app.js?v=20" defer></script>
+<link rel="stylesheet" href="style.css?v=17"><script src="share-codes.js?v=2" defer></script><script src="app.js?v=21" defer></script>
 <script src="/goatcounter-site-visit.js" defer></script>
 </head>
 <body>
@@ -24,19 +24,23 @@
     <p><strong>ご自身の責任でご利用ください。</strong></p>
   </div>
 </aside>
-<section id="tools" class="tools-section" aria-labelledby="tools-title"><div class="section-heading"><div><h2 id="tools-title" tabindex="-1">ツール・ゲーム一覧<span id="count" class="count" aria-live="polite"></span></h2></div><p>画像をタップで拡大<span class="gallery-swipe-hint">・左右にスワイプで切り替え</span></p></div>
-<div class="toolbar"><div class="search-row"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="ツール名・ゲーム名・用途で検索" placeholder="名前で検索" enterkeyhint="search" autocomplete="off"></label><label class="jump"><span class="sr-only">ツール・ゲームへ直接移動</span><select id="tool-jump" aria-label="ツール・ゲームへ直接移動"><option value="">一覧から選択</option></select></label></div><div class="filters" role="group" aria-label="カテゴリで絞り込み"><button type="button" class="filter active" aria-pressed="true" data-category="すべて">すべて</button><button type="button" class="filter" aria-pressed="false" data-category="配信・応援">配信・応援</button><button type="button" class="filter" aria-pressed="false" data-category="調べる">調べる</button><button type="button" class="filter" aria-pressed="false" data-category="遊ぶ">遊ぶ</button></div></div>
+<section id="tools" class="tools-section" aria-labelledby="tools-title"><div class="section-heading"><div><h2 id="tools-title" tabindex="-1">ツール・ゲーム一覧<span id="count" class="count"></span></h2></div><button type="button" id="photos" role="switch" aria-checked="true" aria-controls="grid" hidden>参考写真<span aria-hidden="true"></span></button></div>
+<div class="toolbar"><div class="search-row"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="ツール名・ゲーム名・用途で検索" placeholder="名前・用途で検索" enterkeyhint="search" autocomplete="off"></label><label class="jump"><span class="sr-only">ツール・ゲームへ直接移動</span><select id="tool-jump" aria-label="ツール・ゲームへ直接移動"><option value="">一覧から選択</option></select></label></div><div class="filters" role="group" aria-label="カテゴリで絞り込み"><button type="button" class="filter active" aria-pressed="true" data-category="すべて">すべて</button><button type="button" class="filter" aria-pressed="false" data-category="配信・応援">配信・応援</button><button type="button" class="filter" aria-pressed="false" data-category="調べる">調べる</button><button type="button" class="filter" aria-pressed="false" data-category="遊ぶ">遊ぶ</button></div>
+<div id="filter-state" hidden>
+  <span id="criteria"></span><strong id="matches"></strong>
+  <button id="clear-filters" type="button">すべて解除</button>
+</div></div>
+<div class="sr-only" id="result-summary" role="status" aria-atomic="true"></div>
 <div class="list-message">
   <p id="status" class="status" role="status">一覧を読み込んでいます…</p>
   <button id="retry" type="button" class="secondary" hidden>もう一度読み込む</button>
 </div>
 <div id="empty-results" class="list-message" hidden>
   <p class="status">条件に合うツールやゲームがありません。</p>
-  <button id="clear-filters" type="button" class="secondary">絞り込みを解除</button>
 </div>
 <div id="grid" class="grid"></div><noscript><p>ツール・ゲーム一覧の表示にはJavaScriptを有効にしてください。</p></noscript>
 </section>
-<aside class="note"><span aria-hidden="true">♡</span><div><p>画像をタップすると拡大できます。左右にスワイプして、いろいろな画面を見てみよう。名前・記録は架空のデモデータです。</p></div></aside>
+<aside class="note" id="photo-note"><span aria-hidden="true">♡</span><div><p>画像をタップすると拡大できます。左右にスワイプして、いろいろな画面を見てみよう。名前・記録は架空のデモデータです。</p></div></aside>
 </main><footer class="wrap footer"><p>作成・管理　Yoshi1012</p><p>Pococha非公式のツール・ゲーム集です。</p><p>来訪者統計にGoatCounterを使用し、重複集計を防ぐため最終訪問日をブラウザーに保存します。</p></footer>
-<dialog id="preview-dialog" class="preview-dialog" aria-labelledby="viewer-title" aria-describedby="viewer-caption"><div class="viewer-shell"><div class="viewer-heading"><h2 id="viewer-title">画面プレビュー</h2><button id="viewer-close" type="button" class="viewer-close" autofocus>閉じる <span aria-hidden="true">×</span></button></div><div id="viewer-canvas" class="viewer-canvas" tabindex="0" aria-label="拡大画像。拡大後は上下左右にスクロールできます"><img id="viewer-image" alt="" width="800" height="450"></div><div class="viewer-zoom" role="group" aria-label="画像の表示倍率"><button id="viewer-zoom-out" type="button" aria-label="画像を縮小">−</button><output id="viewer-zoom-level" aria-live="polite">100%</output><button id="viewer-zoom-in" type="button" aria-label="画像を拡大">＋</button><p>拡大後は画像を指で動かせます</p></div><div class="viewer-navigation"><button id="viewer-previous" type="button" aria-label="前の拡大画像">‹ 前へ</button><p id="viewer-caption" aria-live="polite" aria-atomic="true"></p><button id="viewer-next" type="button" aria-label="次の拡大画像">次へ ›</button></div><p id="viewer-demo" class="viewer-demo" hidden>名前・記録は架空のデモデータです</p></div></dialog>
+<dialog id="preview-dialog" class="preview-dialog" aria-labelledby="viewer-title" aria-describedby="viewer-caption"><div class="viewer-shell"><div class="viewer-heading"><h2 id="viewer-title">画面プレビュー</h2><button id="viewer-close" type="button" class="viewer-close" autofocus>閉じる <span aria-hidden="true">×</span></button></div><div id="viewer-canvas" class="viewer-canvas" tabindex="0" aria-label="拡大画像。拡大後は上下左右にスクロールできます"><img id="viewer-image" alt="" width="800" height="450"></div><div class="viewer-zoom" role="group" aria-label="画像の表示倍率"><button id="viewer-zoom-out" type="button" aria-label="画像を縮小">−</button><output id="viewer-zoom-level" aria-live="polite">100%</output><button id="viewer-zoom-in" type="button" aria-label="画像を拡大">＋</button><p>左右にスワイプで切り替え</p></div><div class="viewer-navigation"><button id="viewer-previous" type="button" aria-label="前の拡大画像">‹ 前へ</button><p id="viewer-caption" aria-live="polite" aria-atomic="true"></p><button id="viewer-next" type="button" aria-label="次の拡大画像">次へ ›</button></div><p id="viewer-demo" class="viewer-demo" hidden>名前・記録は架空のデモデータです</p></div></dialog>
 </body></html>

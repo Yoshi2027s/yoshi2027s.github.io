@@ -37,6 +37,16 @@ async function launch() {
     const suffix = location.pathname.endsWith('/index.html') ? 'index.html' : '';
     html = html.replace(key, "'pococha-rights-v13:/pococha-coin-calculator/" + suffix + "'");
   }
+  // This legacy export embeds its old touch icon after the body starts.
+  if (id === 'coin') html = html.replace(/<link rel="apple-touch-icon" href="data:image\/png;base64,[A-Za-z0-9+/=]+"\s*\/?>/i, '');
+  // Some verified pages place the title in the body. Anchor to the head instead.
+  const end = html.search(/<\/head>|<body\b/i);
+  if (end >= 0 && html.slice(0,end).includes('<meta charset')) {
+    const links = Array.from(document.querySelectorAll('link[data-home]'), node => node.outerHTML).join('');
+    if (links) html = html.slice(0,end)
+      .replace(/<link\b[^>]*\brel=["'](?:icon|apple-touch-icon|manifest)["'][^>]*>/gi, '')
+      .replace(/<meta charset[^>]*>/i, meta => meta + links) + html.slice(end);
+  }
   document.open();
   document.write(html);
   document.close();

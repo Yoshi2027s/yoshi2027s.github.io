@@ -30,7 +30,15 @@
     const bytes = await r.arrayBuffer();
     const sum = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
     if (btoa(String.fromCharCode(...sum)) !== document.body.dataset.pin) throw Error();
-    const html = new TextDecoder().decode(bytes);
+    let html = new TextDecoder().decode(bytes);
+    // Keep the shell's local icons when verified HTML replaces the whole document.
+    const end = html.search(/<\/head>|<body\b|<style\b|<script\b/i); // Log omits head and body tags.
+    if (end >= 0 && html.slice(0,end).includes('</title>')) {
+      const links = Array.from(document.querySelectorAll('link[data-home]'), node => node.outerHTML).join('');
+      if (links) html = html.slice(0,end)
+        .replace(/<link\b[^>]*\brel=["'](?:icon|apple-touch-icon|manifest)["'][^>]*>/gi, '')
+        .replace('</title>', () => '</title>' + links) + html.slice(end);
+    }
     document.open();
     document.write(html);
     document.close();

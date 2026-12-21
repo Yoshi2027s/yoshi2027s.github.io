@@ -36,7 +36,7 @@ async function prepareCopy(name) {
    always use the network. Input/record storage remains device-local. */
 const BASE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'pococha-meter-shell-' + encodeURIComponent(BASE.pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'gated-1-' + 'v63-github-v2026.12.20.1';
+const CACHE_NAME = CACHE_PREFIX + 'gated-home2-' + 'v63-github-v2026.12.20.1';
 const APP_MARKER = '<meta name="pococha-app" content="meter-offline-v1">';
 const HOME = BASE.href;
 // The Pages build enables unique startup URLs to bypass the hosting cache.
@@ -61,7 +61,7 @@ const PAGE_PATHS = [METHOD_PATH, HISTORY_PATH, EBORDER_PATH];
 function pageMarker(path) {
   return path === METHOD_PATH ? METHOD_MARKER : path === HISTORY_PATH ? HISTORY_MARKER : path === EBORDER_PATH ? EBORDER_MARKER : '';
 }
-const ASSETS = ['meter.webmanifest', 'meter-icon-192.png', 'meter-icon-512.png', 'meter-icon-180.png'].map(path => new URL(path, BASE).pathname).concat(METHOD_PATH, HISTORY_PATH, EBORDER_PATH);
+const ASSETS = ['meter.webmanifest', 'home-v2-32.png', 'home-v2-180.png', 'home-v2-192.png', 'home-v2-512.png', 'home-v2-maskable.png'].map(path => new URL(path, BASE).pathname).concat(METHOD_PATH, HISTORY_PATH, EBORDER_PATH);
 function expectedAssetType(response, expected) {
   return (response.headers.get('content-type') || '').split(';')[0].trim().toLowerCase() === expected;
 }

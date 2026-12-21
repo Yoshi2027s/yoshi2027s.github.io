@@ -1,4 +1,34 @@
 'use strict';
+const cardIcons = new Map([
+  ['meter', 'poco-meter/home-v2-180.png'],
+  ['challenge', 'challenge/home-v2-180.png'],
+  ['library', 'library/home-v2-180.png'],
+  ['log', 'log/home-v2-180.png'],
+  ['tagmaker', 'tag-maker/home-v2-180.png'],
+  ['coin', 'run/coin/home-v2-180.png'],
+  ['daily-items', 'daily-items/home-v2-180.png'],
+  ['quest', 'assets/icons/home-quest.png'],
+  ['railway', 'assets/icons/home-railway.png'],
+  ['town', 'assets/icons/home-town.png'],
+  ['wars', 'assets/icons/home-wars.png'],
+]);
+
+function makeCardIcon(tool) {
+  const icon = document.createElement('span');
+  icon.className = 'tool-icon';
+  icon.setAttribute('aria-hidden', 'true');
+  icon.textContent = tool.icon;
+  const src = cardIcons.get(tool.id);
+  if (src) {
+    const image = new Image(180, 180);
+    image.alt = '';
+    image.addEventListener('error', () => { icon.textContent = tool.icon; }, {once: true});
+    icon.replaceChildren(image);
+    image.src = src;
+  }
+  return icon;
+}
+
 const grid = document.querySelector('#grid');
 const status = document.querySelector('#status');
 const retry = document.querySelector('#retry');
@@ -333,10 +363,9 @@ function render() {
     const preview = makePreview(tool, grid.children.length === 0);
     const content = document.createElement('div'); content.className = 'card-content';
     const top = document.createElement('div'); top.className = 'card-top';
-    const icon = document.createElement('span'); icon.className = 'tool-icon'; icon.textContent = tool.icon; icon.setAttribute('aria-hidden', 'true');
     const badge = document.createElement('span'); badge.className = 'category'; badge.textContent = tool.category;
     const title = document.createElement('h3');
-    top.append(icon, title, badge);
+    top.append(makeCardIcon(tool), title, badge);
     const desc = document.createElement('p'); desc.textContent = tool.description;
     const footer = document.createElement('div'); footer.className = 'card-footer';
     showAccess(tool, title, footer);

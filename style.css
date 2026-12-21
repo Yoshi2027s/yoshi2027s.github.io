@@ -151,8 +151,9 @@ h2 { font-size: 24px; margin: 0; line-height: 1.5; }
   pointer-events: none;
 }
 .card-content { padding: 23px 18px 14px; }
-.card-top { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 4px 10px; }
-.tool-icon { grid-row: 1 / 3; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: #fcebee; }
+.card-top { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 4px 10px; }
+.tool-icon { grid-row: 1 / 3; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; background: #fcebee; }
+.tool-icon img { display: block; width: 100%; height: 100%; border-radius: inherit; }
 .card[data-id=challenge] .tool-icon { background: #fff4d7; }
 .card[data-id=library] .tool-icon { background: #eaf2e5; }
 .card[data-id=quest] .tool-icon { background: #f0eaf9; }
@@ -191,8 +192,6 @@ a.card-bottom:hover { background: #8f2051; }
 .gallery-dots span { height: 5px; width: 5px; border-radius: 50%; background: #cdbdc4; }
 .gallery-dots span.active { width: 18px; border-radius: 4px; background: var(--pink); }
 .preview-unavailable::after { content: '画面を読み込めませんでした'; position: absolute; inset: 50% 0 auto; text-align: center; font-size: 13px; color: var(--muted); pointer-events: none; }
-.hub-move { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; margin: 24px 0 16px; padding: 6px 14px; border-radius: 12px; background: #f4eee8; font-size: 15px; }
-.hub-move a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: inherit; }
 .note { display: flex; gap: 16px; align-items: center; background: #f4eee8; padding: 22px 26px; border-radius: 16px; margin-top: 28px; }
 .note > span { font-size: 34px; color: var(--pink); }
 .note strong { font-size: 14px; }
@@ -293,8 +292,8 @@ html.viewer-open, body.viewer-open { overflow: hidden; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .card { --radius: 14px; scroll-margin-top: calc(var(--toolbar-height, 124px) + 12px); }
   .card-content { flex: 1; min-height: 128px; padding: 20px 10px 12px; }
-  .card-top { grid-template-columns: 26px minmax(0, 1fr); gap: 5px 6px; }
-  .tool-icon { grid-column: 1; grid-row: 1; width: 26px; height: 26px; border-radius: 8px; font-size: 18px; }
+  .card-top { grid-template-columns: 38px minmax(0, 1fr); gap: 5px 6px; }
+  .tool-icon { grid-column: 1; grid-row: 1; width: 38px; height: 38px; border-radius: 10px; font-size: 18px; }
   .card h3 { grid-column: 1 / -1; grid-row: 2; font-size: clamp(14px, 3.9vw, 16px); line-height: 1.45; }
   .card h3 a::after { content: none; }
   .card-content > p { font-size: 13px; margin-top: 6px; line-height: 1.6; }

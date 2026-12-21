@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-3dYlJERyJ+d87K1u+za3xbkNJm49uDjeLz21oH6XONM=' 'sha256-BzQhnoDxk1vbZNcrTy8xFYTrYyCHT2m/97fcBIByhwo=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-C1beZE72vlM7euyLFYL6m/nTXKDF/+AVemPTaXqCqb4='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-3dYlJERyJ+d87K1u+za3xbkNJm49uDjeLz21oH6XONM=' 'sha256-sfLx+iQX6x3uy02Fkf+8YYmOSJvNCIh5B6m6SUxNMpc=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-C1beZE72vlM7euyLFYL6m/nTXKDF/+AVemPTaXqCqb4='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -967,7 +967,7 @@ const FAQ='https://pococha-jp.pococha.com/hc/ja/articles/31868519743385-%E3%81%B
 const HAISHIN_MAP='https://haishin-lab.com/sitemap/';
 function missions(words,family=false){const out=[];out.push({need:family?'Ｆ5人':'15人',label:words[0],f:family});out.push({need:'10人',label:'コメント'});out.push({need:'10個',label:'BOX開封'});out.push({need:'1万',label:'いいね長押し'});out.push({need:family?'Ｆ5人':'15人',label:words[1],f:family});out.push({need:'2人',label:'初見コメント'});out.push({need:'2万',label:'いいね長押し'});out.push({need:'15人',label:'コメント'});out.push({need:'15個',label:'BOX開封'});out.push({need:'20人',label:'いいねワンぽち'});out.push({need:'3人',label:'初見コメント'});out.push({need:family?'Ｆ5人':'15人',label:words[2],f:family});out.push({need:'3万',label:'いいね長押し'});return out;}
 
-const DATA={
+let DATA={
 '2026-04':{
  title:'2026年4月',start:'未確認',end:'未確認',
  verified:{open:true,family:false},
@@ -1102,10 +1102,10 @@ const DATA={
 };
 
 // BEGIN event definitions
-const EVENT_DEFINITIONS=[{"id":"koshien-2026","name":"Pococha甲子園2026","months":["2026-06"]},{"id":"poco-land-2026","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226420/","note":"開催時刻はCDEランク別掲載情報、解答は提供画像2枚で照合。","singleDepartment":"family","departmentLabel":"CDEランク"},{"id":"poco-land-2026-sab","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226410/","note":"開催時刻はSABランク別掲載情報、解答は提供画像で確認。","singleDepartment":"family","departmentLabel":"SABランク"}];
+let EVENT_DEFINITIONS=[{"id":"koshien-2026","name":"Pococha甲子園2026","months":["2026-06"]},{"id":"poco-land-2026","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226420/","note":"開催時刻はCDEランク別掲載情報、解答は提供画像2枚で照合。","singleDepartment":"family","departmentLabel":"CDEランク"},{"id":"poco-land-2026-sab","name":"POCO LAND 2026","months":["2026-11","2026-12"],"start":"11/26(木)15:00","end":"12/2(水)23:59","source":"https://haishin-lab.com/pocochaevent/1001226410/","note":"開催時刻はSABランク別掲載情報、解答は提供画像で確認。","singleDepartment":"family","departmentLabel":"SABランク"}];
 // BEGIN answer event state
 let selectionRevision=0;
-const EVENT_DATA=Object.create(null);
+let EVENT_DATA=Object.create(null);
 if(DATA['2026-06']?.labels?.open==='⚾甲子園'){
  EVENT_DATA['2026-06']=Object.create(null);
  EVENT_DATA['2026-06']['koshien-2026']={...DATA['2026-06'],eventId:'koshien-2026',eventName:'Pococha甲子園2026'};
@@ -1174,7 +1174,7 @@ const RESEARCH={
 '2026-07':{title:'2026年7月',note:'通常ぽこチャレ／withファミリーのイベント存在は確認できましたが、全13問の解答資料を複数確認できていません。',sources:[['イベント存在','HAISHIN Lab サイトマップ',HAISHIN_MAP,'「ぽこチャレ7月」「with ファミリー7月」の掲載を確認。'],['追加検索結果','note・Ameblo・一般ブログ・X公開投稿を横断','https://search.yahoo.co.jp/realtime','「ぽこチャレ7月／withファミリー7月／解答／答え」で追加検索しましたが、2026年7月の全13問一覧は確認できませんでした。'],['公式確認先','Pococha公式FAQ「ぽこチャレ」',FAQ,'過去7月の解答一覧ではありません。']]}
 };
 
-const keys=[...new Set([...Array.from({length:10},(_,i)=>'2026-'+String(i+1).padStart(2,'0')),...Object.keys(DATA),...EVENT_DEFINITIONS.flatMap(e=>e.months),...Object.keys(EVENT_DATA)])].sort();
+let keys=[...new Set([...Array.from({length:10},(_,i)=>'2026-'+String(i+1).padStart(2,'0')),...Object.keys(DATA),...EVENT_DEFINITIONS.flatMap(e=>e.months),...Object.keys(EVENT_DATA)])].sort();
 const $=id=>document.getElementById(id);let current='2026-10',currentEvent='standard';const memoByEvent=Object.create(null);const freeMemos={open:'',family:''};
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function line(m,i){const n=String(i+1).padStart(2,'0');return `［${n}］${m.need} ${m.label}`;}
@@ -1494,6 +1494,24 @@ function validateAnswers(input,previous,definitions=[]) {
   return {version,collectedAt,events:cleanEvents,answers:cleanAnswers};
 }
 
+function prepareAnswers(next,base,events,keys) {
+  const regular={...base},special={...events};
+  const months=new Set(keys);
+  for(const event of next.events)for(const key of event.months)months.add(key);
+  for(const r of next.answers){
+    const store=r.eventId==='standard'?regular:(special[r.month]={...special[r.month]});
+    const key=r.eventId==='standard'?r.month:r.eventId;
+    const old=store[key];
+    const d=store[key]={title:r.month.slice(0,4)+'年'+Number(r.month.slice(5))+'月',start:'未確認',end:'未確認',...old,verified:{...old?.verified},confidence:{...old?.confidence}};
+    d.eventId=r.eventId;d.eventName=r.eventName;// Each department owns its own row count.
+    delete d.missionCount;
+    d[r.kind]=r.rows;d.verified[r.kind]=true;
+    d.confidence[r.kind]=r.rows.every(row=>row.confirmed)?'確認済み':'照合待ちあり';
+    months.add(r.month);
+  }
+  return [regular,special,next.events,[...months].sort()];
+}
+
 function watchAnswers() {
   const endpoint='https://pococha-challenge.freefreelife2000.chatgpt.site/api/public/answers';
   const stamp=$('answerCollectionUpdated').querySelector('time');
@@ -1512,23 +1530,20 @@ function watchAnswers() {
       timer=setTimeout(apply,1500);return;
     }
     const next=queued;
-    const months=new Set(keys);
-    for(const event of next.events)for(const key of event.months)months.add(key);
-    for(const r of next.answers){
-      const store=r.eventId==='standard'?DATA:(EVENT_DATA[r.month]??=Object.create(null));
-      const key=r.eventId==='standard'?r.month:r.eventId;
-      const d=store[key]??={title:r.month.slice(0,4)+'年'+Number(r.month.slice(5))+'月',start:'未確認',end:'未確認',verified:{},confidence:{}};
-      d.eventId=r.eventId;d.eventName=r.eventName;d.missionCount=r.missionCount;
-      d[r.kind]=r.rows;d.verified[r.kind]=true;
-      d.confidence[r.kind]=r.rows.every(row=>row.confirmed)?'確認済み':'照合待ちあり';
-      months.add(r.month);
+    const prior=[DATA,EVENT_DATA,EVENT_DEFINITIONS,keys];
+    const ready=prepareAnswers(next,DATA,EVENT_DATA,keys);
+    [DATA,EVENT_DATA,EVENT_DEFINITIONS,keys]=ready;
+    try {setMonth(current,false,currentEvent);}
+    catch(error){
+      [DATA,EVENT_DATA,EVENT_DEFINITIONS,keys]=prior;
+      queued=null;
+      setMonth(current,false,currentEvent);
+      notice.textContent='前回の解答を表示中';
+      return;
     }
-    EVENT_DEFINITIONS.splice(0,EVENT_DEFINITIONS.length,...next.events);
-    keys.splice(0,keys.length,...[...months].sort());
     const date=new Date(Date.parse(next.collectedAt)+9*3600000).toISOString();
     stamp.dateTime=next.collectedAt;
     stamp.textContent=date.slice(0,10).replaceAll('-','/')+' '+date.slice(11,16);
-    setMonth(current,false,currentEvent);
     previous=next.answers;applied=next.version;queued=null;
     stamp.dataset.answerVersion=String(applied);
     notice.textContent='解答を更新しました';
@@ -1550,7 +1565,7 @@ function watchAnswers() {
       if(!queued)notice.textContent='前回の解答を表示中';
     }finally{busy=false;}
   }
-  document.addEventListener('visibilitychange',check);
+  document.addEventListener('visibilitychange',()=>{apply();check()});
   window.addEventListener('online',check);
   setInterval(check,300000);
   check();

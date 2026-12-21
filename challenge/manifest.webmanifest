@@ -1,0 +1,19 @@
+{
+  "name": "ぽこチャレ先生",
+  "short_name": "ぽこチャレ先生",
+  "start_url": "/challenge/",
+  "scope": "/challenge/",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "icons/poco-challenge-v1-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/poco-challenge-v1-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

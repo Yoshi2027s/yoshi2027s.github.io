@@ -15,7 +15,9 @@ let returnFocus = null;
 let tools = [];
 const delivery = 'https://yoshi1012-play.freefreelife2000.chatgpt.site';
 const launchIds = new Set(['challenge','library','log','daily-items']);
-const sameOriginIds = new Set(['coin','tagmaker','meter']);
+const gameHome = 'https://yoshi2026s.github.io/pococha-tools/';
+const gameIds = new Set(['quest','railway','town','wars']);
+const fixedUrlIds = new Set(['coin','tagmaker','meter','railway','wars']);
 const catalogIds = new Map([['challenge','answers'], ['library','comments-library']]);
 const catalogUrl = 'https://pococha-comment-access.freefreelife2000.chatgpt.site/api/catalog';
 let requestNumber = 0;
@@ -131,6 +133,7 @@ function makePreview(tool, eager) {
   const allowed = path => typeof path === 'string' && /^assets\/thumbnails\/[a-z0-9-]+\.webp$/.test(path);
   let pictures = Array.isArray(tool.previews) ? tool.previews.filter(p => p && allowed(p.src)).slice(0, 10) : [];
   if (!pictures.length && allowed(tool.thumbnail)) pictures = [{src:tool.thumbnail, caption:'画面プレビュー'}];
+  if (gameIds.has(tool.id)) pictures = pictures.map(p => ({...p,src:gameHome + p.src}));
   const preview = document.createElement('div'); preview.className = 'card-preview';
   if (!pictures.length) return preview;
   preview.setAttribute('role', 'group'); preview.setAttribute('aria-roledescription', 'カルーセル');
@@ -292,12 +295,12 @@ function showAccess(tool, title, footer) {
     const bottom = link.cloneNode(false);
     bottom.className = 'card-bottom';
     bottom.setAttribute('aria-label', `${tool.name}を開く（新しいタブ）`);
-    const label = document.createElement('span'); label.textContent = 'ツールを開く';
+    const label = document.createElement('span'); label.textContent = gameIds.has(tool.id) ? 'ゲームを開く' : 'ツールを開く';
     const arrow = document.createElement('span'); arrow.textContent = '↗'; arrow.setAttribute('aria-hidden', 'true');
     bottom.append(label, arrow);
     footer.append(bottom);
     const code = globalThis.toolCodes?.[tool.id];
-    if (code?.rows) {
+    if (code?.rows && code.url === link.href) {
       const share = document.createElement('button');
       share.type = 'button';
       share.className = 'share-tool';
@@ -320,7 +323,7 @@ function render() {
   galleryObservers.splice(0).forEach(observer => observer.disconnect());
   grid.replaceChildren();
   const query = normalized(search.value.trim());
-  const visible = listedTools().filter(t => (category === 'すべて' || t.category === category) && normalized(t.name + t.description + t.category).includes(query));
+  const visible = listedTools().filter(t => (category === 'すべて' || t.category === category) && normalized(t.name + t.description + t.category + (gameIds.has(t.id) ? 'ゲーム' : 'ツール')).includes(query));
   document.querySelector('#count').textContent = `${visible.length}件`;
   emptyResults.hidden = visible.length > 0;
   for (const tool of visible) {
@@ -347,17 +350,23 @@ function withVisibility(tool, visible, catalog) {
     const enabled = catalog?.get(catalogIds.get(tool.id));
     return {...tool, public:enabled === true, ownerOnly:enabled === false, unknown:enabled == null};
   }
-  const sameOrigin = sameOriginIds.has(tool.id);
+  const fixedUrl = fixedUrlIds.has(tool.id);
   if (!visible || !visible.has(tool.id) || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(tool.id)) {
     return {...tool, public:false, ownerOnly:true, unknown:!visible};
   }
-  return {...tool, public:true, ownerOnly:false, unknown:false, url:sameOrigin ? tool.url : delivery + '/' + (tool.id === 'quest' ? 'sun' : tool.id) + '/'};
+  return {...tool, public:true, ownerOnly:false, unknown:false, url:fixedUrl ? tool.url : delivery + '/' + (tool.id === 'quest' ? 'sun' : tool.id) + '/'};
 }
 
 async function readTools() {
   const data = await readJson('tools.json?t=' + Date.now(), 10000);
   if (!Array.isArray(data.tools) || !data.tools.length || data.tools.some(t => !t?.id || !t.name)) throw new Error();
-  return data.tools;
+  // Game cards are links only. Never take a launch URL or permission from the snapshot.
+  const games = data.gameLinks ?? [];
+  if (!Array.isArray(games) || !uniqueIds([...data.tools,...games].map(t=>t?.id)) ||
+      data.tools.some(t=>gameIds.has(t.id)) || games.some(g=>!gameIds.has(g.id) || !g.name)) throw new Error();
+  return data.tools.concat(games.map(game => ({
+    ...game, category:'遊ぶ', public:false, ownerOnly:true, url:gameHome + 'run/' + game.id + '/'
+  })));
 }
 
 async function load(retrying = false) {
@@ -373,7 +382,7 @@ async function load(retrying = false) {
   // Keep the retry control focusable while the request is pending.
   retry.hidden = !retrying;
   retry.setAttribute('aria-disabled', 'true');
-  status.textContent = partial ? '配信状態を確認しています…' : 'ツールを読み込んでいます…';
+  status.textContent = partial ? '配信状態を確認しています…' : '一覧を読み込んでいます…';
   try {
     const pending = tools.filter(tool => tool.unknown);
     const checkDelivery = !partial || pending.some(t => !catalogIds.has(t.id));
@@ -407,7 +416,7 @@ async function load(retrying = false) {
     retry.textContent = '配信状態を再確認';
   } catch {
     if (current !== requestNumber) return;
-    status.textContent = 'ツール一覧を読み込めませんでした。通信を確認して、もう一度お試しください。';
+    status.textContent = '一覧を読み込めませんでした。通信を確認して、もう一度お試しください。';
     retry.textContent = 'もう一度読み込む';
     retry.hidden = false;
   } finally {
@@ -415,7 +424,7 @@ async function load(retrying = false) {
   }
 }
 function updateJump() {
-  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = 'ツールへ移動';
+  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = '一覧から選択';
   jump.replaceChildren(placeholder);
   const listed = listedTools();
   listed.forEach(tool => {

@@ -1,13 +1,13 @@
 // Only requests within the tool's own scope can reach the approved, public assets.
 const files = {
-  "index.html": "ZbXrSl0J286Q3IsJeH6x5IDsL/7RII8FTkw1tOQy11o=",
+  "index.html": "/kZ+fdH6b5FS7ED8+RLsnv0veN/xZqJ2ORPKB+54F34=",
   "style.css": "rf2OnXmhaJY/xHmDID50ZBxnUqHSCFpoRFuffsdMbxg=",
-  "app.js": "596kzmjA0xnzOdChPxjpQFszPGJ/3yOyvUf+88BYXmI=",
+  "app.js": "klKLL4+WVlCC90icqL2fPomEwaRXO0wIEryADE0TImU=",
   "illustration.svg": "b64RNfS9IfV5AaXB0gf55TDHkemvMZf0MT8ZcX188xA=",
-  "ocr.js": "ZfQC2VEQfpet8E7996mI/E5othBZev04pGhqSKR1BH4=",
+  "ocr.js": "XePyWfRmByGKzcYrBWQpczgS2tuButmOSsuDj+QdvQY=",
   "worker.js": "sd+8jQ8++kyv7rX7Bd40eQ28w32fk5Ip3rwN47zlGKk=",
-  "review.js": "wR4bxB1N7V+s3ZiB+CS+YwQ5xK1+VjZXAyjVJv2T4zg=",
-  "model.js": "qJIPsSIc78I10wyoOJQkAdfwr7np/Fv6BpJSCLmDHKI=",
+  "review.js": "LBDH8WvZOIan+2b6BkQ9d7M3VTkaQ+lor8MPPBYHpdQ=",
+  "model.js": "3x1Chzaab9CeQTcMrZyUzBOeKvxYsicC5JfbwQnBR3o=",
   "book.js": "67cjOxPKW4HSvu/VH8objeO65jeqM4XGiVZ2dMXPM6Y=",
   "stats.js": "vqV2WRzDr4XOhF7vC/0cIVPBnJkwS3Gnit/doAtArQk=",
   "ocr-engine.js": "AAwn2c0N72Vfd7NscqOJwKsTeTqjHLTXqrVtCcCvvH4=",
@@ -28,7 +28,7 @@ async function approved(name) {
   try {
     const response = await fetch(path + name, {
       credentials:'omit', redirect:'error', cache:'no-store', referrerPolicy:'no-referrer',
-      signal:AbortSignal.timeout(30000)
+      signal:AbortSignal.timeout(/^ocr-|\.txt$/.test(name)?150000:30000)
     });
     if (response.status === 404) return new Response(null, {status:404});
     if (response.status !== 200) throw Error();

@@ -37,11 +37,14 @@ async function launch(name) {
   try {
     const ready = (async () => {
       if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
-      await navigator.serviceWorker.register('./meter-sw.js', {scope:'./',updateViaCache:'none'});
-      await navigator.serviceWorker.ready;
+      const controlled = new Promise(resolve => navigator.serviceWorker.addEventListener('controllerchange', resolve, {once:true}));
+      const registration = await navigator.serviceWorker.register('./meter-sw.js', {scope:'./',updateViaCache:'none'});
+      // Data requests reach the live source only once the worker controls this page.
+      // An already active worker (forced reload) will not claim it again, so do not wait.
+      if (!registration.active && !navigator.serviceWorker.controller) await controlled;
     })().catch(() => {});
     const bytes = await approved(name);
-    await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 2000))]);
+    await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 5000))]);
     let html = new TextDecoder().decode(bytes);
     // Keep the shell's local icons when verified HTML replaces the whole document.
     const end = html.search(/<\/head>|<body\b/i);

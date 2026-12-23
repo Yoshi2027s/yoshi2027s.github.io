@@ -315,7 +315,7 @@ const dataNames = ["borders.json","event-days.json","forecast-history-13.json","
 const localData = new URL('data/', self.registration.scope).href;
 async function currentData(name, request) {
   try {
-    const response = await fetch('https://yoshi2026s.github.io/poco-meter/data/' + name, {
+    const response = await fetch('https://poco-meter.pages.dev/data/' + name, {
       cache:'no-cache', credentials:'omit', referrerPolicy:'no-referrer',
       redirect:'error', signal:AbortSignal.timeout(7000)
     });

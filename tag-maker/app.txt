@@ -229,7 +229,7 @@ li.editing>.tag,li.editing>.copy-tag,body:has(li.editing) .sticky,#library:has(l
 </main>
 <footer>
   <p>© Yoshi1012 · ポコタグメーカー · Pococha非公式のファン制作ツール</p>
-  <p>最終更新：2026/12/24</p>
+  <p>最終更新：2026/12/25</p>
 </footer>
 </div>
 <div class="sticky"><div class="inner">
@@ -280,14 +280,15 @@ li.editing>.tag,li.editing>.copy-tag,body:has(li.editing) .sticky,#library:has(l
 (() => {
 'use strict';
 const KEY = 'pocoTagMaker.v1';
+// | marks where an emoji can go inside the phrase. It is never part of the tag.
 const CATS = {
-  name:  {emoji:'🎀', tpl:['{k}','{k}配信中','{k}推し集合','{k}担いらっしゃい','{k}に会いに来てね','今日も{k}に会いに来て','{k}推しさん集まれ','{k}沼へようこそ','{k}ファン募集中','{k}と仲良くなろ','{k}の部屋へようこそ','{k}推し隊']},
-  like:  {emoji:'💖', tpl:['{k}好き集合','{k}推し','{k}好きと繋がりたい','{k}好きと語りたい','{k}好きさんいらっしゃい','{k}話しよ','{k}好き大歓迎','{k}沼','{k}推しさん集まれ']},
-  title: {emoji:'✨', tpl:['{k}','{k}配信中','{k}とおしゃべり','{k}に会いに来て','{k}とお話し','{k}の裏話','{k}あるある']},
-  plan:  {emoji:'🎲', tpl:['{k}','{k}開催中','{k}やってます','{k}参加者募集','{k}で勝負','随時{k}']},
-  want:  {emoji:'📣', tpl:['{k}さん大歓迎','{k}さん待ってます','{k}さん集まれ','{k}さんとお話し','{k}さんいらっしゃい','{k}さんもお気軽に']},
-  gift:  {emoji:'🎁', tpl:['{k}投げてほしい','{k}待ってます','{k}ください','{k}大歓迎','{k}投げてね','{k}がほしい','{k}お願いします','{k}おねだり中','{k}もらえたら嬉しい','{k}募集中']},
-  collect:{emoji:'🧩', tpl:['{k}集めてます','{k}収集中','{k}コレクター','{k}コレクション中','{k}を集め中','{k}コンプしたい','目指せ{k}コンプ','{k}を集めたい','{k}集めに協力して','{k}集め隊']}
+  name:  {emoji:'🎀', tpl:['{k}','{k}|配信中','{k}推し|集合','{k}担|いらっしゃい','{k}に|会いに来てね','今日も|{k}に会いに来て','{k}推しさん|集まれ','{k}沼へ|ようこそ','{k}ファン|募集中','{k}と|仲良くなろ','{k}の部屋へ|ようこそ','{k}|推し隊']},
+  like:  {emoji:'💖', tpl:['{k}好き|集合','{k}|推し','{k}好きと|繋がりたい','{k}好きと|語りたい','{k}好きさん|いらっしゃい','{k}|話しよ','{k}好き|大歓迎','{k}|沼','{k}推しさん|集まれ']},
+  title: {emoji:'✨', tpl:['{k}','{k}|配信中','{k}と|おしゃべり','{k}に|会いに来て','{k}と|お話し','{k}の|裏話','{k}|あるある']},
+  plan:  {emoji:'🎲', tpl:['{k}','{k}|開催中','{k}|やってます','{k}|参加者募集','{k}で|勝負','随時|{k}']},
+  want:  {emoji:'📣', tpl:['{k}さん|大歓迎','{k}さん|待ってます','{k}さん|集まれ','{k}さんと|お話し','{k}さん|いらっしゃい','{k}さんも|お気軽に']},
+  gift:  {emoji:'🎁', tpl:['{k}|投げてほしい','{k}|待ってます','{k}|ください','{k}|大歓迎','{k}|投げてね','{k}が|ほしい','{k}|お願いします','{k}|おねだり中','{k}|もらえたら嬉しい','{k}|募集中']},
+  collect:{emoji:'🧩', tpl:['{k}|集めてます','{k}|収集中','{k}|コレクター','{k}|コレクション中','{k}を|集め中','{k}|コンプしたい','目指せ|{k}コンプ','{k}を|集めたい','{k}集めに|協力して','{k}|集め隊']}
 };
 const STRIP = {
   like: /(好き集合|好きさん集まれ|好きと繋がりたい|好きさん|大好き|好き|推し|集合)$/,
@@ -332,7 +333,7 @@ function remember(){
   try {
     if (!items.length) { sessionStorage.removeItem(sessionKey); return; }
     sessionStorage.setItem(sessionKey,JSON.stringify({
-      inputs:inputs(),seed,edits:editState(),removed:removed.map(it => it.text),removedIds:removed.map(it=>it.id),done:[...done]
+      inputs:inputs(),inline,seed,edits:editState(),removed:removed.map(it => it.text),removedIds:removed.map(it=>it.id),done:[...done]
     }));
   } catch {
     try { sessionStorage.removeItem(sessionKey); } catch {}
@@ -345,6 +346,7 @@ function restore(){
       state.seed < 0 || state.seed >= 100000 || !Array.isArray(state.done) ||
       !Array.isArray(state.removed)) return false;
   seed = state.seed;
+  inline = state.inline === true;
   generate(state);
   return true;
 }
@@ -369,6 +371,14 @@ const themed = {
   gift:['💝','🙏','💖','🌈'], collect:['🏆','🌟','💎','🎯']
 };
 function core(cat, w){ const re = STRIP[cat]; let c = w; if (re) { const s = c.replace(re, ''); if (s.length >= 1) c = s; } if (cat === 'plan') c = c.replace(/^随時/, '') || c; return c; }
+// Results made before emoji could go inside a phrase keep their old layout when a tab is restored.
+let inline = true;
+// Break a typed phrase after its keyword and particle, such as 「初見さん|大歓迎」.
+function phraseBreak(text,k){
+  const rest = text.startsWith(k) ? text.slice(k.length) : '';
+  const particle = rest.match(/^(?:さん)?[をがにとも]?/)[0];
+  return rest.length > particle.length ? k.length + particle.length : 0;
+}
 function decorate(it,limit,max,excluded,random,mood){
   const chars = characters(it.t);
   const plainCount = chars.filter(g => !isEmoji(g)).length;
@@ -376,13 +386,17 @@ function decorate(it,limit,max,excluded,random,mood){
   const budget = Math.min(limit,max-plainCount);
   let used = 0;
   const existing = new Set();
-  const body = chars.filter(g => {
-    if (!isEmoji(g)) return true;
-    if (used >= budget) return false;
-    used++;
-    existing.add(emojiKey(g));
-    return true;
-  }).join('');
+  let body = '', offset = 0, middle = 0;
+  for (const g of chars) {
+    if (it.cut && offset === it.cut) middle = body.length;
+    offset += g.length;
+    if (isEmoji(g)) {
+      if (used >= budget) continue;
+      used++;
+      existing.add(emojiKey(g));
+    }
+    body += g;
+  }
   if (!usable(body) || excluded(body)) return null;
   if (used >= budget) return {body,suffix:'',trimmed:body !== it.t};
   const hit = DICT.find(([re]) => re.test(it.k));
@@ -397,7 +411,19 @@ function decorate(it,limit,max,excluded,random,mood){
     existing.add(key);
     used++;
   }
-  return {body,suffix,trimmed:body !== it.t};
+  const trimmed = body !== it.t;
+  const added = characters(suffix);
+  // The keyword's emoji goes inside the phrase and the mood stays at the end.
+  const inside = !inline || !middle || !added.length ? 0 :
+    added.length === 1 ? +(random() < .5) : added.length > 3 ? 2 : 1;
+  if (inside) {
+    const front = inside > 1 ? [added.shift(),added.pop()] : [added.shift()];
+    const mixed = body.slice(0,middle) + front.join('') + body.slice(middle);
+    const end = added.join('');
+    // Unusual input can join onto an emoji or form an excluded word: keep those at the end.
+    if (len(mixed+end) === len(body+suffix) && !excluded(mixed+end)) return {body:mixed,suffix:end,trimmed};
+  }
+  return {body,suffix,trimmed};
 }
 // Keep template indices stable when restoring edits from older tabs.
 const alternatives = {
@@ -417,7 +443,7 @@ function exclusionRule(){
     return words.some(word => normalized.includes(word));
   };
 }
-function variants(cat){ return [...alternatives[cat],...CATS[cat].tpl]; }
+function variants(cat){ return [...alternatives[cat],...CATS[cat].tpl.map(t => t.replace('|',''))]; }
 function rowChoice(source,variant,excluded){
   const {cat,k,tail} = source;
   const template = variants(cat)[variant];
@@ -640,9 +666,13 @@ function generate(state,previousLimit){
       const stem = end ? chars.slice(0,end).join('') : w;
       const tail = end ? chars.slice(end).join('') : '';
       const k = core(cat, stem);
-      const texts = shuffle(CATS[cat].tpl.map(t => t.replace('{k}', () => k) + tail), r);
-      if (stem !== k && !texts.includes(w)) texts.unshift(w);
-      pools.push(texts.map(t => ({cat, k, t, tail})));
+      const texts = shuffle(CATS[cat].tpl.map(template => {
+        const [head,rest = ''] = template.split('|').map(part => part.replace('{k}', () => k));
+        return {t:head + rest + tail, cut:rest ? head.length : 0};
+      }), r);
+      if (stem !== k && !texts.some(({t}) => t === w)) texts.unshift({t:w, cut:phraseBreak(stem,k)});
+      // An emoji typed with the keyword keeps its place, so nothing goes inside those phrases.
+      pools.push(texts.map(({t,cut}) => ({cat, k, t, tail, cut:tail ? 0 : cut})));
     }
   }
   const seen = new Set(), outputs = new Set(), res = [];
@@ -891,6 +921,7 @@ document.addEventListener('input', e => {
   save();
 });
 function showResults(){
+  inline = true;
   generate();
   if (items.length || areas.some(a => a.value.trim())) jumpTo('out-h');
   else jumpTo('in-h');

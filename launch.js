@@ -1,4 +1,4 @@
-// SHA-256 (Base64) of the exact bytes the gateway may serve. The first value is
+// SHA-256 (Base64) of the exact bytes that may run. For gateway copies the first value is
 // the build for this hub. The second is the copy the gateway serves until it is
 // switched to the first; remove it after the switch has been confirmed.
 const files = {
@@ -6,20 +6,34 @@ const files = {
     "index.html": ["iQ+1U1ws3Ywj1XvROVRLkuSzW9RTGDfWzhdBITMfZSA=", "zGeB37SoMl04CFKpRjyha4b1lKRCoNC14J3DJRN9Vxk="]
   },
   "tagmaker": {
-    "index.html": ["ST599QNZiTp7lYggNFG/Mtj2XhAsbH5eE8yXlBuzoCY=", "2h1yTnwF4xuT9S399dWONMuMQIXHUY5yNBY/pKU/IXM="]
+    "index.html": ["ST599QNZiTp7lYggNFG/Mtj2XhAsbH5eE8yXlBuzoCY="]
   }
 };
 const id = document.body.dataset.tool;
-const base = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/' + id + '/';
+const gateway = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/';
+// Served by this site, not the gateway. Kept as text so that opening the file itself never runs the tool.
+const local = {tagmaker: '/tag-maker/app.txt'};
+const options = {cache:'no-store', credentials:'omit', redirect:'error'};
 const hidden = new Error('現在非公開です。');
+
+// The gateway still decides whether a tool is public, also for files served here.
+async function requirePublic() {
+  const response = await fetch(gateway + 'status', {...options, signal:AbortSignal.timeout(30000)});
+  if (!response.ok) throw Error();
+  const {visible} = await response.json();
+  if (!Array.isArray(visible) || visible.some(x => typeof x !== 'string') || new Set(visible).size !== visible.length) throw Error();
+  if (!visible.includes(id)) throw hidden;
+}
 
 async function source(file) {
   // Unknown tools and files are refused before any request is made.
   if (!Object.hasOwn(files, id) || !Object.hasOwn(files[id], file)) throw Error();
-  const response = await fetch(base + file, {
-    cache:'no-store', credentials:'omit', redirect:'error', signal:AbortSignal.timeout(30000)
-  });
-  if (response.status === 404) throw hidden;
+  const here = Object.hasOwn(local, id);
+  if (here) await requirePublic();
+  // The version in the address keeps a cached older copy from being used after an update.
+  const url = here ? local[id] + '?v=' + encodeURIComponent(files[id][file][0]) : gateway + id + '/' + file;
+  const response = await fetch(url, {...options, signal:AbortSignal.timeout(30000)});
+  if (response.status === 404 && !here) throw hidden;
   if (!response.ok) throw Error();
   const bytes = await response.arrayBuffer();
   const hash = await crypto.subtle.digest('SHA-256', bytes);

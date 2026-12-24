@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="description" content="キーワードを入れるだけで、配信タグの候補を絵文字つきで自動生成。1件ずつコピーできます。">
+<meta name="theme-color" content="#fff9f3">
+<title>ポコタグメーカー | Yoshi2026s</title>
+<link rel="icon" href="https://yoshi2027s.github.io/assets/icons/yoshi-tools-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" sizes="180x180" href="https://yoshi2027s.github.io/assets/icons/yoshi-tools-apple-180.png">
+<style>
+:root{color-scheme:light;--ink:#302837;--muted:#625969;--pink:#ad2d65;--pink-soft:#fbe9f0;--line:#e6dcd7;--paper:#fff9f3;--white:#fff;--ok:#1f7a4d;font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(96px + env(safe-area-inset-bottom)) env(safe-area-inset-left);background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button,a,input,select,textarea,label{touch-action:manipulation;-webkit-tap-highlight-color:#ad2d6520}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(760px,calc(100% - 32px));margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:18px}
+.brand-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--pink);color:#fff;font-size:22px}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.back{white-space:nowrap;display:flex;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:24px;font-size:13px;color:var(--muted);text-decoration:none;background:var(--white)}
+h1{font-size:21px;margin:0 0 4px}
+.lead{margin:0 0 16px;color:var(--muted);font-size:14px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 10px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-weight:700;font-size:15px}
+.hint{display:block;font-size:12px;color:var(--muted);font-weight:400}
+textarea{width:100%;min-height:76px;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;font-size:16px;resize:vertical}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts label{font-size:13px;font-weight:700;display:block}
+select{width:100%;min-height:48px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn{min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--pink);background:var(--white);color:var(--pink);font-weight:700;font-size:15px}
+.btn.primary{background:var(--pink);color:#fff;flex:1 1 200px}
+.btn.ghost{border-color:var(--line);color:var(--muted)}
+.result-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.count{font-size:13px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;margin:8px 0 0}
+ol{list-style:none;margin:10px 0 0;padding:0}
+li{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #f1e8e3}
+li:first-child{border-top:0}
+.tag{flex:1;min-width:0;min-height:48px;display:flex;align-items:center;gap:8px;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;font-size:16px;word-break:break-all}
+.tag .no{flex:0 0 auto;font-size:11px;color:var(--muted);min-width:22px}
+li.done .tag{background:#f3faf6;border-color:#bfe3cf}
+.sticky{position:fixed;left:0;right:0;bottom:0;padding:10px calc(16px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));background:#fff9f3ee;border-top:1px solid var(--line);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sticky .inner{display:flex;gap:10px;width:min(760px,100%);margin-inline:auto}
+.sticky .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#302837;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1}
+footer{color:var(--muted);font-size:12px;padding:8px 0 24px}
+footer p{margin:4px 0}
+@media (max-width:380px){.opts{grid-template-columns:1fr}h1{font-size:21px}}
+@media(max-width:420px){header{gap:5px}.brand{font-size:14px;gap:5px}.brand-icon{width:30px;height:32px;font-size:17px}.back{font-size:12px;padding:0 7px}}
+
+[hidden]{display:none!important}
+.lead,.hint,.opts label,.count{font-size:14px}
+#out-h{scroll-margin-top:10px}
+.tag{flex-wrap:wrap;gap:6px}
+.tag .value{flex:1;min-width:5em;overflow-wrap:anywhere}
+.sticky .btn{padding:0 6px}
+#notice{font-size:14px;color:var(--muted)}
+#notice:empty{display:none}
+.opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr))}
+
+html{scroll-padding:12px 0 calc(90px + env(safe-area-inset-bottom))}
+.brand{min-height:48px}
+.sticky{z-index:2}
+.sticky .inner{gap:8px}
+.sticky .btn.primary{flex:1.6}
+.sticky .btn{min-height:52px;font-size:16px}
+.tag .no{display:grid;place-items:center;width:24px;height:24px;font-size:13px}
+.done .no{border-radius:50%;background:var(--ok);color:white;font-weight:800}
+.done .tag{border-color:#70b89b}
+.btn:active,.copy-tag:active{filter:brightness(.93)}
+.toast{z-index:3;bottom:auto;top:calc(6px + env(safe-area-inset-top));white-space:normal;width:max-content}
+dialog{color:var(--ink);background:white;border:0;border-radius:18px;padding:16px;width:min(90%,440px);max-height:85dvh}
+dialog::backdrop{background:#30283766}
+dialog textarea{display:block;min-height:72px;max-height:38dvh;margin:10px 0}
+dialog button{width:100%}
+@media (max-width:600px), (max-height:480px){
+  .wrap{width:min(760px,calc(100% - 20px))}
+  header{padding:6px 2px 8px}
+  .card{padding:12px;margin-bottom:10px}
+  h1{font-size:19px}
+  .lead{margin-bottom:10px}
+  .field{margin-bottom:10px}
+  .field label{font-size:15px}
+  .field .hint{display:none}
+  .field textarea{display:block;min-height:50px;max-height:140px;resize:none;margin-top:4px;line-height:1.5;padding:11px 10px}
+  textarea::placeholder{color:#746976;opacity:1}
+  .opts{display:flex;flex-direction:column;gap:8px}
+  .opts>div{display:grid;grid-template-columns:1fr minmax(0,1.25fr);align-items:center;gap:4px}
+  select{margin:0;min-width:0;padding:0 4px}
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .btns .btn{padding:0 4px}
+  .tag{flex-wrap:nowrap;padding:8px;min-height:54px}
+  .tag .value{min-width:0;word-break:normal}
+  .sticky{padding:6px calc(10px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left))}
+  li{padding:5px 0}
+}
+@media(max-width:350px){.brand-icon{display:none}}
+@media(max-height:360px){.sticky .btn{min-height:48px}.sticky{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom))}}
+@media(max-height:245px){.sticky{position:static}}
+
+.result-tools{display:flex;gap:8px;align-items:center;padding:6px 0;background:white;position:sticky;top:env(safe-area-inset-top);z-index:1;border-bottom:1px solid var(--line)}
+.result-tools span{flex:1;font-size:14px;color:var(--muted)}
+.result-tools[inert]{position:static}
+.result-tools .btn{padding:0 12px;white-space:nowrap}
+.btn:disabled{background:#f8f6f7;color:#766b72;border-color:var(--line);cursor:default}
+#list{margin-top:0}
+#list li{scroll-margin-top:calc(62px + env(safe-area-inset-top))}
+#manual-done{margin-bottom:8px}
+@media(max-height:400px){.result-tools{position:static}#list li{scroll-margin-top:0}}
+.result-head h2{margin:0}
+#quick{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted)}
+#quick select{width:5em;margin:0;padding-inline:8px;color:var(--pink);font-weight:700;background:var(--pink-soft);border-color:#ecc4d6}
+.count{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.tag .value{line-height:1.55;word-break:normal;overflow-wrap:anywhere}
+.decoration{display:inline-block;max-width:100%;vertical-align:bottom;overflow-wrap:anywhere}
+@media(max-width:370px){#quick{gap:3px}#quick select{width:4.5em;padding-inline:4px}.result-head{gap:3px}.count{font-size:12px}}
+.library-row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.library-row .btn{padding-inline:12px}
+#saved-open{background:var(--pink-soft);border-color:#edc5d5;font-size:14px}
+#list-actions{padding:8px 0}
+#list-actions .btn{flex:1;padding:0 4px}
+#library[open]{display:flex;flex-direction:column;width:min(94%,480px);max-height:90vh;max-height:90dvh;padding:0 14px;overflow:hidden}
+body:has(#library[open]){overflow:hidden}
+#library .btn{font-size:15px;padding:0 10px;width:auto}
+.library-head{padding:10px 0;flex:none;border-bottom:1px solid var(--line)}
+.library-head h2{font-size:18px;line-height:1.35;margin:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#library-close,.saved-delete{flex:none}
+#library-body{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 3px 12px;scroll-padding:6px}
+#library-status,.library-note{font-size:14px;color:var(--muted);margin:10px 0;overflow-wrap:anywhere}
+#library-status{flex:none;color:var(--pink);font-weight:600}
+#library-status:empty{display:none}
+#save-form label{display:block;margin:10px 0;font-size:14px;font-weight:700}
+#save-form input,#save-form select{display:block;width:100%;border:1px solid var(--line);border-radius:12px;min-height:48px;background:#fffdfb;padding:6px 10px;margin-top:4px;font:400 16px system-ui;color:var(--ink)}
+#library #save-submit{width:100%}
+.saved-entry{padding:8px 0;border-top:1px solid var(--line)}
+.saved-entry .open-entry{background:var(--pink-soft);padding:10px 12px;border:none;border-radius:12px;text-align:left;min-height:56px;min-width:0;flex:1;overflow-wrap:anywhere}
+.open-entry strong,.open-entry small{display:block}
+.open-entry small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#saved-tags .copy-tag{width:auto}
+@media(max-width:360px){#library[open]{width:96%;padding-inline:7px}#saved-tags .tag{gap:3px;padding-inline:4px}}
+#saved-controls{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 0;flex:none;border-top:1px solid var(--line)}
+@media(max-height:470px){#library[open]{max-height:96dvh}.library-head{padding:3px 0}#saved-controls{padding:4px 0}#library #saved-controls button{padding:0 2px;line-height:1.2;font-size:14px}#library-status{margin:3px 0}}
+#list .changed .tag{background:var(--pink-soft);border-color:var(--pink)}
+#row-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:460px){#list .tag{gap:3px;padding-inline:5px}}
+.tag:active{background:var(--pink-soft)}
+.copy-tag{flex:none;min-width:96px;min-height:48px;white-space:nowrap;padding:0 8px;border:0;border-radius:12px;background:var(--pink);color:white;font-size:15px;font-weight:700}
+.done .copy-tag{background:var(--ok)}
+#list .tag,#saved-tags .tag{flex-wrap:nowrap;align-self:stretch}
+.tag .value{min-width:0}
+.tag::after{content:"";width:15px;height:15px;flex:none;background:var(--muted);clip-path:polygon(0 100%,5% 73%,64% 14%,86% 36%,27% 95%,0 100%,73% 5%,78% 0,100% 22%,95% 27%,73% 5%,0 100%)}
+li.editing>.tag,li.editing>.copy-tag,body:has(li.editing) .sticky,#library:has(li.editing) #saved-controls{display:none}
+#edit-form{width:100%;min-width:0;scroll-margin:10px 0}
+#edit-form textarea{display:block;max-height:none}
+#list:has(.editing) li:not(.editing),#saved-tags:has(.editing) li:not(.editing),.result-tools[inert],#list-actions[inert],.library-head[inert]{opacity:.62}
+#edit-text{width:100%;margin:0;padding:10px 12px;min-height:54px;border:1px solid var(--line);border-radius:12px;background:#fffdfb;color:var(--ink);font:17px/1.5 system-ui;resize:vertical}
+#edit-count,#edit-error{margin:6px 0;font-size:14px;color:var(--muted)}
+#edit-error{color:#a32642;font-weight:600}
+#edit-error:empty{display:none}
+#edit-text[aria-invalid=true]{border-color:#a32642}
+.edit-actions{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:12px}
+.edit-actions .btn,#library .edit-actions .btn{padding-inline:6px;font-size:15px}
+@media(max-height:400px){.edit-actions{margin-top:4px}#edit-text{height:54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">🏷️</span><span>ポコタグメーカー<small class="author-credit">By Yoshi1012</small></span></a>
+  <a class="back" href="https://yoshi2027s.github.io/" target="_blank" rel="noopener noreferrer">自作ツール置き場</a>
+</header>
+<main>
+<p id="storage" role="status" hidden>このブラウザーに保存できません。閉じる前に入力を控えてください。</p>
+<section class="card" aria-labelledby="in-h">
+  <div class="library-row"><h1 id="in-h" tabindex="-1">キーワード</h1>
+    <button type="button" id="saved-open" class="btn">保存リスト</button>
+  </div>
+  <p class="lead">改行・「、」で複数入力できます。</p><div class="field"><label for="k-name">名前・愛称<span class="hint">例：ゆめ、ゆめちゃん</span></label><textarea id="k-name" data-cat="name" rows="2" enterkeyhint="enter"></textarea></div>
+  <div class="field"><label for="k-like">好きなもの・推し<span class="hint">例：猫、ゲーム、好きなグループ名</span></label><textarea id="k-like" data-cat="like" rows="3"></textarea></div>
+  <div class="field"><label for="k-title">肩書き・経歴<span class="hint">例：元アイドル、歌い手</span></label><textarea id="k-title" data-cat="title" rows="2"></textarea></div>
+  <div class="field"><label for="k-plan">企画<span class="hint">例：ルーレット企画、歌リクエスト</span></label><textarea id="k-plan" data-cat="plan" rows="2"></textarea></div>
+  <div class="field"><label for="k-want">来てほしい人<span class="hint">例：初見さん、カメラマン</span></label><textarea id="k-want" data-cat="want" rows="2"></textarea></div>
+  <div class="field"><label for="k-gift">投げてほしいアイテム<span class="hint">例：ハート、お花</span></label><textarea id="k-gift" data-cat="gift" rows="2"></textarea></div>
+  <div class="field"><label for="k-collect">集めてるアイテム<span class="hint">例：星、リボン</span></label><textarea id="k-collect" data-cat="collect" rows="2"></textarea></div>
+  <div class="field"><label for="k-ng">入れたくない言葉<span class="hint">この言葉を含む候補は出しません</span></label><textarea id="k-ng" rows="2"></textarea></div>
+</section>
+
+<section class="card" aria-labelledby="op-h">
+  <h2 id="op-h" tabindex="-1">設定</h2>
+  <div class="opts">
+    <div><label for="o-count">候補の数</label><select id="o-count"><option value="20">20個</option><option value="50" selected>50個</option><option value="100">100個</option><option value="999">できるだけ多く</option></select></div>
+    <div><label for="o-emoji">絵文字（上限）</label><select id="o-emoji"><option value="0">なし</option><option value="1">1つ</option><option value="2" selected>2つ</option><option value="3">3つ</option><option value="4">4つ</option><option value="5">5つ</option></select></div>
+    <div><label for="tag-length">文字数の目安</label><select id="tag-length"><option value="10">10文字まで</option><option value="12">12文字まで</option><option value="15" selected>15文字まで</option></select></div>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn primary" id="make">つくる</button>
+    <button type="button" class="btn" id="again">全体を再作成</button>
+    <button type="button" class="btn ghost" id="sample">例を入れる</button>
+    <button type="button" class="btn ghost" id="clear">入力を消す</button>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="out-h">
+  <div class="result-head"><div><h2 id="out-h" tabindex="-1">タグ候補</h2><span class="count" id="count" aria-live="polite"></span></div>
+    <label id="quick" hidden>絵文字<select id="quick-emoji" aria-label="候補の絵文字の上限"></select></label>
+  </div>
+  <div id="result-tools" class="result-tools" hidden>
+    <span>タグを押して編集</span>
+    <button id="undo" type="button" class="btn" disabled>元に戻す</button>
+  </div>
+  <div id="list-actions" class="library-row" hidden>
+    <button class="btn" type="button" id="list-save">リストに保存</button>
+    <button class="btn ghost" type="button" id="saved-results">保存リスト</button>
+  </div>
+  <p class="empty" id="empty">キーワードを入れて「つくる」を押してください。</p>
+  <p id="notice" role="status"></p><span id="row-status" role="status"></span><ol id="list"></ol>
+</section>
+</main>
+<footer>
+  <p>© Yoshi1012 · ポコタグメーカー · Pococha非公式のファン制作ツール</p>
+  <p>最終更新：2026/12/24</p>
+</footer>
+</div>
+<div class="sticky"><div class="inner">
+  <button type="button" class="btn" id="jump">設定へ</button>
+  <button type="button" class="btn primary" id="make2">つくる</button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="library" aria-labelledby="library-title">
+  <div class="library-row library-head">
+    <h2 id="library-title" tabindex="-1">保存リスト</h2>
+    <button class="btn ghost" id="library-close" type="button">閉じる</button>
+  </div>
+  <p role="status" id="library-status"></p>
+  <div id="library-body">
+    <div id="library-home" hidden>
+      <p class="library-note">この端末のこのブラウザに、各50件まで・最大5リスト。サイトデータを消すとリストも消えます。</p>
+      <div id="saved-rows"></div>
+    </div>
+    <form id="save-form" hidden>
+      <p id="save-info"></p>
+      <label>保存先<select id="destination"></select></label>
+      <label>リスト名<input id="list-name" type="text" autocomplete="off" maxlength="40" enterkeyhint="done"></label>
+      <p class="library-note">このブラウザだけに保存します。端末間の同期はありません。</p>
+      <button class="btn primary" id="save-submit" type="submit">保存する</button>
+    </form>
+    <ol id="saved-tags" hidden></ol>
+  </div>
+  <div id="saved-controls" hidden>
+    <button type="button" class="btn" id="library-back">一覧へ</button>
+  </div>
+</dialog>
+<form id="edit-form" hidden>
+    <textarea id="edit-text" aria-label="タグの内容" aria-describedby="edit-count edit-error" rows="2" autocomplete="off" spellcheck="false" enterkeyhint="done" autocapitalize="off"></textarea>
+    <p id="edit-count"></p>
+    <p id="edit-error" role="status"></p>
+    <div class="edit-actions">
+      <button type="button" class="btn ghost" id="edit-cancel">キャンセル</button>
+      <button type="submit" class="btn primary" id="edit-apply">変更を反映</button>
+    </div>
+</form>
+<dialog id="manual" aria-labelledby="manual-label">
+  <label id="manual-label" for="manual-text">長押しで選択してコピー</label>
+  <textarea id="manual-text" readonly rows="3"></textarea>
+  <button type="button" class="btn primary" id="manual-done">コピー済みにする</button>
+  <button type="button" class="btn" id="close-manual">閉じる</button>
+</dialog>
+<script>
+(() => {
+'use strict';
+const KEY = 'pocoTagMaker.v1';
+const CATS = {
+  name:  {emoji:'🎀', tpl:['{k}','{k}配信中','{k}推し集合','{k}担いらっしゃい','{k}に会いに来てね','今日も{k}に会いに来て','{k}推しさん集まれ','{k}沼へようこそ','{k}ファン募集中','{k}と仲良くなろ','{k}の部屋へようこそ','{k}推し隊']},
+  like:  {emoji:'💖', tpl:['{k}好き集合','{k}推し','{k}好きと繋がりたい','{k}好きと語りたい','{k}好きさんいらっしゃい','{k}話しよ','{k}好き大歓迎','{k}沼','{k}推しさん集まれ']},
+  title: {emoji:'✨', tpl:['{k}','{k}配信中','{k}とおしゃべり','{k}に会いに来て','{k}とお話し','{k}の裏話','{k}あるある']},
+  plan:  {emoji:'🎲', tpl:['{k}','{k}開催中','{k}やってます','{k}参加者募集','{k}で勝負','随時{k}']},
+  want:  {emoji:'📣', tpl:['{k}さん大歓迎','{k}さん待ってます','{k}さん集まれ','{k}さんとお話し','{k}さんいらっしゃい','{k}さんもお気軽に']},
+  gift:  {emoji:'🎁', tpl:['{k}投げてほしい','{k}待ってます','{k}ください','{k}大歓迎','{k}投げてね','{k}がほしい','{k}お願いします','{k}おねだり中','{k}もらえたら嬉しい','{k}募集中']},
+  collect:{emoji:'🧩', tpl:['{k}集めてます','{k}収集中','{k}コレクター','{k}コレクション中','{k}を集め中','{k}コンプしたい','目指せ{k}コンプ','{k}を集めたい','{k}集めに協力して','{k}集め隊']}
+};
+const STRIP = {
+  like: /(好き集合|好きさん集まれ|好きと繋がりたい|好きさん|大好き|好き|推し|集合)$/,
+  want: /(?:さん)?(?:大募集|募集中|募集|大歓迎|歓迎|集まれ|いらっしゃい)$|さん$/,
+  plan: /(開催中|やってます)$/,
+  name: /(配信中|推し)$/,
+  title: /(配信中)$/,
+  gift: /[をが]?(?:投げてほしい|投げて欲しい|投げてね?|ください|ほしい|欲しい|募集中|募集|待ってます|大歓迎|歓迎)$/,
+  collect: /を?(?:集めて(?:い?ます|い?る)|集め中|収集中|コレクション中)$/
+};
+const DICT = [
+  [/グラ|撮影|モデル|写真/,'📸'],[/地下|アイドル|ドル|歌|ボカロ|カラオケ/,'🎤'],[/カメラ/,'📷'],[/ルーレット/,'🎡'],
+  [/ジョーカー|トランプ|カード/,'🃏'],[/ジャニ|スター|星/,'🌟'],[/グローグー|ヨーダ|緑/,'💚'],[/ウォーズ|マンダロリアン|宇宙/,'🌌'],
+  [/猫|ねこ|ネコ/,'🐱'],[/犬|いぬ|イヌ/,'🐶'],[/うさ|ウサ/,'🐰'],[/ゲーム/,'🎮'],[/音楽|ギター|ピアノ|バンド/,'🎶'],[/ダンス|踊/,'💃'],
+  [/アニメ|漫画|マンガ/,'📺'],[/麻雀/,'🀄'],[/競馬|馬/,'🏇'],[/酒|ビール|ワイン|飲み/,'🍻'],[/ラーメン/,'🍜'],[/カフェ|コーヒー/,'☕'],
+  [/スイーツ|ケーキ|甘/,'🍰'],[/雪|冬/,'❄️'],[/夜|寝/,'🌙'],[/朝/,'☀️'],[/オジサマ|紳士|大人/,'🎩'],[/初見/,'🔰'],[/リクエスト|リク/,'💌'],
+  [/旅|旅行/,'✈️'],[/料理|ごはん/,'🍳'],[/筋トレ|スポーツ|野球|サッカー/,'💪'],[/花|桜/,'🌸'],[/占い/,'🔮'],[/推し活/,'💗']
+];
+const MOOD = [
+  [/集合|集まれ/,'🙌'],[/繋がりたい|仲良く/,'🤝'],[/話|おしゃべり|語り|裏話/,'💬'],[/いらっしゃい|ようこそ/,'💕'],[/歓迎/,'🎉'],
+  [/募集/,'📣'],[/配信中/,'📡'],[/沼/,'💫'],[/推し/,'💗'],[/会いに/,'🥺'],[/勝負|開催/,'🔥'],[/あるある/,'😂']
+];
+const SPARE = ['✨','💗','💞','🌸','💫','🎀','💕'];
+const $ = id => document.getElementById(id);
+const areas = [...document.querySelectorAll('textarea[data-cat]')];
+const ng = $('k-ng');
+const clean = value => value.replace(/[#＃]\uFE0F?\u20E3?|[\s\u200B\u2060]/gu, '');
+const usable = value => /[^\p{M}\p{C}\s]/u.test(value);
+let seed = Date.now() % 100000, items = [], done = new Set();
+let visible = [], removed = [];
+$('quick-emoji').replaceChildren(...Array.from($('o-emoji').options, option => option.cloneNode(true)));
+const sessionKey = KEY + '.results.v1';
+function inputs(){
+  // Leave empty item fields out so results from tabs opened before they existed still restore.
+  const item = field => ['gift','collect'].includes(field.dataset.cat);
+  const added = areas.filter(item);
+  return JSON.stringify([...areas.filter(field => !item(field)),ng,$('o-count'),$('o-emoji'),$('tag-length'),
+    ...(added.some(field => field.value) ? added : [])].map(field => field.value));
+}
+// Rebuild from the same inputs and seed, validating hand edits again on replay.
+function remember(){
+  try {
+    if (!items.length) { sessionStorage.removeItem(sessionKey); return; }
+    sessionStorage.setItem(sessionKey,JSON.stringify({
+      inputs:inputs(),seed,edits:editState(),removed:removed.map(it => it.text),removedIds:removed.map(it=>it.id),done:[...done]
+    }));
+  } catch {
+    try { sessionStorage.removeItem(sessionKey); } catch {}
+  }
+}
+function restore(){
+  let state;
+  try { state = JSON.parse(sessionStorage.getItem(sessionKey)); } catch { return false; }
+  if (!state || state.inputs !== inputs() || !Number.isInteger(state.seed) ||
+      state.seed < 0 || state.seed >= 100000 || !Array.isArray(state.done) ||
+      !Array.isArray(state.removed)) return false;
+  seed = state.seed;
+  generate(state);
+  return true;
+}
+
+function rng(s){ return () => { s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff; return s / 0x80000000; }; }
+function shuffle(a, r){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function lines(t){
+  return [...new Set(t.split(/[\r\n、,，]/).map(clean).filter(usable))];
+}
+const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('ja', {granularity:'grapheme'}) : null;
+function characters(s){
+  if (segmenter) return Array.from(segmenter.segment(s), part => part.segment);
+  // Keep flags, skin tones, keycaps and joined emoji together on older phones.
+  return s.match(/\p{Regional_Indicator}{2}|.[\p{Mark}\p{Emoji_Modifier}\u{E0020}-\u{E007F}]*(?:\u200D.[\p{Mark}\p{Emoji_Modifier}]*)*/gsu) || [];
+}
+function len(s){ return characters(s).length; }
+const isEmoji = g => /[\p{Extended_Pictographic}\p{Emoji_Presentation}\u20E3]/u.test(g);
+const emojiKey = g => g.replace(/[\uFE0E\uFE0F\p{Emoji_Modifier}]/gu,'');
+const themed = {
+  name:['💐','💖','🌈','🌟'], like:['💓','🌈','⭐','🌼'], title:['🌟','💎','🎵','💐'],
+  plan:['🎊','🎯','🎉','⭐'], want:['🙌','🌈','💖','🌼'],
+  gift:['💝','🙏','💖','🌈'], collect:['🏆','🌟','💎','🎯']
+};
+function core(cat, w){ const re = STRIP[cat]; let c = w; if (re) { const s = c.replace(re, ''); if (s.length >= 1) c = s; } if (cat === 'plan') c = c.replace(/^随時/, '') || c; return c; }
+function decorate(it,limit,max,excluded,random,mood){
+  const chars = characters(it.t);
+  const plainCount = chars.filter(g => !isEmoji(g)).length;
+  if (plainCount > max) return null;
+  const budget = Math.min(limit,max-plainCount);
+  let used = 0;
+  const existing = new Set();
+  const body = chars.filter(g => {
+    if (!isEmoji(g)) return true;
+    if (used >= budget) return false;
+    used++;
+    existing.add(emojiKey(g));
+    return true;
+  }).join('');
+  if (!usable(body) || excluded(body)) return null;
+  if (used >= budget) return {body,suffix:'',trimmed:body !== it.t};
+  const hit = DICT.find(([re]) => re.test(it.k));
+  const choices = [hit?.[1] || CATS[it.cat].emoji, mood,
+    ...shuffle(themed[it.cat].slice(),random), ...shuffle(SPARE.slice(),random)];
+  let suffix = '';
+  for (const emoji of choices) {
+    if (used >= budget) break;
+    const key = emojiKey(emoji);
+    if (existing.has(key) || excluded(body+suffix+emoji)) continue;
+    suffix += emoji;
+    existing.add(key);
+    used++;
+  }
+  return {body,suffix,trimmed:body !== it.t};
+}
+// Keep template indices stable when restoring edits from older tabs.
+const alternatives = {
+  name:['{k}と話そう','{k}の時間','{k}に会えるよ','{k}とまったり','{k}を応援しよう','{k}とひと休み','{k}と雑談しよ','{k}と遊ぼう','{k}が待ってるよ','{k}と笑おう','{k}の配信へようこそ','{k}にご挨拶','{k}と一緒に','{k}と話そ','{k}枠'],
+  like:['{k}トーク','{k}好きいる？','{k}仲間募集中','{k}について語ろう','{k}の話しない？','{k}好きな人集合','{k}仲間と繋がりたい','{k}好きな人いる？','{k}愛を語ろう','{k}談義','{k}派'],
+  title:['{k}と雑談','{k}に聞いてみよう','{k}の本音','{k}と話そう','{k}トーク','{k}の小話','{k}とひと休み','{k}の日常','{k}枠'],
+  plan:['{k}に参加しよう','{k}に挑戦','{k}で遊ぼう','{k}の時間','みんなで{k}','{k}においで','{k}実施中','{k}中'],
+  want:['{k}さん歓迎','{k}さんもどうぞ','{k}さんと話したい','{k}さんおいで','{k}さんも一緒に','{k}さん集合','{k}さんと仲良くなりたい','{k}歓迎'],
+  gift:['{k}投げて','{k}ほしいな','{k}お待ちしてます','{k}くれたら嬉しい','{k}で応援してね','{k}歓迎','{k}待ち','{k}待ってるよ','{k}お願い','{k}もらいたい'],
+  collect:['{k}集めてるよ','{k}集め','{k}を集める枠','{k}集め頑張る','{k}集め応援して','{k}コレクション','{k}を増やしたい','みんなで{k}集め','{k}コンプ目指す','{k}集め挑戦中']
+};
+const key = text => text.normalize('NFKC').replace(/[\uFE0E\uFE0F]/gu,'').toLowerCase();
+function exclusionRule(){
+  const words = lines(ng.value).map(key);
+  return text => {
+    const normalized = key(text);
+    return words.some(word => normalized.includes(word));
+  };
+}
+function variants(cat){ return [...alternatives[cat],...CATS[cat].tpl]; }
+function rowChoice(source,variant,excluded){
+  const {cat,k,tail} = source;
+  const template = variants(cat)[variant];
+  if (!template) return null;
+  const t = template.replace('{k}', () => k) + tail;
+  if (excluded(t)) return null;
+  const max = +$('tag-length').value;
+  const mood = MOOD.find(([re]) => re.test(template))?.[1] || SPARE[variant % SPARE.length];
+  const parts = decorate({cat,k,t},+$('o-emoji').value,max,excluded,rng(seed+variant),mood);
+  if (!parts) return null;
+  const text = parts.body + parts.suffix;
+  if (len(text)>max || clean(text)!==text || !usable(text)) return null;
+  return {...source,variant,text,body:parts.body,suffix:parts.suffix};
+}
+let edits = [];
+function tagButton(text,open){
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'tag';
+  button.setAttribute('aria-label',text+' を編集');
+  button.onclick = open;
+  return button;
+}
+function inspectTag(text,others,excluded){
+  const chars = characters(text);
+  const max = +$('tag-length').value;
+  const limit = +$('o-emoji').value;
+  const icons = chars.filter(isEmoji).length;
+  let error = '';
+  if (!usable(text)) error = 'タグを入力してください。';
+  else if (clean(text) !== text || /[\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(text))
+    error = '#・＃・空白・改行や制御文字は使えません。';
+  else if (chars.length > max) error = max+'文字以内にしてください。';
+  else if (icons > limit) error = limit ? '絵文字は'+limit+'つまでです。' : '絵文字なしの設定です。';
+  else if (excluded(text)) error = '除外する言葉が含まれています。';
+  else if (others.has(key(text))) error = '同じタグがすでにあります。';
+  return {error,count:chars.length+' / '+max+'文字　絵文字 '+icons+' / '+limit};
+}
+const editor = $('edit-form');
+const field = $('edit-text');
+function fitEditor(){
+  if (editor.hidden) return;
+  const viewport = window.visualViewport;
+  if (library.contains(editor)) {
+    library.style.maxHeight = Math.floor((viewport?.height || innerHeight)*.96)+'px';
+    library.style.top = (viewport?.offsetTop || 0)+'px';
+    library.style.bottom = Math.max(0,innerHeight - (viewport?.height || innerHeight) - (viewport?.offsetTop || 0))+'px';
+  }
+  const target = editor.offsetHeight < (viewport?.height || innerHeight) * .8 ? editor : field;
+  target.scrollIntoView({block:'nearest'});
+}
+window.visualViewport?.addEventListener('resize',() => requestAnimationFrame(fitEditor));
+function openEdit(i,saved=false){
+  if (copying || listBusy || !editor.hidden) return;
+  const row = $(saved ? 'saved-tags' : 'list').children[i];
+  const trigger = row.querySelector('.tag');
+  row.append(editor);
+  row.classList.add('editing');
+  editor.hidden = false;
+  // Keep edits in place until confirmed or cancelled, including on failed saves.
+  const blocked = [];
+  for (let node = row; node !== (saved ? library : document.body); node = node.parentElement) {
+    for (const sibling of node.parentElement.children) {
+      if (sibling !== node && !sibling.inert && !sibling.hidden && !sibling.matches('script,dialog')) {
+        sibling.inert = true;
+        blocked.push(sibling);
+      }
+    }
+  }
+  const before = saved ? selectedList : visible[i];
+  const original = saved ? before.tags[i] : before.text;
+  const otherTags = saved ? before.tags.filter((_,index) => index !== i) :
+    items.filter(it => it !== before).map(it => it.text);
+  const others = new Set(otherTags.map(key));
+  const excluded = exclusionRule();
+  const apply = $('edit-apply');
+  const cancel = $('edit-cancel');
+  field.setAttribute('aria-label',(i+1)+'件目のタグを編集');
+  apply.textContent = saved ? 'この1件を保存' : '変更を反映';
+  field.value = original;
+  let composing = false, pending = false;
+  function validate(){
+    const {error,count} = inspectTag(field.value,others,excluded);
+    $('edit-count').textContent = count;
+    $('edit-error').textContent = composing ? '' : error;
+    field.setAttribute('aria-invalid',String(!composing && !!error));
+    apply.disabled = pending || composing || !!error || field.value === original;
+    return !apply.disabled;
+  }
+  const session = new AbortController();
+  field.addEventListener('compositionstart',() => { composing = true; validate(); },{signal:session.signal});
+  field.addEventListener('compositionend',() => { composing = false; validate(); },{signal:session.signal});
+  function closeEdit(){
+    session.abort();
+    if (saved) library.style.top = library.style.bottom = library.style.maxHeight = '';
+    editor.hidden = true;
+    document.body.append(editor);
+    row.classList.remove('editing');
+    for (const element of blocked) element.inert = false;
+    field.value = '';
+    trigger.focus({preventScroll:true});
+    row.scrollIntoView({block:'nearest'});
+  }
+  document.addEventListener('keydown',event => {
+    if (event.key !== 'Escape' || composing || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (!pending) closeEdit();
+  },{signal:session.signal});
+  field.oninput = validate;
+  field.onkeydown = event => {
+    if (event.key !== 'Enter' || event.isComposing || composing || event.keyCode === 229) return;
+    event.preventDefault();
+    if (validate()) $('edit-form').requestSubmit();
+  };
+  cancel.onclick = () => { if (!pending) closeEdit(); };
+  editor.onsubmit = async event => {
+    event.preventDefault();
+    if (editor.hidden || !validate() || copying || listBusy) return;
+    const text = field.value;
+    if (saved) {
+      if (selectedList !== before) return;
+      pending = true;
+      apply.disabled = cancel.disabled = field.readOnly = true;
+      const ok = await saveOne(before,i,text);
+      pending = false;
+      cancel.disabled = field.readOnly = false;
+      if (!ok) {
+        apply.disabled = false;
+        $('edit-error').textContent = statusLine.textContent;
+        field.focus({preventScroll:true});
+        fitEditor();
+        return;
+      }
+      closeEdit();
+    } else if (visible[i] === before) {
+      closeEdit();
+      replaceRow(before,i,{...before,body:text,suffix:'',text});
+    }
+  };
+  validate();
+  field.focus({preventScroll:true});
+  fitEditor();
+  field.setSelectionRange(original.length,original.length);
+}
+function editState(){
+  return edits.map(({before,variant,copied,text}) => {
+    if (variant === 'manual') return [before.id,variant,copied,text];
+    return variant == null ? [before.id] : [before.id,variant,copied];
+  });
+}
+function applyEdit(index,next,copied,manual=false){
+  const before = items[index];
+  edits.push({before,variant:manual ? 'manual' : next?.variant,copied,text:manual ? next.text : null});
+  if (!next) removed.push(before);
+  else {
+    done.delete(before.text);
+    items[index] = next;
+  }
+}
+function replaceRow(it,i,next){
+  const oldRow = $('list').children[i];
+  applyEdit(items.indexOf(it),next,done.has(it.text) ? it.text : null,true);
+  visible[i] = next;
+  const row = resultRow(next,i);
+  oldRow.replaceWith(row);
+  refresh();
+  row.classList.add('changed');
+  setTimeout(() => row.classList.remove('changed'),1100);
+  row.querySelector('.tag').focus({preventScroll:true});
+  $('row-status').textContent = (i+1)+'件目を編集しました。'+next.text;
+}
+// Older sessions record removals alone. Replay edits in order against the original stable IDs.
+function replay(state){
+  removed = []; edits = []; done.clear();
+  if (!state) return;
+  const slots = new Map(items.map((it,i) => [it.id,i]));
+  const excluded = exclusionRule();
+  const actions = Array.isArray(state.edits) ? state.edits :
+    Array.isArray(state.removedIds) ? state.removedIds.map(id => [id]) :
+    (state.removed || []).map(t => [items.find(it => it.text === t)?.id]);
+  for (const action of actions) {
+    if (!Array.isArray(action)) continue;
+    const [id,variant,copied] = action;
+    const index = slots.get(id);
+    if (index == null) continue;
+    const it = items[index];
+    if (action.length === 1) {
+      applyEdit(index,null);
+      slots.delete(id);
+    } else if (variant === 'manual') {
+      const text = action[3];
+      if (typeof text !== 'string') continue;
+      const others = new Set(items.filter(row => row !== it).map(row => key(row.text)));
+      if (inspectTag(text,others,excluded).error) continue;
+      applyEdit(index,{...it,body:text,text,suffix:''},copied,true);
+    } else if (Number.isInteger(variant)) {
+      const next = rowChoice(it,variant,excluded);
+      if (!next || items.some(row => key(row.body)===key(next.body) || key(row.text)===key(next.text))) continue;
+      applyEdit(index,next,copied);
+    }
+  }
+  const tags = new Set(items.map(it => it.text));
+  done = new Set((state.done || []).filter(text => tags.has(text)));
+}
+let generatedLimit;
+function generate(state,previousLimit){
+  const r = rng(seed);
+  const n = +$('o-emoji').value, max = +$('tag-length').value, want = +$('o-count').value;
+  const excluded = exclusionRule();
+  const pools = [];
+  let trimmed = false;
+  for (const ta of areas) {
+    const cat = ta.dataset.cat;
+    for (const w of lines(ta.value)) {
+      const chars = characters(w);
+      let end = chars.length;
+      while (end && isEmoji(chars[end-1])) end--;
+      if (!end && !n) { trimmed = true; continue; }
+      // Parse endings such as 「初見さん🌸」 before placing the user's emoji.
+      const stem = end ? chars.slice(0,end).join('') : w;
+      const tail = end ? chars.slice(end).join('') : '';
+      const k = core(cat, stem);
+      const texts = shuffle(CATS[cat].tpl.map(t => t.replace('{k}', () => k) + tail), r);
+      if (stem !== k && !texts.includes(w)) texts.unshift(w);
+      pools.push(texts.map(t => ({cat, k, t, tail})));
+    }
+  }
+  const seen = new Set(), outputs = new Set(), res = [];
+  let round = 0, added = true;
+  while (added && res.length < want) {
+    added = false;
+    for (const p of shuffle(pools.slice(), r)) {
+      const it = p[round];
+      if (!it) continue;
+      added = true;
+      if (seen.has(key(it.t)) || excluded(it.t)) continue;
+      // Keep the order of the shuffled pools independent of decorations.
+      const id = it.cat + ':' + it.t;
+      let salt = seed;
+      for (const ch of id) salt = Math.imul(salt,31) + ch.codePointAt(0);
+      const match = MOOD.find(([pattern]) => pattern.test(it.t.replace(it.k, '')));
+      const mood = match?.[1] || SPARE[Math.floor(r()*SPARE.length)];
+      const parts = decorate(it,n,max,excluded,rng(salt),mood);
+      if (!parts) continue;
+      const tag = parts.body + parts.suffix;
+      if (len(tag) > max || clean(tag) !== tag || !usable(tag)) continue;
+      if (outputs.has(key(tag))) continue;
+      outputs.add(key(tag));
+      seen.add(key(it.t));
+      trimmed ||= parts.trimmed;
+      res.push({cat:it.cat, k:it.k, tail:it.tail, id, text:tag, body:parts.body, suffix:parts.suffix});
+      if (res.length >= want) break;
+    }
+    round++;
+  }
+  items = res;
+  replay(state);
+  if (previousLimit && previousLimit !== String(n) &&
+      state.edits.filter(a => a?.[1] === 'manual').length !== edits.filter(a => a.variant === 'manual').length) {
+    // A different emoji limit can remove a source row or create a duplicate.
+    $('o-emoji').value = previousLimit;
+    generate(state);
+    $('notice').textContent = '手入力したタグを残すため、絵文字の上限を元に戻しました。';
+    toast('手入力したタグと両立しない設定です');
+    return;
+  }
+  generatedLimit = String(n);
+  const adjusted = areas.some(a => a.value.split(/[\r\n、,，]/).some(w => w !== clean(w)));
+  $('notice').textContent = [adjusted && '入力の #・＃ や空白を候補から除きました。',
+    trimmed && '候補の絵文字を上限に合わせました。'].filter(Boolean).join('');
+  $('empty').textContent = pools.length ? '候補がありません。短い言葉にするか、除外条件を見直してください。'
+    : trimmed ? '文字を入力するか、絵文字の上限を増やしてください。' : 'キーワードを入れて「つくる」を押してください。';
+  render();
+  if (!res.length && !state) toast(pools.length ? '条件に合う候補がありません' : 'キーワードを入れてください');
+}
+function copyButton(action){
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'copy-tag';
+  button.textContent = 'コピー';
+  button.onclick = action;
+  return button;
+}
+function updateCopyRow(row,i,text,copied){
+  row.classList.toggle('done',copied);
+  row.querySelector('.no').textContent = copied ? '✓' : i+1;
+  const button = row.querySelector('.copy-tag');
+  const label = copied ? 'コピー済み' : 'コピー';
+  if (button.textContent !== label) button.textContent = label;
+  button.setAttribute('aria-label',text+' を'+label);
+}
+function resultRow(it,i){
+  const li = document.createElement('li');
+  const b = tagButton(it.text,() => openEdit(i));
+  const no = document.createElement('span'); no.className = 'no'; no.textContent = i + 1;
+  const tx = document.createElement('span'); tx.className = 'value'; tx.textContent = it.body;
+  if (it.suffix) {
+    const decoration = document.createElement('span');
+    decoration.className = 'decoration'; decoration.textContent = it.suffix;
+    tx.append(decoration);
+  }
+  b.append(no, tx);
+  li.append(b, copyButton(() => copyOne(it)));
+  return li;
+}
+function render(){
+  const excluded = new Set(removed);
+  visible = items.filter(it => !excluded.has(it));
+  $('result-tools').hidden = !items.length;
+  $('quick').hidden = !items.length;
+  $('quick-emoji').value = $('o-emoji').value;
+  const list = $('list');
+  list.textContent = '';
+  visible.forEach((it,i) => list.append(resultRow(it,i)));
+  $('empty').hidden = visible.length > 0;
+  if (items.length && !visible.length) $('empty').textContent = 'すべて外しました。「元に戻す」で戻せます。';
+  refresh();
+}
+$('undo').addEventListener('click', () => {
+  if (copying) return;
+  const action = edits.pop();
+  if (!action) return;
+  const it = action.before;
+  if (action.variant == null) removed.pop();
+  else {
+    const slot = items.findIndex(row => row.id === it.id);
+    done.delete(items[slot].text);
+    items[slot] = it;
+    if (action.copied === it.text) done.add(it.text);
+  }
+  render();
+  const row = $('list').children[visible.indexOf(it)];
+  row.querySelector('.copy-tag').focus({preventScroll:true});
+  row.scrollIntoView({block:'nearest'});
+});
+function refresh(){
+  $('undo').disabled = !edits.length;
+  let count = 0;
+  const rows = $('list').children;
+  visible.forEach((it,i) => {
+    const copied = done.has(it.text);
+    const row = rows[i];
+    updateCopyRow(row,i,it.text,copied);
+    if (copied) count++;
+  });
+  const summary = visible.length ? visible.length+'件中 '+count+'件コピー済み' : '';
+  if ($('count').textContent !== summary) $('count').textContent = summary;
+  $('make2').hidden = !!items.length;
+  updateJump();
+  $('list-actions').hidden = !items.length;
+  $('list-save').disabled = !visible.length;
+  $('list-save').textContent = visible.length ? (visible.length>50?'先頭50件':visible.length+'件')+'を保存' : 'リストに保存';
+  remember();
+}
+let copying = false, pendingManual = null;
+function markCopied(it){
+  if (!items.includes(it) || removed.includes(it)) return;
+  done.add(it.text);
+  refresh();
+}
+async function copyOne(it){
+  if (copying || !visible.includes(it)) return;
+  copying = true;
+  try {
+    if (!await copy(it.text, {it}) || !items.includes(it)) return;
+    markCopied(it);
+  } finally { copying = false; }
+}
+async function copy(text, manual, saved = null){
+  try { await navigator.clipboard.writeText(text); return true; } catch(e) {}
+  if (saved && (!library.open || selectedList !== saved)) return false;
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px';
+  (saved ? library : document.body).append(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch(e) {}
+  ta.remove();
+  if (!ok) {
+    pendingManual = manual;
+    $('manual-text').value = text;
+    if (!$('manual').open) $('manual').showModal();
+    $('manual-text').focus();
+    $('manual-text').select();
+  }
+  return ok;
+}
+let tt;
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 1600); }
+let previousOptions = {};
+function save(){
+  const d = {ng: ng.value, o: {...previousOptions, count: $('o-count').value, emoji: $('o-emoji').value, tagLength: $('tag-length').value}, k: {}};
+  areas.forEach(a => d.k[a.dataset.cat] = a.value);
+  try { localStorage.setItem(KEY, JSON.stringify(d)); $('storage').hidden = true; } catch(e) { $('storage').hidden = false; }
+}
+function load(){
+  let d; try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) {}
+  if (!d) return;
+  areas.forEach(a => { if (typeof d.k?.[a.dataset.cat] === 'string') a.value = d.k[a.dataset.cat]; });
+  if (typeof d.ng === 'string') ng.value = d.ng;
+  const o = d.o || {};
+  previousOptions = o;
+  for (const [id, v] of [['o-count', o.count], ['o-emoji', o.emoji], ['tag-length', o.tagLength]]) if (v && [...$(id).options].some(x => x.value === v)) $(id).value = v;
+}
+function invalidate(){
+  if (items.length || $('notice').textContent) {
+    items = []; removed = []; edits = []; done.clear();
+    $('notice').textContent = '';
+    $('empty').textContent = '入力が変わりました。「つくる」で候補を更新してください。';
+    render();
+  }
+}
+$('close-manual').onclick = () => $('manual').close();
+$('manual-done').onclick = () => {
+  if (pendingManual?.finish) pendingManual.finish();
+  else if (pendingManual) markCopied(pendingManual.it);
+  $('manual').close();
+};
+$('manual').onclose = () => { pendingManual = null; $('manual-text').value = ''; };
+const compact = matchMedia('(max-width:600px), (max-height:480px)');
+function resizeField(field){
+  if (!compact.matches) {
+    field.style.height = '';
+    field.removeAttribute('placeholder');
+    return;
+  }
+  field.placeholder = field.closest('.field').querySelector('.hint').textContent;
+  const top = field.scrollTop;
+  field.style.height = '0px';
+  field.style.height = Math.min(140,field.scrollHeight+2)+'px';
+  if (field.scrollHeight > field.clientHeight) field.scrollTop = top;
+}
+function fitFields(){ [...areas,ng].forEach(resizeField); }
+let lastWidth = innerWidth;
+window.addEventListener('resize', () => {
+  if (lastWidth !== innerWidth) { lastWidth = innerWidth; fitFields(); }
+});
+compact.addEventListener('change',fitFields);
+function revealField(){
+  const field = document.activeElement;
+  if (!field?.matches('.field textarea')) return;
+  const box = field.getBoundingClientRect();
+  const viewport = window.visualViewport;
+  const top = viewport?.offsetTop || 0;
+  const bottom = Math.min(top + (viewport?.height || innerHeight), document.querySelector('.sticky').getBoundingClientRect().top);
+  if (box.bottom > bottom - 8) window.scrollBy(0,box.bottom - bottom + 8);
+  else if (box.top < top + 8) window.scrollBy(0,box.top - top - 8);
+}
+window.visualViewport?.addEventListener('resize', () => requestAnimationFrame(revealField));
+document.addEventListener('focusin', () => requestAnimationFrame(revealField));
+function updateJump(){
+  const inputVisible = $('out-h').getBoundingClientRect().top > innerHeight * .65;
+  const optionsVisible = $('op-h').getBoundingClientRect().top < innerHeight * .52;
+  const target = !items.length ? (optionsVisible ? 'in-h' : 'op-h') : inputVisible ? 'out-h' : 'in-h';
+  if ($('jump').dataset.target === target) return;
+  $('jump').dataset.target = target;
+  $('jump').textContent = {'op-h':'設定へ','out-h':'候補へ','in-h':'入力へ'}[target];
+}
+function jumpTo(id){
+  const heading = $(id);
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:'start'});
+  updateJump();
+}
+window.addEventListener('scroll',updateJump,{passive:true});
+window.addEventListener('resize',updateJump);
+$('jump').onclick = () => jumpTo($('jump').dataset.target);
+document.addEventListener('input', e => {
+  if (!e.target.matches('.field textarea')) return;
+  resizeField(e.target);
+  requestAnimationFrame(revealField);
+  invalidate();
+  save();
+});
+function showResults(){
+  generate();
+  if (items.length || areas.some(a => a.value.trim())) jumpTo('out-h');
+  else jumpTo('in-h');
+}
+$('make').addEventListener('click', showResults);
+$('make2').addEventListener('click', showResults);
+$('again').addEventListener('click', () => { seed = (seed * 7 + 13) % 100000; showResults(); });
+$('sample').addEventListener('click', () => {
+  if (areas.some(a => a.value) && !confirm('入力中のキーワードを例に置き換えますか？')) return;
+  const s = {name: 'ゆめ', like: '猫\nゲーム', title: '歌い手', plan: 'ルーレット企画', want: '初見さん', gift: 'ハート', collect: '星'};
+  areas.forEach(a => a.value = s[a.dataset.cat] || '');
+  fitFields(); save(); showResults();
+});
+$('clear').addEventListener('click', () => {
+  if (!confirm('入力したキーワードと候補を消しますか？')) return;
+  [...areas,ng].forEach(a => a.value = '');
+  fitFields(); invalidate(); save();
+  $('empty').textContent = 'キーワードを入れて「つくる」を押してください。';
+  jumpTo('in-h');
+});
+document.addEventListener('change', e => {
+  if (e.target.matches('#quick-emoji,#o-emoji')) {
+    $('o-emoji').value = e.target.value;
+    if (items.length) {
+      generate({edits:editState(),done:[...done],removedIds:removed.map(it => it.id)},generatedLimit);
+    } else invalidate();
+    save();
+  } else if (e.target.matches('.opts select')) {
+    invalidate(); save();
+  }
+});
+// Durable snapshots are separate from the editable draft and this tab's copy marks.
+const LIBRARY_DB = 'pocoTagMaker.lists';
+const listLimit = 5, tagLimit = 50;
+const library = $('library');
+const statusLine = $('library-status');
+let stored = [], snapshot = [], selectedList = null, listBusy = false;
+const marks = new Set();
+class LibraryError extends Error {}
+function checkList(row){
+  if (!row || typeof row.id !== 'string' || !row.id ||
+      typeof row.name !== 'string' || !row.name.trim() || row.name.length > 40 ||
+      !Array.isArray(row.tags) || row.tags.length < 1 || row.tags.length > tagLimit ||
+      !row.tags.every(text => typeof text === 'string' && usable(text) && clean(text) === text))
+    throw new LibraryError('リストを読み取れません。保存内容は変更していません。');
+}
+function accessLists(change){
+  return new Promise((resolve,reject) => {
+    let blocked = false;
+    const request = indexedDB.open(LIBRARY_DB,1);
+    request.onupgradeneeded = () => request.result.createObjectStore('lists',{keyPath:'id'});
+    request.onblocked = () => {
+      blocked = true;
+      reject(new LibraryError('ほかのタブを閉じてから、もう一度開いてください。'));
+    };
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      if (blocked) { db.close(); return; }
+      let tx, result, failure;
+      try {
+        tx = db.transaction('lists',change ? 'readwrite' : 'readonly');
+        const table = tx.objectStore('lists');
+        tx.oncomplete = () => resolve(result);
+        tx.onabort = () => reject(failure || tx.error);
+        // Count, compare the original revision and mutate within one transaction.
+        const read = table.getAll();
+        read.onsuccess = () => {
+          try {
+            const rows = read.result;
+            rows.forEach(checkList);
+            if (rows.length > listLimit) throw new LibraryError('リスト数を確認できません。');
+            if (!change) { result = rows; return; }
+            const {before,after} = change;
+            if (before) {
+              if (!rows.some(row => row.id === before.id))
+                throw new LibraryError('別の画面で変更されました。閉じてからもう一度お試しください。');
+            } else if (rows.length >= listLimit) {
+              throw new LibraryError('5リスト保存済みです。閉じてから保存先を選び直してください。');
+            }
+            if (after) {
+              checkList(after);
+              if (rows.some(row => row.id !== before?.id && row.name === after.name))
+                throw new LibraryError('同じ名前が使われています。別の名前を入力してください。');
+            }
+            // Each replacement gets a new id, so stale deletes cannot remove it.
+            if (before) table.delete(before.id);
+            if (after) table.add(after);
+            const verify = table.getAll();
+            verify.onsuccess = () => {
+              result = verify.result;
+              const saved = after && result.find(row => row.id === after.id);
+              if ((before && result.some(row => row.id === before.id)) ||
+                  (after && (!saved || saved.name !== after.name ||
+                    JSON.stringify(saved.tags) !== JSON.stringify(after.tags)))) {
+                failure = new LibraryError('保存結果を確認できませんでした。');
+                tx.abort();
+              }
+            };
+          } catch (error) { failure = error; tx.abort(); }
+        };
+      } catch (error) { reject(error); }
+      finally { db.close(); }
+    };
+  });
+}
+function displayPane(pane,title,message=''){
+  for (const id of ['library-home','save-form','saved-tags']) $(id).hidden = id !== pane;
+  $('saved-controls').hidden = pane !== 'saved-tags';
+  $('library-title').textContent = title;
+  statusLine.textContent = message;
+  $('library-body').scrollTop = 0;
+}
+function renderLibrary(message=''){
+  selectedList = null;
+  displayPane('library-home','保存リスト（'+stored.length+'/5）',message);
+  const rows = $('saved-rows');
+  rows.replaceChildren();
+  if (!stored.length) rows.textContent = 'まだリストがありません。';
+  for (const entry of stored) {
+    const box = document.createElement('div');
+    box.className = 'library-row saved-entry';
+    const open = document.createElement('button');
+    open.type = 'button'; open.className = 'open-entry';
+    const name = document.createElement('strong');
+    name.textContent = entry.name;
+    const preview = document.createElement('small');
+    preview.textContent = entry.tags.length+'件 · '+entry.tags[0];
+    open.append(name,preview);
+    open.onclick = () => showSaved(entry);
+    const remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'btn ghost saved-delete';
+    remove.textContent = '削除';
+    remove.setAttribute('aria-label',entry.name+'を削除');
+    remove.onclick = () => {
+      if (!listBusy && confirm('「'+entry.name+'」の'+entry.tags.length+'件を削除しますか？ この操作は取り消せません。'))
+        runLibrary({before:entry});
+    };
+    box.append(open,remove);
+    rows.append(box);
+  }
+}
+function destinationChanged(){
+  const target = $('destination').value;
+  const before = stored.find(row => row.id === target);
+  let i = 1;
+  while (stored.some(row => row.name === 'リスト'+i)) i++;
+  $('list-name').placeholder = before?.name || 'リスト'+i;
+  $('save-submit').textContent = before ? '上書きする' : '保存する';
+  $('save-submit').disabled = !target;
+}
+function renderForm(){
+  displayPane('save-form','リストに保存');
+  const full = stored.length >= listLimit;
+  $('save-info').textContent = (visible.length > tagLimit
+    ? '表示中の'+visible.length+'件から先頭50件を保存します。'
+    : '表示中の'+snapshot.length+'件をこの順番で保存します。') +
+    (full ? ' 5リスト保存済みです。上書きするリストを選んでください。' : '');
+  const destination = $('destination');
+  destination.replaceChildren(new Option(full ? '上書き先を選択' : '新規保存（'+stored.length+'/5）',full ? '' : 'new'));
+  for (const row of stored) destination.add(new Option('上書き · '+row.name+'（'+row.tags.length+'件）',row.id));
+  destinationChanged();
+}
+async function runLibrary(change=null, form=false, rowIndex=null){
+  if (listBusy) return;
+  listBusy = true;
+  $('library-body').inert = true;
+  $('saved-controls').inert = true;
+  $('library-close').disabled = true;
+  statusLine.textContent = change ? '変更中…' : '読み込み中…';
+  try {
+    stored = await accessLists(change);
+    stored.sort((a,b) => b.updated - a.updated);
+    if (rowIndex !== null) changedSaved(rowIndex,change.after);
+    else if (form) renderForm();
+    else renderLibrary(change ? (change.after ? '「'+change.after.name+'」を保存しました。' : '削除しました。') : '');
+    return true;
+  } catch (error) {
+    statusLine.textContent = error instanceof LibraryError ? error.message :
+      '端末の保存領域を利用できません。ブラウザの設定や空き容量をご確認ください。';
+  } finally {
+    listBusy = false;
+    $('library-body').inert = false;
+    $('saved-controls').inert = !editor.hidden;
+    $('library-close').disabled = false;
+  }
+}
+function openLibrary(form=false){
+  if (library.open || listBusy) return;
+  snapshot = form ? visible.slice(0,tagLimit).map(it => it.text) : [];
+  if (form && !snapshot.length) return;
+  $('list-name').value = '';
+  displayPane(null,form ? 'リストに保存' : '保存リスト');
+  library.showModal();
+  runLibrary(null,form);
+}
+$('saved-open').onclick = $('saved-results').onclick = () => openLibrary();
+$('list-save').onclick = () => openLibrary(true);
+$('destination').onchange = destinationChanged;
+function listId(){ return Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-'); }
+$('save-form').onsubmit = event => {
+  event.preventDefault();
+  if (listBusy || !$('destination').value || !snapshot.length) return;
+  const before = stored.find(row => row.id === $('destination').value);
+  const name = $('list-name').value.trim() || $('list-name').placeholder;
+  if (before && !confirm('「'+before.name+'」の'+before.tags.length+'件を「'+name+'」の'+snapshot.length+'件で上書きしますか？')) return;
+  const id = listId();
+  runLibrary({before,after:{id,name,tags:snapshot,updated:Date.now()}});
+};
+$('library-close').onclick = () => library.close();
+library.oncancel = event => {
+  if (listBusy || !editor.hidden) {
+    event.preventDefault();
+    if (!listBusy) $('edit-cancel').click();
+  }
+};
+library.onclose = () => {
+  selectedList = null; stored = []; snapshot = [];
+  $('saved-rows').replaceChildren(); $('saved-tags').replaceChildren();
+};
+$('library-back').onclick = () => {
+  selectedList = null;
+  displayPane(null,'保存リスト');
+  runLibrary();
+};
+function showSaved(entry){
+  if (listBusy) return;
+  selectedList = entry;
+  marks.clear();
+  displayPane('saved-tags',entry.name);
+  const list = $('saved-tags');
+  list.replaceChildren();
+  entry.tags.forEach((text,i) => {
+    const li = document.createElement('li');
+    const tag = tagButton(text,() => openEdit(i,true));
+    const no = document.createElement('span');
+    no.className = 'no';
+    const value = document.createElement('span');
+    value.className = 'value'; value.textContent = text;
+    tag.append(no,value);
+    li.append(tag,copyButton(() => copySaved(i))); list.append(li);
+  });
+  updateSaved();
+  $('library-title').focus({preventScroll:true});
+}
+function saveOne(before,i,text){
+  const tags = before.tags.slice();
+  tags[i] = text;
+  const after = {...before,tags,id:listId(),updated:Date.now()};
+  return runLibrary({before,after},false,i);
+}
+function changedSaved(i,after){
+  selectedList = after;
+  marks.delete(i);
+  const row = $('saved-tags').children[i];
+  row.querySelector('.value').textContent = after.tags[i];
+  row.querySelector('.tag').setAttribute('aria-label',after.tags[i]+' を編集');
+  updateSaved();
+  statusLine.textContent = (i+1)+'件目を保存しました。'+statusLine.textContent;
+  row.scrollIntoView({block:'nearest'});
+}
+function updateSaved(){
+  statusLine.textContent = selectedList.tags.length+'件中 '+marks.size+'件コピー済み';
+  Array.from($('saved-tags').children).forEach((row,i) => {
+    updateCopyRow(row,i,selectedList.tags[i],marks.has(i));
+  });
+}
+async function copySaved(i){
+  if (!selectedList || copying) return;
+  const entry = selectedList;
+  const finish = () => {
+    if (entry !== selectedList) return;
+    marks.add(i);
+    updateSaved();
+    $('saved-tags').children[i].scrollIntoView({block:'nearest'});
+  };
+  copying = true;
+  try {
+    if (await copy(entry.tags[i],{finish},entry)) finish();
+  } finally { copying = false; }
+}
+
+load(); fitFields();
+if (!restore()) render();
+})();
+</script>
+</body>
+</html>

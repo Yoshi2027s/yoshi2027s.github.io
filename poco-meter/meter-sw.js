@@ -1,4 +1,4 @@
-const pins = {"border-history.html":"X0puQTQh/osGaIwxMx0v4nCQG2PcNapy1cV9LxxMZwc=","calculation-methods.html":"aTvYUPB3Pf3zVQGcV4b+4OyNCkmIznW8IVo8hN3wdlo=","e-border.html":"2C88XuO3KdweGJJjdaeRna44OF8orpu0pnNiQkyoM8c=","index.html":"kVz8huMdcw38rOlvVPQHIu1YkPOFfmWrTw0niUzqB4Q="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.20.1/', cacheName = 'meter-approved-html-v1';
+const pins = {"border-history.html":"iharvKlj2SJgnrEdDF33EfqZUUIH+15NxxwWb8xcvPw=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"blnye0prf8wHVXzOjSOnogPDUhRlpT2tiNMvp2Gmck0=","index.html":"I8ndSLTWhir1uz+ixjNC2750B5SyTuZPO/ldwhrMd0k="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.26.3/', cacheName = 'meter-approved-html-v1';
 async function verified(response, name) {
   if (!response || response.status !== 200) throw Error();
   const bytes = await response.arrayBuffer();
@@ -36,7 +36,7 @@ async function prepareCopy(name) {
    always use the network. Input/record storage remains device-local. */
 const BASE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'pococha-meter-shell-' + encodeURIComponent(BASE.pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'gated-home2-' + 'v63-github-v2026.12.20.1';
+const CACHE_NAME = CACHE_PREFIX + 'gated-home2-' + 'v63-github-v2026.12.26.3';
 const APP_MARKER = '<meta name="pococha-app" content="meter-offline-v1">';
 const HOME = BASE.href;
 // The Pages build enables unique startup URLs to bypass the hosting cache.
@@ -97,6 +97,13 @@ function shellHeaders(response) {
   headers.delete('content-length');
   if (FRESH_LAUNCH) headers.set('Cache-Control', 'no-store');
   return headers;
+}
+// 見出しだけ届いて本文が止まる回線でも3秒の打ち切りが効くようにする。保存版があるときだけ本文がそろうのを待ち、
+// 時間切れなら false（保存版が無ければ待たずに届いた分から表示する）。
+function bodyInTime(response, timedOut, saved) {
+  if (response.status !== 200 || response.redirected) return true;
+  return Promise.race([response.clone().text().then(() => true), timedOut.then(() => false),
+    saved.then(copy => copy ? new Promise(() => {}) : true)]);
 }
 function liveShell(response) {
   // Prevent WebKit from reusing this navigation in its own HTTP cache.
@@ -195,10 +202,9 @@ async function navigate(request, event) {
   const network = fetch(freshShellRequest(request), { cache: 'no-store' });
   event.waitUntil(network.then(response => cacheShell(response.clone(), generation)).catch(() => {}));
   try {
-    const response = await Promise.race([network, new Promise(resolve => {
-      timeout = setTimeout(() => resolve(null), 3000);
-    })]);
-    if (response && response.status < 500) return liveShell(response);
+    const timedOut = new Promise(resolve => { timeout = setTimeout(() => resolve(null), 3000); });
+    const response = await Promise.race([network, timedOut]);
+    if (response && response.status < 500 && await bodyInTime(response, timedOut, savedShell())) return liveShell(response);
     const cached = await savedShell();
     if (cached) return cached;
     if (response) return response;
@@ -218,6 +224,13 @@ async function refreshAsset(response, path, url) {
   const cache = await caches.open(CACHE_NAME);
   await cache.put(url, response);
 }
+async function savedPage(url) {
+  try {
+    const cache = await caches.open(CACHE_NAME), cached = await cache.match(url);
+    if (await validAsset(cached, new URL(url).pathname)) return cached;
+  } catch (_) {}
+  return null;
+}
 async function assetRequest(request, url, event) {
   let timer;
   const network = fetch(request, { cache: 'no-store' });
@@ -230,20 +243,15 @@ async function assetRequest(request, url, event) {
       ? refreshAsset(response.clone(), path, url) : undefined).catch(() => {}));
   }
   try {
-    const response = await Promise.race([network, new Promise(resolve => {
-      timer = setTimeout(() => resolve(null), 3000);
-    })]);
-    if (response && response.status < 500) return response;
-    try {
-      const cache = await caches.open(CACHE_NAME), cached = await cache.match(url);
-      if (await validAsset(cached, new URL(url).pathname)) return cached;
-    } catch (_) {}
+    const timedOut = new Promise(resolve => { timer = setTimeout(() => resolve(null), 3000); });
+    const response = await Promise.race([network, timedOut]);
+    if (response && response.status < 500 && (!PAGE_PATHS.includes(path) || await bodyInTime(response, timedOut, savedPage(url)))) return response;
+    const cached = await savedPage(url);
+    if (cached) return cached;
     return response || await network;
   } catch (_) {
-    try {
-      const cache = await caches.open(CACHE_NAME), cached = await cache.match(url);
-      if (await validAsset(cached, new URL(url).pathname)) return cached;
-    } catch (_) {}
+    const cached = await savedPage(url);
+    if (cached) return cached;
     // Opening help/history pages offline before they were saved: explain and
     // link back to the calculator (which may be saved) instead of a browser error.
     if (request.mode === 'navigate') return new Response('<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接続が必要です</title><body><p>このページはまだこの端末に保存されていないため、オフラインでは開けません。通信できる状態でもう一度開いてください。</p><a href="' + HOME + '">メーターに戻る</a></body></html>', { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
@@ -304,8 +312,12 @@ self.addEventListener('message', event => {
       try { await prepareShell(); } catch (_) { failed = true; }
     }
     const response = await savedShell();
+    // 計算画面だけ保存できて、過去ボーダーなど他の画面が保存できていないときに区別できるようにする
+    // （更新の直後は、旧版からの引き継ぎが終わるまで旧版の保存分も数える）
+    let pagesMissing = 0;
+    for (const path of PAGE_PATHS) if (!await caches.match(new URL(path, HOME).href) || !await hasCopy(path.split('/').pop())) pagesMissing++;
     event.source.postMessage({ type: 'POCOCHA_OFFLINE_STATUS', id: data.id,
-      ready: !!response && await hasCopy('index.html'), failed, version: CACHE_NAME, preparedAt: response && response.headers.get('X-Pococha-Saved-At') || '' });
+      ready: !!response && await hasCopy('index.html'), failed, pagesMissing, version: CACHE_NAME, preparedAt: response && response.headers.get('X-Pococha-Saved-At') || '' });
   })());
 });
 

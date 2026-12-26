@@ -313,7 +313,7 @@ html.viewer-open, body.viewer-open { overflow: hidden; }
   .search-row { gap: 8px; }
   .search { min-height: 48px; padding-inline: 10px; gap: 5px; }
   .jump { flex: 0 0 128px; }
-  .jump select { font-size: 14px; padding-inline: 6px; }
+  .jump select { padding-inline: 6px; }
   .filters { gap: 6px; }
   .filter { min-height: 46px; padding: 8px 0; font-size: clamp(12px, 3.5vw, 14px); white-space: nowrap; }
   .section-heading > p { display: block; font-size: 12px; line-height: 1.5; }
@@ -328,8 +328,8 @@ html.viewer-open, body.viewer-open { overflow: hidden; }
   .card-content > p { font-size: 13px; margin-top: 6px; line-height: 1.6; }
   .category { grid-column: 2; grid-row: 1; font-size: 11px; }
   .gallery-expand { display: none; }
-  .gallery-count { top: 4px; right: 4px; padding: 2px 6px; font-size: 10px; }
-  .preview-note { right: 4px; bottom: 4px; padding: 1px 4px; font-size: 9px; line-height: 1.4; }
+  .gallery-count { top: 4px; right: 4px; padding: 2px 6px; font-size: 11px; }
+  .preview-note { right: 4px; bottom: 4px; padding: 1px 4px; font-size: 11px; line-height: 1.4; }
   .gallery-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: 0; padding: 6px; gap: 4px; }
   .gallery-middle { display: contents; }
   .gallery-caption { grid-column: 1 / -1; grid-row: 1; min-height: 3em; margin: 0; font-size: 12px; line-height: 1.5; }

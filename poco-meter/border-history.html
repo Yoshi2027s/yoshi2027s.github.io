@@ -6,8 +6,9 @@
 
 
 <body style="margin:2rem;font:1rem/1.8 system-ui">
-<p role="status">配信状態を確認しています…</p>
-<a href="/" style="display:inline-block;padding:1rem 0">自作ツール置き場へ</a>
+<p role="status">ポコメーター番長を開いています…</p>
+<button type="button" hidden onclick="location.reload()" style="min-width:9rem;min-height:48px;padding:.6rem 1.2rem;border:0;border-radius:12px;background:#ad2d65;color:#fff;font:inherit;font-weight:700">もう一度開く</button>
+<a href="/" style="display:block;width:fit-content;padding:1rem 0">自作ツール置き場へ</a>
 <script type="module">
 const pins = {"border-history.html":"iharvKlj2SJgnrEdDF33EfqZUUIH+15NxxwWb8xcvPw=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"blnye0prf8wHVXzOjSOnogPDUhRlpT2tiNMvp2Gmck0=","index.html":"I8ndSLTWhir1uz+ixjNC2750B5SyTuZPO/ldwhrMd0k="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.26.3/', cacheName = 'meter-approved-html-v1';
 async function verified(response, name) {
@@ -34,6 +35,9 @@ async function approved(name) {
   return bytes;
 }
 async function launch(name) {
+  const line = document.querySelector('[role=status]');
+  // Say that a slow answer is still being waited for. The limits elsewhere end the wait.
+  const slow = setTimeout(() => { line.textContent = '通信に時間がかかっています。このままお待ちください…'; }, 8000);
   try {
     const ready = (async () => {
       if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
@@ -54,14 +58,18 @@ async function launch(name) {
         .replace(/<link\b[^>]*\brel=["'](?:icon|apple-touch-icon|manifest)["'][^>]*>/gi, '')
         .replace('</title>', () => '</title>' + links) + html.slice(end);
     }
+    clearTimeout(slow);
     document.open();
     document.write(html);
     document.close();
     window.addEventListener('pageshow', e => { if (e.persisted && navigator.onLine) location.reload(); });
   } catch (error) {
-    document.querySelector('p').textContent = error.message === 'hidden' ? '現在非公開です。' :
-      navigator.onLine ? '配信状態を確認できません。時間をおいて再読み込みしてください。' :
+    clearTimeout(slow);
+    line.textContent = error.message === 'hidden' ? '現在非公開です。' :
+      navigator.onLine ? '配信状態を確認できません。時間をおいて、もう一度開いてください。' :
         'この画面を開くには、通信できる状態で一度読み込んでください。';
+    // Opened from the Home Screen there is no reload button, so offer one here.
+    if (error.message !== 'hidden') document.querySelector('button[hidden]').hidden = false;
   }
 }
 launch('border-history.html');

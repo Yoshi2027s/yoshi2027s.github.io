@@ -213,7 +213,7 @@
       "id": "tagmaker",
       "icon": "🏷️",
       "name": "ポコタグメーカー",
-      "description": "タグ欄を押してその場で編集。1件ずつコピーできます。コピー済みのタグは緑色で表示。端末のブラウザに各50件、最大5リスト保存できます。",
+      "description": "タグを作って、その場で編集・コピー・保存できる",
       "category": "配信・応援",
       "url": "https://yoshi2027s.github.io/tag-maker/",
       "public": true,

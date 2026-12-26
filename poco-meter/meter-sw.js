@@ -1,4 +1,4 @@
-const pins = {"border-history.html":"Hcrf8mWcjKrCKzG48L9NwNpJv6YQEqANCPhAWdGkiqM=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"LsOGV7XBdMBmyau67AdhqGLbyI3PlUz6MWoxLrjA/0k=","index.html":"NiZxKJaR1aDW0QxYhhkKkn8kdH2oxFp8zpU3SVsvrhs="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.27.1/', cacheName = 'meter-approved-html-v1';
+const pins = {"border-history.html":"stsPsMGSx0Llvl74UPlnu8U0wv9doSM/+VpLBQ8g9f8=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"QlKWrIhgPirE8gr79D5I6nyv7tBnvnck493Gv8yGNgg=","index.html":"PpJDgEYPbwSMn3Ta1XmaKWysxMHmfNIuAhEEH4dD1OQ="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.27.2/', cacheName = 'meter-approved-html-v1';
 async function verified(response, name) {
   if (!response || response.status !== 200) throw Error();
   const bytes = await response.arrayBuffer();
@@ -36,7 +36,7 @@ async function prepareCopy(name) {
    always use the network. Input/record storage remains device-local. */
 const BASE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'pococha-meter-shell-' + encodeURIComponent(BASE.pathname) + '-';
-const CACHE_NAME = CACHE_PREFIX + 'gated-home2-' + 'v63-github-v2026.12.27.1';
+const CACHE_NAME = CACHE_PREFIX + 'gated-home2-' + 'v63-github-v2026.12.27.2';
 const APP_MARKER = '<meta name="pococha-app" content="meter-offline-v1">';
 const HOME = BASE.href;
 // The Pages build enables unique startup URLs to bypass the hosting cache.

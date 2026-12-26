@@ -10,7 +10,7 @@
 <button type="button" hidden onclick="location.reload()" style="min-width:9rem;min-height:48px;padding:.6rem 1.2rem;border:0;border-radius:12px;background:#ad2d65;color:#fff;font:inherit;font-weight:700">もう一度開く</button>
 <a href="/" style="display:block;width:fit-content;padding:1rem 0">自作ツール置き場へ</a>
 <script type="module">
-const pins = {"border-history.html":"iharvKlj2SJgnrEdDF33EfqZUUIH+15NxxwWb8xcvPw=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"blnye0prf8wHVXzOjSOnogPDUhRlpT2tiNMvp2Gmck0=","index.html":"I8ndSLTWhir1uz+ixjNC2750B5SyTuZPO/ldwhrMd0k="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.26.3/', cacheName = 'meter-approved-html-v1';
+const pins = {"border-history.html":"Hcrf8mWcjKrCKzG48L9NwNpJv6YQEqANCPhAWdGkiqM=","calculation-methods.html":"0fw7Kw1VYT0WYEseYxOP3lmobHt15JLRlSw4N5WrLas=","e-border.html":"LsOGV7XBdMBmyau67AdhqGLbyI3PlUz6MWoxLrjA/0k=","index.html":"NiZxKJaR1aDW0QxYhhkKkn8kdH2oxFp8zpU3SVsvrhs="}, source = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/meter/v2026.12.27.1/', cacheName = 'meter-approved-html-v1';
 async function verified(response, name) {
   if (!response || response.status !== 200) throw Error();
   const bytes = await response.arrayBuffer();
@@ -18,26 +18,40 @@ async function verified(response, name) {
   if (btoa(String.fromCharCode(...new Uint8Array(digest))) !== pins[name]) throw Error();
   return bytes;
 }
+async function limited(task, ms) {
+  let timer;
+  try {
+    return await Promise.race([task, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new DOMException('timeout', 'TimeoutError')), ms);
+    })]);
+  } finally { clearTimeout(timer); }
+}
 async function approved(name) {
   const url = source + name;
   // Only previously authorized copies work without a connection. Never
   // substitute one for a failed online request or a denial.
-  if (!navigator.onLine) return verified(await (await caches.open(cacheName)).match(url), name);
+  if (!navigator.onLine) return verified(await limited(caches.open(cacheName).then(c => c.match(url)), 5000), name);
   const response = await fetch(url, {
     credentials:'omit', cache:'no-store', redirect:'error', signal:AbortSignal.timeout(30000)
   });
   if (response.status === 404) {
-    try { await caches.delete(cacheName); } catch {}
+    try { await limited(caches.delete(cacheName), 5000); } catch {}
     throw Error('hidden');
   }
   const bytes = await verified(response, name);
-  try { await (await caches.open(cacheName)).put(url, new Response(bytes)); } catch {}
+  // A slow offline copy must not hold up verified online content.
+  try {
+    const cache = await limited(caches.open(cacheName), 1500);
+    await limited(cache.put(url, new Response(bytes)), 1500);
+  } catch {}
   return bytes;
 }
 async function launch(name) {
   const line = document.querySelector('[role=status]');
   // Say that a slow answer is still being waited for. The limits elsewhere end the wait.
   const slow = setTimeout(() => { line.textContent = '通信に時間がかかっています。このままお待ちください…'; }, 8000);
+  const later = setTimeout(() => { line.textContent = '画面を取得しています。通信が30秒を超えた場合は、もう一度開けます。'; }, 20000);
+  function stopNotices() { clearTimeout(slow); clearTimeout(later); }
   try {
     const ready = (async () => {
       if (!('serviceWorker' in navigator) || navigator.serviceWorker.controller) return;
@@ -48,7 +62,9 @@ async function launch(name) {
       if (!registration.active && !navigator.serviceWorker.controller) await controlled;
     })().catch(() => {});
     const bytes = await approved(name);
-    await Promise.race([ready, new Promise(resolve => setTimeout(resolve, 5000))]);
+    stopNotices();
+    line.textContent = '読み込みが完了しました。画面を準備しています…';
+    await limited(ready, 5000).catch(() => {});
     let html = new TextDecoder().decode(bytes);
     // Keep the shell's local icons when verified HTML replaces the whole document.
     const end = html.search(/<\/head>|<body\b/i);
@@ -58,14 +74,14 @@ async function launch(name) {
         .replace(/<link\b[^>]*\brel=["'](?:icon|apple-touch-icon|manifest)["'][^>]*>/gi, '')
         .replace('</title>', () => '</title>' + links) + html.slice(end);
     }
-    clearTimeout(slow);
     document.open();
     document.write(html);
     document.close();
     window.addEventListener('pageshow', e => { if (e.persisted && navigator.onLine) location.reload(); });
   } catch (error) {
-    clearTimeout(slow);
+    stopNotices();
     line.textContent = error.message === 'hidden' ? '現在非公開です。' :
+      navigator.onLine && error.name === 'TimeoutError' ? '通信が時間切れになりました。接続を確認して、もう一度開いてください。' :
       navigator.onLine ? '配信状態を確認できません。時間をおいて、もう一度開いてください。' :
         'この画面を開くには、通信できる状態で一度読み込んでください。';
     // Opened from the Home Screen there is no reload button, so offer one here.

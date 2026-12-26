@@ -302,7 +302,8 @@ function makePreview(tool) {
   if (typeof IntersectionObserver !== 'undefined') {
     // Hidden photos have no box, so turning them off also stops the requests.
     const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
+      // A notice queued before the card was replaced or its photos were hidden can still arrive.
+      if (!entries[entries.length - 1].isIntersecting || !preview.isConnected || !preview.getClientRects().length) return;
       observer.disconnect(); near = true; requestPhotos();
     }, {rootMargin:'600px 0px'});
     observer.observe(preview); galleryObservers.push(observer);

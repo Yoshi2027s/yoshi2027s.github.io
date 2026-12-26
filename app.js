@@ -199,7 +199,7 @@ viewerCanvas.addEventListener('touchcancel', cancelSwipe);
 window.addEventListener('blur', cancelSwipe);
 document.addEventListener('visibilitychange', cancelSwipe);
 
-function makePreview(tool, eager) {
+function makePreview(tool) {
   const allowed = path => typeof path === 'string' && /^assets\/thumbnails\/[a-z0-9-]+\.webp$/.test(path);
   let pictures = Array.isArray(tool.previews) ? tool.previews.filter(p => p && allowed(p.src)).slice(0, 10) : [];
   if (!pictures.length && allowed(tool.thumbnail)) pictures = [{src:tool.thumbnail, caption:'画面プレビュー'}];
@@ -214,18 +214,19 @@ function makePreview(tool, eager) {
   const counter = document.createElement('span'); counter.className = 'gallery-count'; counter.setAttribute('aria-hidden','true');
   const imageButtons = [];
   const slides = [];
+  const images = [];
   pictures.forEach((picture, index) => {
     const slide = document.createElement('figure'); slide.className = 'gallery-slide';
     slide.setAttribute('role', 'group'); slide.setAttribute('aria-roledescription','スライド');
     slide.setAttribute('aria-label', `${index + 1} / ${pictures.length}`);
-    const image = document.createElement('img'); image.src = picture.src;
+    const image = document.createElement('img');
     image.alt = `${tool.name}：${picture.caption || '画面プレビュー'}${tool.thumbnailDemo ? '（名前・記録は架空）' : ''}`;
-    image.width = 800; image.height = 450; image.loading = eager && index === 0 ? 'eager' : 'lazy'; image.decoding = 'async'; image.draggable = false;
+    image.width = 800; image.height = 450; image.decoding = 'async'; image.draggable = false;
     image.addEventListener('error', () => {image.hidden = true; slide.classList.add('preview-unavailable');});
     const open = document.createElement('button'); open.type = 'button'; open.className = 'preview-open';
     open.setAttribute('aria-label', `${tool.name}の画像 ${index + 1} / ${pictures.length} を拡大：${picture.caption || '画面プレビュー'}`);
     open.addEventListener('click', () => openViewer(tool, pictures, index, go, () => imageButtons[selected]));
-    open.append(image); slide.append(open); track.append(slide); imageButtons.push(open); slides.push(slide);
+    open.append(image); slide.append(open); track.append(slide); imageButtons.push(open); slides.push(slide); images.push(image);
   });
   const expand = document.createElement('button'); expand.type = 'button'; expand.className = 'gallery-expand'; expand.textContent = '⛶ 拡大';
   expand.setAttribute('aria-label', `${tool.name}の選択中の画像を拡大`);
@@ -245,6 +246,15 @@ function makePreview(tool, eager) {
   const dotItems = pictures.map(() => { const dot = document.createElement('span'); dots.append(dot); return dot; });
   let selected = -1;
   let observedWidth = 0;
+  let near = false;
+  // Browsers fetch lazy images thousands of pixels ahead, which meant every photo of every
+  // card. Request only the selected photo and its neighbours once the card is close.
+  function requestPhotos() {
+    if (!near) return;
+    for (const index of [selected, selected + 1, selected - 1]) {
+      if (images[index] && !images[index].hasAttribute('src')) images[index].src = pictures[index].src;
+    }
+  }
   function update(index) {
     const current = Math.max(0, Math.min(pictures.length - 1, index));
     if (current === selected) return;
@@ -257,6 +267,7 @@ function makePreview(tool, eager) {
       slide.setAttribute('aria-hidden', String(i !== selected));
       imageButtons[i].tabIndex = i === selected ? 0 : -1;
     });
+    requestPhotos();
   }
   function go(index) {
     const target = Math.max(0, Math.min(pictures.length - 1, index));
@@ -287,6 +298,17 @@ function makePreview(tool, eager) {
       }
     });
     observer.observe(track); galleryObservers.push(observer);
+  }
+  if (typeof IntersectionObserver !== 'undefined') {
+    // Hidden photos have no box, so turning them off also stops the requests.
+    const observer = new IntersectionObserver(entries => {
+      // A notice queued before the card was replaced or its photos were hidden can still arrive.
+      if (!entries[entries.length - 1].isIntersecting || !preview.isConnected || !preview.getClientRects().length) return;
+      observer.disconnect(); near = true; requestPhotos();
+    }, {rootMargin:'600px 0px'});
+    observer.observe(preview); galleryObservers.push(observer);
+  } else {
+    images.forEach((image, index) => { image.loading = 'lazy'; image.src = pictures[index].src; });
   }
   middle.append(caption, dots); controls.append(previous, middle, next); preview.append(viewport, controls);
   if (pictures.length < 2) { previous.hidden = true; next.hidden = true; dots.hidden = true; controls.className += ' single'; }
@@ -416,7 +438,7 @@ function render(resetPosition = false) {
     const card = document.createElement('article');
     card.className = 'card'; card.dataset.id = tool.id;
     card.id = `tool-${tool.id}`;
-    const preview = makePreview(tool, grid.children.length === 0);
+    const preview = makePreview(tool);
     const content = document.createElement('div'); content.className = 'card-content';
     const top = document.createElement('div'); top.className = 'card-top';
     const badge = document.createElement('span'); badge.className = 'category'; badge.textContent = tool.category;
@@ -515,7 +537,7 @@ async function load(retrying = false) {
   }
 }
 function updateJump(visible) {
-  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = '一覧から選択';
+  const placeholder = document.createElement('option'); placeholder.value = ''; placeholder.textContent = '作品を選ぶ';
   jump.replaceChildren(placeholder);
   const listed = listedTools();
   listed.forEach(tool => {

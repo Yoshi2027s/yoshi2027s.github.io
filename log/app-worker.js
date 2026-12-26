@@ -1,8 +1,8 @@
 // Only requests within the tool's own scope can reach the approved, public assets.
 const files = {
-  "index.html": "KfNiNZjTapwALMGHSQhnk+CgXsqfeBGIYKkeM5d2eXo=",
+  "index.html": "lcmNYhz4idmFiiUutDBSy3ApgBu7Y88gZIjHdlZO7eE=",
   "manifest.webmanifest": "AOnUlrG8SlZ0c+Z8QQlNVElyyXwq2tBJu93hKhmxTe0=",
-  "version.json": "TIgOAzEjk4r7HkseePh4VvBVwPkGMEJ734q4RtsmKKI=",
+  "version.json": "eJM4JMgT6lN/dSEt8zWDZ4clcBKFlG//FXZfRaiy/zg=",
   "icons/apple-touch-icon.png": "ZKCKzzJqDuFFZ/2FeCdQUdlEOtk2mgZDDP8fLQvEabs=",
   "icons/icon-192.png": "cMV+/0xBjIqE514ABmV05vRpJTBUl1sHsyyGrzQiZnE=",
   "icons/icon-512.png": "v6TDzggjDqVpDLeLVWGhUothl0Q4h7m4LcS6Aem8gOo=",

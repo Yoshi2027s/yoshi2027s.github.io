@@ -2,7 +2,7 @@
 const files = {
   "index.html": "/kZ+fdH6b5FS7ED8+RLsnv0veN/xZqJ2ORPKB+54F34=",
   "style.css": "rf2OnXmhaJY/xHmDID50ZBxnUqHSCFpoRFuffsdMbxg=",
-  "app.js": "klKLL4+WVlCC90icqL2fPomEwaRXO0wIEryADE0TImU=",
+  "app.js": "EPXQodDA8Gjv/5g7bHNvyAN5N3MtRcfxkv3vF5Zaduc=",
   "illustration.svg": "b64RNfS9IfV5AaXB0gf55TDHkemvMZf0MT8ZcX188xA=",
   "ocr.js": "XePyWfRmByGKzcYrBWQpczgS2tuButmOSsuDj+QdvQY=",
   "worker.js": "sd+8jQ8++kyv7rX7Bd40eQ28w32fk5Ip3rwN47zlGKk=",

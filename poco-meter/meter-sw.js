@@ -315,7 +315,7 @@ self.addEventListener('message', event => {
     // 計算画面だけ保存できて、過去ボーダーなど他の画面が保存できていないときに区別できるようにする
     // （更新の直後は、旧版からの引き継ぎが終わるまで旧版の保存分も数える）
     let pagesMissing = 0;
-    for (const path of PAGE_PATHS) if (!await caches.match(new URL(path, HOME).href)) pagesMissing++;
+    for (const path of PAGE_PATHS) if (!await caches.match(new URL(path, HOME).href) || !await hasCopy(path.split('/').pop())) pagesMissing++;
     event.source.postMessage({ type: 'POCOCHA_OFFLINE_STATUS', id: data.id,
       ready: !!response && await hasCopy('index.html'), failed, pagesMissing, version: CACHE_NAME, preparedAt: response && response.headers.get('X-Pococha-Saved-At') || '' });
   })());

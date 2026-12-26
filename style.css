@@ -88,27 +88,52 @@ h1 > span { color: var(--pink); }
 }
 .development h2 { background: #21665f; }
 .development p span { display: inline-block; max-width: 100%; }
+/* Phones show one line per notice and open the full text on tap. Wide screens always show it all. */
+.notice-toggle { display: none; }
 @media (max-width: 760px), (max-height: 480px) {
   .notice-board {
-    display: block;
-    margin-bottom: 10px;
-    padding: 6px 10px;
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    margin-bottom: 8px;
+    padding: 0 10px;
     border-radius: 12px;
     font-size: 14px;
     line-height: 1.5;
   }
   .notice-board h2 {
-    display: inline-flex;
-    vertical-align: top;
     gap: 4px;
-    margin-right: 3px;
-    padding: 0 6px;
+    padding: 1px 6px;
     border-radius: 6px;
     font-size: 14px;
   }
   .notice-board h2 svg { width: 16px; height: 16px; }
-  .notice-board > div, .disclaimer p, .development p:first-child { display: inline; }
-  .disclaimer strong { display: inline-block; }
+  .notice-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font-size: clamp(12px, 3.5vw, 14px);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+  /* The heading beside the button opens the notice too. */
+  .notice-toggle::before { content: ''; position: absolute; inset: 0 0 auto; height: 48px; }
+  .notice-toggle::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 3px 4px 0; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+  .notice-toggle[aria-expanded="true"]::after { margin: 4px 3px 0 0; transform: rotate(225deg); }
+  .notice-close, .notice-toggle[aria-expanded="true"] .notice-point { display: none; }
+  .notice-toggle[aria-expanded="true"] .notice-close { display: inline; }
+  .notice-board > div { flex: 0 0 100%; padding-bottom: 10px; }
+  .notice-toggle[aria-expanded="false"] + div { display: none; }
 }
 .tools-section { padding-top: 16px; border-top: 1px solid var(--line); }
 .section-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 12px 0 16px; }
@@ -363,6 +388,7 @@ html.viewer-open, body.viewer-open { overflow: hidden; }
   .admin-top { flex-wrap: wrap; }
 }
 @media (max-width: 350px) {
+  .notice-board h2 svg { display: none; }
   .brand { font-size: 14px; gap: 8px; }
   .brand small { font-size: 10px; }
   .admin-link { padding-inline: 8px; }

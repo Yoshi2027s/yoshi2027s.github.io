@@ -84,6 +84,9 @@ async function readVisibility(url) {
   } catch { return null; }
 }
 let category = 'すべて';
+document.querySelectorAll('.notice-toggle').forEach(button => button.addEventListener('click', () => {
+  button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+}));
 const galleryObservers = [];
 // The sticky bar can grow with the device width or enlarged text.
 if (typeof ResizeObserver !== 'undefined') {

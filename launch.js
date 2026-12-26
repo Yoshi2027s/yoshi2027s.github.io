@@ -6,7 +6,7 @@ const files = {
     "index.html": ["iQ+1U1ws3Ywj1XvROVRLkuSzW9RTGDfWzhdBITMfZSA=", "zGeB37SoMl04CFKpRjyha4b1lKRCoNC14J3DJRN9Vxk="]
   },
   "tagmaker": {
-    "index.html": ["T3r3plbNqstfBcI1cN0nxJYOczVx7FNyU/+NLECstqY="]
+    "index.html": ["7kBnZDFV0m/aElNzlsDn5NF+DqHui3y7w99jCUEFbOs="]
   }
 };
 const id = document.body.dataset.tool;

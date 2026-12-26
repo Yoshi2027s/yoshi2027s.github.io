@@ -104,6 +104,7 @@ h1 > span { color: var(--pink); }
   }
   .notice-board h2 {
     gap: 4px;
+    margin: 11px 0;
     padding: 1px 6px;
     border-radius: 6px;
     font-size: 14px;
@@ -126,6 +127,7 @@ h1 > span { color: var(--pink); }
     text-align: left;
     cursor: pointer;
   }
+  .notice-toggle[hidden] { display: none; }
   /* The heading beside the button opens the notice too. */
   .notice-toggle::before { content: ''; position: absolute; inset: 0 0 auto; height: 48px; }
   .notice-toggle::after { content: ''; flex: none; width: 8px; height: 8px; margin: 0 3px 4px 0; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); }

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="description" content="キーワードを入れるだけで、配信タグの候補を絵文字つきで自動生成。1件ずつコピーできます。">
 <meta name="theme-color" content="#fff9f3">
-<title>ポコタグメーカー | Yoshi1012</title>
+<title>ポコタグメーカー | Yoshi2026s</title>
 <link rel="icon" href="https://yoshi2027s.github.io/assets/icons/yoshi-tools-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" sizes="180x180" href="https://yoshi2027s.github.io/assets/icons/yoshi-tools-apple-180.png">
 <style>

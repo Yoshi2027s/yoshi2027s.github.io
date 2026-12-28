@@ -2,11 +2,11 @@
 const files = {
   "index.html": "3Z7l8PXi7wQ1u+2E9yR6R2AUXJKlWFQJbYKRUhi5oaM=",
   "style.css": "a/VPulPXNlb2y3LWeoeBYggiH0P8cvlbTslP0U5WI8A=",
-  "app.js": "zcNjkJaTVmRITBDMcoQeYDZQKK6UoGdgicyCrhDu7vY=",
+  "app.js": "UEzYG4DIy1Zfp+14BXZE8dgXWlfV4obqNPUoqjoh4Aw=",
   "illustration.svg": "b64RNfS9IfV5AaXB0gf55TDHkemvMZf0MT8ZcX188xA=",
   "ocr.js": "9zi2PL4Fn7KDw4lf4prhzEIMog0tyXgjbR/3yhE4CAQ=",
   "worker.js": "sd+8jQ8++kyv7rX7Bd40eQ28w32fk5Ip3rwN47zlGKk=",
-  "review.js": "hZE3iU6TgOK8hp8dA9nXNezDYK0+Z77Ccn/W7u2dWAg=",
+  "review.js": "sYfvjoDM62Ld3y6DUA0SQJyzV71UBUqJWxiN74CL9VI=",
   "model.js": "M/tvbCVhvw8zq5dkKfh7XWaw896nE+ohlgddwwZwQVY=",
   "book.js": "H96LUcW5A8W0MQEy9tRgqnFYUedyH/P3JbKCLA8TGW4=",
   "stats.js": "vqV2WRzDr4XOhF7vC/0cIVPBnJkwS3Gnit/doAtArQk=",

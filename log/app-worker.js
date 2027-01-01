@@ -1,18 +1,18 @@
 // Only requests within the tool's own scope can reach the approved, public assets.
 const files = {
-  "index.html": "xGxS16hvgNCYO9yCDaKXrt3p5chQ7I97r7KxZ+OA4z0=",
+  "index.html": "grNnYbgIehzh02FyFlgVRbTqe3NzTsLuD0XEJvMGQHM=",
   "manifest.webmanifest": "AOnUlrG8SlZ0c+Z8QQlNVElyyXwq2tBJu93hKhmxTe0=",
-  "version.json": "zW/lVlA3iGFlW6pE+Q/KRjaYgO+J0VsCXxahtepzpzk=",
+  "version.json": "PKG4lU3XUqrUPI2Stki23I9LRSLHsUwn5IzD1w9Dtuw=",
   "icons/apple-touch-icon.png": "ZKCKzzJqDuFFZ/2FeCdQUdlEOtk2mgZDDP8fLQvEabs=",
   "icons/icon-192.png": "cMV+/0xBjIqE514ABmV05vRpJTBUl1sHsyyGrzQiZnE=",
   "icons/icon-512.png": "v6TDzggjDqVpDLeLVWGhUothl0Q4h7m4LcS6Aem8gOo=",
   "calendar.cfbec34f7491.js": "z77DT3SR/5t0hhndjoELRPNIWAmGllArSh8be5xnyTQ=",
   "coins.8409f7c2ae27.js": "hAn3wq4na87AelqcbPr2k6oxMuOft0XeGN5OQTWstWI=",
   "favicon.003b5bb4a9b1.svg": "ADtbtKmxzNnAy5SMqZRM1PVysZrnlnYa2vU5ylE6guk=",
-  "app.2ae259641fea.js": "KuJZZB/q4uG0LbvmAk/Xk34IwdUR5Jp1HcwRuJnvgVM=",
-  "design.90bbed2f9223.css": "kLvtL5IjcpdCNkpPOklwttwkl09RrcAFHQnxZ4Q4PWs=",
-  "private.8d9f0a2cc263.js": "jZ8KLMJj1MiV4vyEIKbxBjeByiENc52oLF07Bxtxooc=",
-  "rows.ace2d55cf924.js": "rOLVXPkknIzIZAhReVegpmFySV3ihz/bMJBM7+WuRBE="
+  "rows.ace2d55cf924.js": "rOLVXPkknIzIZAhReVegpmFySV3ihz/bMJBM7+WuRBE=",
+  "design.ee92ec5e8f8b.css": "7pLsXo+LkesosCYnBGNsHs5Jv1aYeDtUm/nIlALdDE4=",
+  "app.18e437338ab4.js": "GOQ3M4q0M9ko0/Ug7aWi5EnoFeQMUohrg1XVHwdOK94=",
+  "private.a5d206ca564e.js": "pdIGylZO3vKIlLfhlbXblaY5LKPU5SU5ugv4tLkkR/Q="
 };
 const root = new URL(self.registration.scope);
 const path = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/_launch/' + "log" + '/';

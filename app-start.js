@@ -46,6 +46,7 @@
     document.open();
     document.write(html);
     document.close();
+    window.yoshiPortrait?.();
     import('./visitor-count.js?v=2').catch(() => {});
     window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
   } catch { showError(); }

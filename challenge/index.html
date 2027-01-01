@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PhJz/1HN+a0UEZh28i/KZiCu18SrMxNXk/gtGOwwgvo=' 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-zNodipnuWpL+yebwKFgHPCKU4NUIecytpumK6qk5HPw=' 'sha256-Hcw7yczbGj+UfVQee95/MdaTufSLakdjgQU7AdVK5Z0=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-KeKAQaMb49Q8ZbIJgQFPCnfqqMaDnsaYN5FL7MAYbZM='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Lpp4BvsTmr/mdLvENWLP7qNm8elhCCWrL5D3OjeJ3uc=' 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-zNodipnuWpL+yebwKFgHPCKU4NUIecytpumK6qk5HPw=' 'sha256-Hcw7yczbGj+UfVQee95/MdaTufSLakdjgQU7AdVK5Z0=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-KeKAQaMb49Q8ZbIJgQFPCnfqqMaDnsaYN5FL7MAYbZM='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -426,7 +426,14 @@ html .quick[aria-current="true"]{background:var(--ink);color:var(--card);border-
       }
     }
     layout();
-    wide.addEventListener('change', layout);
+    // document.open() clears window listeners, but a MediaQueryList can
+    // outlive the launch page and must not edit the replacement's styles.
+    let wasWide = wide.matches;
+    window.addEventListener('resize', () => {
+      if (wasWide === wide.matches) return;
+      wasWide = wide.matches;
+      layout();
+    });
     window.addEventListener('load', layout, {once:true});
     document.addEventListener('DOMContentLoaded', layout, {once:true});
 
@@ -449,6 +456,7 @@ html .quick[aria-current="true"]{background:var(--ink);color:var(--card);border-
         title.textContent = 'スマホを縦向きにしてください';
         notice.append(title, '縦に戻すと、この画面を操作できます。');
         notice.addEventListener('cancel', event => event.preventDefault());
+        notice.addEventListener('close', sync);
         document.body.append(notice);
       }
       document.documentElement.classList.toggle('yoshi-turned', turned);

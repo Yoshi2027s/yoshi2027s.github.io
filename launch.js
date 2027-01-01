@@ -3,7 +3,7 @@
 // switched to the first; remove it after the switch has been confirmed.
 const files = {
   "coin": {
-    "index.html": ["iQ+1U1ws3Ywj1XvROVRLkuSzW9RTGDfWzhdBITMfZSA=", "zGeB37SoMl04CFKpRjyha4b1lKRCoNC14J3DJRN9Vxk="]
+    "index.html": ["asn5h9866lyv0jTNNtmqKoP7xmWUOW7kLJMknzpr9tY=", "iQ+1U1ws3Ywj1XvROVRLkuSzW9RTGDfWzhdBITMfZSA="]
   },
   "tagmaker": {
     "index.html": ["7kBnZDFV0m/aElNzlsDn5NF+DqHui3y7w99jCUEFbOs="]

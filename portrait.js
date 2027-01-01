@@ -21,6 +21,54 @@
           padding-inline:12px;
         }
       }
+      @media screen {
+        /* Show all month and rank choices, including the active one. */
+        #quick.quick-row, .cal-ranks:has(.cal-rank-chip) {
+          display:grid;
+          grid-template-columns:repeat(auto-fit,minmax(min(100%,max(48px,3.7em)),1fr));
+          overflow:visible;
+          scroll-snap-type:none;
+        }
+        #quick .quick, .cal-ranks .cal-rank-chip {
+          min-width:0; min-height:48px; padding-inline:1px;
+          white-space:normal; overflow-wrap:anywhere;
+        }
+
+        /* Fit the log's compact column headings and summary tables. */
+        #tablePanel:not(.table-detail):not(.account-focused):not(.roomy-view) #grid th button.name-trigger {
+          width:100%; height:auto; min-height:46px; overflow:visible;
+        }
+        #summaryDialog table.summary-table, #coinDialogBreakdown {
+          table-layout:fixed; width:100%; white-space:normal;
+        }
+        #summaryDialog .summary-table :is(th,td), #coinDialogBreakdown :is(th,td) {
+          min-width:0; padding-inline:3px; overflow-wrap:anywhere;
+        }
+
+        /* Seven columns leave too little space for a single number.
+           Keep the original headers for assistive technology. */
+        #pairSummaryTable:has(thead th:nth-child(7)) thead {
+          position:absolute; width:1px; height:1px; clip-path:inset(50%);
+          overflow:hidden; white-space:nowrap;
+        }
+        #pairSummaryTable tbody tr:has(td:nth-child(7)) {
+          display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+          border-bottom:2px solid currentColor;
+        }
+        #pairSummaryTable tbody tr:has(td:nth-child(7)) td {
+          text-align:left; padding:6px; font-size:14px;
+        }
+        #pairSummaryTable tr:has(td:nth-child(7)) td::before {
+          display:block; font-size:12px; font-weight:bold;
+        }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:first-child::before { content:"ライバー"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(2)::before { content:"アカウント"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(3)::before { content:"入力エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(4)::before { content:"倍率"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(5)::before { content:"集計エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(6)::before { content:"日数"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(7)::before { content:"時間"; }
+      }
       html.yoshi-turned, html.yoshi-turned body { overflow:hidden!important; overscroll-behavior:none }
       #yoshi-turn[open] {
         position:fixed; inset:0; margin:auto; display:grid; place-items:center; gap:10px;

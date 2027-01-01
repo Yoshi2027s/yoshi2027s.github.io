@@ -49,6 +49,7 @@
            Keep the original headers for assistive technology. */
         #pairSummaryTable:has(thead th:nth-child(7)) thead {
           position:absolute; width:1px; height:1px; clip-path:inset(50%);
+          overflow:hidden; white-space:nowrap;
         }
         #pairSummaryTable tbody tr:has(td:nth-child(7)) {
           display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -61,12 +62,12 @@
           display:block; font-size:12px; font-weight:bold;
         }
         #pairSummaryTable tr:has(td:nth-child(7)) td:first-child::before { content:"ライバー"; }
-        #pairSummaryTable td:nth-child(2)::before { content:"アカウント"; }
-        #pairSummaryTable td:nth-child(3)::before { content:"入力エール（K）"; }
-        #pairSummaryTable td:nth-child(4)::before { content:"倍率"; }
-        #pairSummaryTable td:nth-child(5)::before { content:"集計エール（K）"; }
-        #pairSummaryTable td:nth-child(6)::before { content:"日数"; }
-        #pairSummaryTable td:nth-child(7)::before { content:"時間"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(2)::before { content:"アカウント"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(3)::before { content:"入力エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(4)::before { content:"倍率"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(5)::before { content:"集計エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(6)::before { content:"日数"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(7)::before { content:"時間"; }
       }
       html.yoshi-turned, html.yoshi-turned body { overflow:hidden!important; overscroll-behavior:none }
       #yoshi-turn[open] {

@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Bjp0c6z6DAxJxzVC/KXJky+ouWxgbYlkPmF9x/NoE7s=' 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-zNodipnuWpL+yebwKFgHPCKU4NUIecytpumK6qk5HPw=' 'sha256-Hcw7yczbGj+UfVQee95/MdaTufSLakdjgQU7AdVK5Z0=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-KeKAQaMb49Q8ZbIJgQFPCnfqqMaDnsaYN5FL7MAYbZM='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TiPo5NEGTiYbNu4zwgZBf2wCthme33CU5CO/wZ58TlA=' 'sha256-eZXrGp7z3ptYRPyo5LGZecXDtOwXocIDTwoPetQdNOA=' 'sha256-ntNf4AklpYmDagqsVXdtF/R9gCoyeJaUzfdUKM2bsos=' 'sha256-Whc0BpH6Lm/Il1oafu6ug7QideTMaf5B4XhANmsVY+A=' 'sha256-xCh6fgq/KOQxsQPB+GR/rtRrjRq9m2VAWWn9HNs+tCY=' 'sha256-zNodipnuWpL+yebwKFgHPCKU4NUIecytpumK6qk5HPw=' 'sha256-Hcw7yczbGj+UfVQee95/MdaTufSLakdjgQU7AdVK5Z0=' 'sha256-ymUUX2UbroUBXojbwR0mUBlhGPt70V3q8JCkjoyG5x0=' 'sha256-KeKAQaMb49Q8ZbIJgQFPCnfqqMaDnsaYN5FL7MAYbZM='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self' https://pococha-challenge.freefreelife2000.chatgpt.site https://pococha-comment-access.freefreelife2000.chatgpt.site; base-uri 'none'; object-src 'none'; form-action 'none'">
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
@@ -405,6 +405,7 @@ html .quick[aria-current="true"]{background:var(--ink);color:var(--card);border-
            Keep the original headers for assistive technology. */
         #pairSummaryTable:has(thead th:nth-child(7)) thead {
           position:absolute; width:1px; height:1px; clip-path:inset(50%);
+          overflow:hidden; white-space:nowrap;
         }
         #pairSummaryTable tbody tr:has(td:nth-child(7)) {
           display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
@@ -417,12 +418,12 @@ html .quick[aria-current="true"]{background:var(--ink);color:var(--card);border-
           display:block; font-size:12px; font-weight:bold;
         }
         #pairSummaryTable tr:has(td:nth-child(7)) td:first-child::before { content:"ライバー"; }
-        #pairSummaryTable td:nth-child(2)::before { content:"アカウント"; }
-        #pairSummaryTable td:nth-child(3)::before { content:"入力エール（K）"; }
-        #pairSummaryTable td:nth-child(4)::before { content:"倍率"; }
-        #pairSummaryTable td:nth-child(5)::before { content:"集計エール（K）"; }
-        #pairSummaryTable td:nth-child(6)::before { content:"日数"; }
-        #pairSummaryTable td:nth-child(7)::before { content:"時間"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(2)::before { content:"アカウント"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(3)::before { content:"入力エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(4)::before { content:"倍率"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(5)::before { content:"集計エール（K）"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(6)::before { content:"日数"; }
+        #pairSummaryTable tr:has(td:nth-child(7)) td:nth-child(7)::before { content:"時間"; }
       }
       html.yoshi-turned, html.yoshi-turned body { overflow:hidden!important; overscroll-behavior:none }
       #yoshi-turn[open] {

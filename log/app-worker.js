@@ -1,8 +1,8 @@
 // Only requests within the tool's own scope can reach the approved, public assets.
 const files = {
-  "index.html": "grNnYbgIehzh02FyFlgVRbTqe3NzTsLuD0XEJvMGQHM=",
+  "index.html": "JEz+qtCKtaUiu+JS+J42vD0nc5ttlYh493rWZw51IKw=",
   "manifest.webmanifest": "AOnUlrG8SlZ0c+Z8QQlNVElyyXwq2tBJu93hKhmxTe0=",
-  "version.json": "PKG4lU3XUqrUPI2Stki23I9LRSLHsUwn5IzD1w9Dtuw=",
+  "version.json": "YZ8bNhJKGk9b6noffb50+zdyldxLRQ269F7djxhdlq4=",
   "icons/apple-touch-icon.png": "ZKCKzzJqDuFFZ/2FeCdQUdlEOtk2mgZDDP8fLQvEabs=",
   "icons/icon-192.png": "cMV+/0xBjIqE514ABmV05vRpJTBUl1sHsyyGrzQiZnE=",
   "icons/icon-512.png": "v6TDzggjDqVpDLeLVWGhUothl0Q4h7m4LcS6Aem8gOo=",
@@ -10,9 +10,9 @@ const files = {
   "coins.8409f7c2ae27.js": "hAn3wq4na87AelqcbPr2k6oxMuOft0XeGN5OQTWstWI=",
   "favicon.003b5bb4a9b1.svg": "ADtbtKmxzNnAy5SMqZRM1PVysZrnlnYa2vU5ylE6guk=",
   "rows.ace2d55cf924.js": "rOLVXPkknIzIZAhReVegpmFySV3ihz/bMJBM7+WuRBE=",
-  "design.ee92ec5e8f8b.css": "7pLsXo+LkesosCYnBGNsHs5Jv1aYeDtUm/nIlALdDE4=",
-  "app.18e437338ab4.js": "GOQ3M4q0M9ko0/Ug7aWi5EnoFeQMUohrg1XVHwdOK94=",
-  "private.a5d206ca564e.js": "pdIGylZO3vKIlLfhlbXblaY5LKPU5SU5ugv4tLkkR/Q="
+  "design.a6f37ff9c0aa.css": "pvN/+cCqvrhscyAfzvWaLZRxH/ksX8VX2vfs0qbRSTs=",
+  "app.a3eaac21e3b8.js": "o+qsIeO4alaLcQJlZCVleqHbGHoG6/S2lfWiM/0aPms=",
+  "private.02aecd4f225c.js": "Aq7NTyJcjQTMvrqfVtN1J3BX7uFB/NBvMDUnAtaMVC0="
 };
 const root = new URL(self.registration.scope);
 const path = 'https://yoshi1012-play.freefreelife2000.chatgpt.site/_launch/' + "log" + '/';
